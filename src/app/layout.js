@@ -95,6 +95,12 @@ export default function RootLayout({ children }) {
     >
       <head>
         <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
+        <meta name="google-adsense-account" content="ca-pub-1282068947061740" />
+        <script
+          async
+          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1282068947061740"
+          crossOrigin="anonymous"
+        />
         <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
         <script
           type="application/ld+json"
