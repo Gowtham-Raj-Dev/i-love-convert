@@ -1,141 +1,213 @@
 "use client";
 
-import { useState, useRef, useEffect } from "react";
-import { Upload, Download, Copy, Trash, RefreshCw, ZoomIn, ZoomOut, Search } from "lucide-react";
+import { useState, useMemo } from "react";
+import {
+  Download,
+  ZoomIn,
+  ZoomOut,
+  Sparkles,
+  Copy,
+  Check,
+  Trash2,
+  Shapes,
+  Image as ImageIcon,
+} from "lucide-react";
 import { minifyHTML } from "../utils/toolHelpers";
+import UploadDropzone from "../components/UploadDropzone";
+import { SplitStudio, StudioPane, EmptyPreviewStage } from "../components/SplitStudio";
+import { formatBytes } from "../lib/quickDropDetect";
 
-const VectorUploadArea = ({ onFileSelected, content, onClear }) => {
-  const [dragging, setDragging] = useState(false);
+const SAMPLE_SVG = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120">
+  <!-- Studio Icon Sample -->
+  <rect x="10" y="10" width="100" height="100" rx="24" fill="#17171A" />
+  <rect x="26.000" y="26.000" width="40.500" height="40.500" rx="10" fill="#5B4EE8" />
+  <rect x="53.500" y="53.500" width="40.500" height="40.500" rx="10" fill="#FFFFFF" />
+</svg>`;
 
-  const handleDrag = (e) => {
-    e.preventDefault();
-    setDragging(e.type === "dragover");
+function triggerDownload(url, name) {
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = name;
+  a.click();
+}
+
+function downloadBlobText(text, mime, name) {
+  const b = new Blob([text], { type: mime });
+  const u = URL.createObjectURL(b);
+  triggerDownload(u, name);
+  setTimeout(() => URL.revokeObjectURL(u), 1500);
+}
+
+function SvgInputPane({
+  title = "Upload or Edit SVG",
+  code,
+  setCode,
+  onClear,
+  onAfterChange,
+  dropTitle = "Drop an .svg file or paste SVG code below",
+  footer = null,
+}) {
+  const [fileName, setFileName] = useState("");
+
+  const applyCode = (nextCode, name = "") => {
+    setCode(nextCode);
+    if (name) setFileName(name);
+    onAfterChange?.(nextCode);
   };
-
-  const handleDrop = (e) => {
-    e.preventDefault();
-    setDragging(false);
-    if (e.dataTransfer.files && e.dataTransfer.files[0]) {
-      onFileSelected(e.dataTransfer.files[0]);
-    }
-  };
-
-  const handleFileChange = (e) => {
-    if (e.target.files && e.target.files[0]) {
-      onFileSelected(e.target.files[0]);
-    }
-  };
-
-  if (content) {
-    return (
-      <div style={{ textAlign: "center" }}>
-        <button onClick={onClear} className="btn btn-secondary" style={{ display: "inline-flex", gap: "0.5rem", padding: "0.5rem 1rem", fontSize: "0.85rem" }}>
-          <Trash size={16} /> Clear File
-        </button>
-      </div>
-    );
-  }
 
   return (
-    <div 
-      className={`upload-area ${dragging ? "dragging" : ""}`}
-      onDragOver={handleDrag}
-      onDragLeave={handleDrag}
-      onDrop={handleDrop}
+    <StudioPane
+      title={title}
+      meta={fileName ? `${fileName} · ${code.length} chars` : code ? `${code.length} chars` : ""}
+      bodyMode
+      actions={
+        <>
+          <button
+            type="button"
+            className="ilc-btn ilc-btn-secondary ilc-btn-sm"
+            onClick={() => applyCode(SAMPLE_SVG, "sample.svg")}
+          >
+            <Sparkles size={13} />
+            <span>Sample</span>
+          </button>
+          {code && (
+            <button
+              type="button"
+              className="ilc-btn ilc-btn-secondary ilc-btn-sm"
+              onClick={() => {
+                setFileName("");
+                onClear();
+              }}
+            >
+              <Trash2 size={13} />
+              <span>Clear</span>
+            </button>
+          )}
+        </>
+      }
+      footer={footer}
     >
-      <Upload className="upload-icon" />
-      <p className="upload-text">Drag & drop your SVG/Image file here, or click to browse</p>
-      <p className="upload-hint">Supports SVG, PNG, JPG</p>
-      <input type="file" onChange={handleFileChange} className="upload-input" />
-    </div>
+      {!code && (
+        <UploadDropzone
+          onFilesSelected={async (f) => applyCode(await f.text(), f.name)}
+          accept=".svg,image/svg+xml"
+          title={dropTitle}
+          hint="Upload an SVG or paste XML code manually below"
+        />
+      )}
+      <div style={{ display: "flex", flexDirection: "column", flex: 1 }}>
+        <label style={{ fontSize: "0.75rem", fontWeight: 600, color: "var(--text-secondary)", marginBottom: "0.3rem" }}>
+          Manual SVG Markup Input
+        </label>
+        <textarea
+          value={code}
+          onChange={(e) => applyCode(e.target.value)}
+          placeholder="<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'>...</svg>"
+          className="ilc-textarea mono"
+          style={{ width: "100%", flex: 1, minHeight: code ? "220px" : "95px", padding: "0.7rem", fontSize: "0.78rem" }}
+        />
+      </div>
+    </StudioPane>
   );
-};
+}
 
 // 11. SVG Optimizer
 export function SvgOptimizer() {
   const [code, setCode] = useState("");
-  const [optimized, setOptimized] = useState("");
+  const [stripComments, setStripComments] = useState(true);
+  const [stripXmlHeader, setStripXmlHeader] = useState(true);
   const [copied, setCopied] = useState(false);
 
-  const handleFile = (file) => {
-    const reader = new FileReader();
-    reader.onload = (e) => {
-      setCode(e.target.result);
-    };
-    reader.readAsText(file);
-  };
-
-  const optimize = () => {
-    if (!code) return;
-    // Basic SVG clean
-    let clean = code
-      .replace(/<!--[\s\S]*?-->/g, "") // comments
-      .replace(/<\?xml[\s\S]*?\?>/g, "") // xml tag
-      .replace(/<!DOCTYPE[\s\S]*?>/g, "") // doctype
-      .replace(/metadata/gi, "g") // replace metadata tags
+  const optimized = useMemo(() => {
+    if (!code.trim()) return "";
+    let clean = code;
+    if (stripComments) clean = clean.replace(/<!--[\s\S]*?-->/g, "");
+    if (stripXmlHeader) clean = clean.replace(/<\?xml[\s\S]*?\?>/g, "").replace(/<!DOCTYPE[\s\S]*?>/gi, "");
+    return clean
+      .replace(/<metadata[\s\S]*?<\/metadata>/gi, "")
       .replace(/\s+/g, " ")
       .replace(/>\s+</g, "><")
       .trim();
-    
-    setOptimized(clean);
-  };
+  }, [code, stripComments, stripXmlHeader]);
 
-  const copy = () => {
-    navigator.clipboard.writeText(optimized);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
-  };
-
-  const download = () => {
-    const blob = new Blob([optimized], { type: "image/svg+xml" });
-    const url = URL.createObjectURL(blob);
-    const link = document.createElement("a");
-    link.download = "optimized.svg";
-    link.href = url;
-    link.click();
-    URL.revokeObjectURL(url);
-  };
+  const savedPct =
+    code.length > 0 && optimized.length > 0
+      ? Math.max(0, Math.round((1 - optimized.length / code.length) * 100))
+      : 0;
 
   return (
-    <div className="glass-card">
-      <div style={{ display: "grid", gridTemplateColumns: "1fr", gap: "1rem", marginBottom: "1rem" }}>
-        <VectorUploadArea onFileSelected={handleFile} content={code} onClear={() => { setCode(""); setOptimized(""); }} />
-        <div>
-          <label style={{ fontWeight: 600, fontSize: "0.9rem", display: "block", marginBottom: "0.5rem" }}>SVG Source Code</label>
-          <textarea
-            value={code}
-            onChange={(e) => setCode(e.target.value)}
-            placeholder="Paste SVG XML tags here..."
-            style={{ width: "100%", height: "150px", padding: "0.5rem", border: "1px solid var(--border)", borderRadius: "6px", backgroundColor: "var(--bg-surface)", fontFamily: "monospace", fontSize: "0.8rem" }}
-          />
-        </div>
-      </div>
-
-      <div style={{ textAlign: "center", marginBottom: "1.5rem" }}>
-        <button onClick={optimize} className="btn btn-primary" disabled={!code}>
-          Optimize SVG
-        </button>
-      </div>
-
-      {optimized && (
-        <div>
-          <label style={{ fontWeight: 600, fontSize: "0.9rem", display: "block", marginBottom: "0.5rem" }}>Optimized SVG Code</label>
-          <textarea
-            readOnly
-            value={optimized}
-            style={{ width: "100%", height: "150px", padding: "0.5rem", border: "1px solid var(--border)", borderRadius: "6px", backgroundColor: "var(--bg-base)", fontFamily: "monospace", fontSize: "0.8rem", resize: "none", marginBottom: "1rem" }}
-          />
-          <div style={{ display: "flex", gap: "1rem", justifyContent: "center" }}>
-            <button onClick={copy} className="btn btn-secondary">
-              <Copy size={16} /> {copied ? "Copied!" : "Copy Code"}
-            </button>
-            <button onClick={download} className="btn btn-primary">
-              <Download size={16} /> Download SVG
-            </button>
+    <SplitStudio>
+      <SvgInputPane
+        code={code}
+        setCode={setCode}
+        onClear={() => setCode("")}
+        dropTitle="Drop an SVG file to optimize markup"
+        footer={
+          <div style={{ display: "flex", gap: "1rem", flexWrap: "wrap" }}>
+            <label style={{ display: "inline-flex", alignItems: "center", gap: "0.4rem", fontSize: "0.82rem" }}>
+              <input type="checkbox" checked={stripComments} onChange={(e) => setStripComments(e.target.checked)} />
+              <span>Remove comments</span>
+            </label>
+            <label style={{ display: "inline-flex", alignItems: "center", gap: "0.4rem", fontSize: "0.82rem" }}>
+              <input type="checkbox" checked={stripXmlHeader} onChange={(e) => setStripXmlHeader(e.target.checked)} />
+              <span>Strip XML header</span>
+            </label>
           </div>
-        </div>
-      )}
-    </div>
+        }
+      />
+
+      <StudioPane
+        title="Optimized SVG Preview"
+        meta={optimized ? `${code.length} → ${optimized.length} B (-${savedPct}%)` : ""}
+        bodyMode={Boolean(optimized)}
+        actions={
+          optimized ? (
+            <>
+              <button
+                type="button"
+                className="ilc-btn ilc-btn-secondary ilc-btn-sm"
+                onClick={() => {
+                  navigator.clipboard.writeText(optimized);
+                  setCopied(true);
+                  setTimeout(() => setCopied(false), 1600);
+                }}
+              >
+                {copied ? <Check size={13} /> : <Copy size={13} />}
+                <span>{copied ? "Copied" : "Copy"}</span>
+              </button>
+              <button
+                type="button"
+                className="ilc-btn ilc-btn-primary ilc-btn-sm"
+                onClick={() => downloadBlobText(optimized, "image/svg+xml", "optimized.svg")}
+              >
+                <Download size={14} />
+                <span>Download SVG</span>
+              </button>
+            </>
+          ) : null
+        }
+      >
+        {optimized ? (
+          <>
+            <div className="ilc-checkerboard" style={{ borderRadius: "var(--radius-sm)", border: "1px solid var(--border)", padding: "1rem", display: "flex", alignItems: "center", justifyContent: "center", minHeight: "150px" }}>
+              <div style={{ maxWidth: "150px", maxHeight: "150px" }} dangerouslySetInnerHTML={{ __html: optimized }} />
+            </div>
+            <textarea
+              readOnly
+              value={optimized}
+              className="ilc-textarea mono"
+              style={{ width: "100%", flex: 1, minHeight: "110px", padding: "0.65rem", fontSize: "0.76rem" }}
+            />
+          </>
+        ) : (
+          <EmptyPreviewStage
+            icon={<Shapes size={20} />}
+            title="Optimized SVG appears here"
+            hint="Upload an SVG or click Sample on the left to preview minified vector output."
+          />
+        )}
+      </StudioPane>
+    </SplitStudio>
   );
 }
 
@@ -144,183 +216,307 @@ export function SvgToPng() {
   const [code, setCode] = useState("");
   const [width, setWidth] = useState(512);
   const [rendering, setRendering] = useState(false);
+  const [output, setOutput] = useState(null);
 
-  const handleFile = (file) => {
-    const reader = new FileReader();
-    reader.onload = (e) => {
-      setCode(e.target.result);
-    };
-    reader.readAsText(file);
-  };
-
-  const convert = () => {
-    if (!code) return;
+  const renderPng = (targetCode = code, targetWidth = width) => {
+    if (!targetCode.trim()) {
+      setOutput(null);
+      return;
+    }
     setRendering(true);
-    
-    // Create image from SVG data URL
-    const blob = new Blob([code], { type: "image/svg+xml;charset=utf-8" });
-    const url = URL.createObjectURL(blob);
-    
+    const blob = new Blob([targetCode], { type: "image/svg+xml;charset=utf-8" });
+    const svgUrl = URL.createObjectURL(blob);
     const img = new Image();
-    img.src = url;
+    img.src = svgUrl;
     img.onload = () => {
+      const ratio = (img.naturalWidth || 120) / (img.naturalHeight || 120);
       const canvas = document.createElement("canvas");
-      // Scale height relative to ratio
-      const ratio = img.naturalWidth / img.naturalHeight;
-      canvas.width = width;
-      canvas.height = Math.round(width / ratio);
-      
+      canvas.width = Math.max(16, targetWidth);
+      canvas.height = Math.max(16, Math.round(canvas.width / ratio));
       const ctx = canvas.getContext("2d");
       ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-      
-      const link = document.createElement("a");
-      link.download = "vector_export.png";
-      link.href = canvas.toDataURL("image/png");
-      link.click();
-      
-      URL.revokeObjectURL(url);
+
+      canvas.toBlob((pngBlob) => {
+        if (pngBlob) {
+          setOutput((prev) => {
+            if (prev?.url) URL.revokeObjectURL(prev.url);
+            return {
+              url: URL.createObjectURL(pngBlob),
+              width: canvas.width,
+              height: canvas.height,
+              size: pngBlob.size,
+            };
+          });
+        }
+        URL.revokeObjectURL(svgUrl);
+        setRendering(false);
+      }, "image/png");
+    };
+    img.onerror = () => {
+      URL.revokeObjectURL(svgUrl);
       setRendering(false);
     };
   };
 
   return (
-    <div className="glass-card">
-      <VectorUploadArea onFileSelected={handleFile} content={code} onClear={() => setCode("")} />
-      <div style={{ marginTop: "1rem" }}>
-        <textarea
-          value={code}
-          onChange={(e) => setCode(e.target.value)}
-          placeholder="Or paste SVG code here..."
-          style={{ width: "100%", height: "120px", padding: "0.5rem", border: "1px solid var(--border)", borderRadius: "6px", backgroundColor: "var(--bg-surface)", fontFamily: "monospace", fontSize: "0.8rem", marginBottom: "1rem" }}
-        />
-        {code && (
-          <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "1rem", alignItems: "center", maxWidth: "400px", margin: "0 auto 1.5rem auto" }}>
-            <div>
-              <label style={{ fontSize: "0.85rem", fontWeight: "600", display: "block", marginBottom: "0.25rem" }}>Output Width (px)</label>
-              <input 
-                type="number" 
-                value={width} 
-                onChange={(e) => setWidth(parseInt(e.target.value) || 0)} 
-                style={{ width: "100%", padding: "0.5rem", border: "1px solid var(--border)", borderRadius: "6px", backgroundColor: "var(--bg-surface)" }} 
+    <SplitStudio>
+      <SvgInputPane
+        code={code}
+        setCode={setCode}
+        onAfterChange={(c) => renderPng(c, width)}
+        onClear={() => {
+          setCode("");
+          setOutput((prev) => {
+            if (prev?.url) URL.revokeObjectURL(prev.url);
+            return null;
+          });
+        }}
+        dropTitle="Drop an SVG vector file to rasterize as PNG"
+        footer={
+          <div style={{ display: "flex", gap: "0.75rem", alignItems: "flex-end", flexWrap: "wrap" }}>
+            <div style={{ width: "150px" }}>
+              <label style={{ fontSize: "0.78rem", fontWeight: 600, display: "block", marginBottom: "0.2rem" }}>
+                PNG Width (px)
+              </label>
+              <input
+                type="number"
+                min="32"
+                max="4096"
+                value={width}
+                onChange={(e) => {
+                  const w = parseInt(e.target.value, 10) || 512;
+                  setWidth(w);
+                  if (code.trim()) renderPng(code, w);
+                }}
+                className="ilc-input"
+                style={{ width: "100%", padding: "0.42rem 0.6rem" }}
               />
             </div>
-            <button onClick={convert} className="btn btn-primary" style={{ marginTop: "1.25rem" }} disabled={rendering}>
-              Convert to PNG
-            </button>
           </div>
+        }
+      />
+
+      <StudioPane
+        title="Rasterized PNG Preview"
+        meta={output ? `${output.width}×${output.height}px · ${formatBytes(output.size)}` : ""}
+        stageClassName={output ? "ilc-checkerboard" : ""}
+        actions={
+          output ? (
+            <button
+              type="button"
+              className="ilc-btn ilc-btn-primary ilc-btn-sm"
+              onClick={() => triggerDownload(output.url, "vector_export.png")}
+            >
+              <Download size={14} />
+              <span>Download PNG</span>
+            </button>
+          ) : null
+        }
+      >
+        {rendering && !output ? (
+          <span style={{ fontSize: "0.85rem", color: "var(--text-secondary)" }}>Rasterizing SVG...</span>
+        ) : output ? (
+          <img src={output.url} alt="Rasterized PNG preview" />
+        ) : (
+          <EmptyPreviewStage
+            icon={<ImageIcon size={20} />}
+            title="PNG preview appears here"
+            hint="Upload an SVG or paste SVG markup on the left to rasterize at custom resolution."
+          />
         )}
-      </div>
-    </div>
+      </StudioPane>
+    </SplitStudio>
   );
 }
 
-// 13. PNG to SVG (Lightweight Pixel tracer)
+// 13. PNG to SVG
 export function PngToSvg() {
   const [preview, setPreview] = useState("");
+  const [fileName, setFileName] = useState("");
   const [svgCode, setSvgCode] = useState("");
   const [tracing, setTracing] = useState(false);
-  const [downscale, setDownscale] = useState(64); // Downscale to 64px max size for lightweight client-side tracing
+  const [downscale, setDownscale] = useState(48);
+  const [copied, setCopied] = useState(false);
 
-  const handleFile = (file) => {
-    setPreview(URL.createObjectURL(file));
-    setSvgCode("");
-  };
-
-  const traceImage = () => {
-    if (!preview) return;
+  const traceFromUrl = (url, size = downscale) => {
     setTracing(true);
     const img = new Image();
-    img.src = preview;
+    img.src = url;
     img.onload = () => {
+      const ratio = img.naturalWidth / img.naturalHeight || 1;
+      const w = ratio >= 1 ? size : Math.max(8, Math.round(size * ratio));
+      const h = ratio >= 1 ? Math.max(8, Math.round(size / ratio)) : size;
+
       const canvas = document.createElement("canvas");
-      const ratio = img.naturalWidth / img.naturalHeight;
-      
-      // limit dimensions to downscale size for lightweight paths rendering
-      canvas.width = ratio >= 1 ? downscale : Math.round(downscale * ratio);
-      canvas.height = ratio >= 1 ? Math.round(downscale / ratio) : downscale;
-      
+      canvas.width = w;
+      canvas.height = h;
       const ctx = canvas.getContext("2d");
-      ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-      const imgData = ctx.getImageData(0, 0, canvas.width, canvas.height);
-      const data = imgData.data;
+      ctx.drawImage(img, 0, 0, w, h);
+      const data = ctx.getImageData(0, 0, w, h).data;
 
-      let paths = [];
-      const pixelSize = 1; // 1 unit representation in SVG
-
-      for (let y = 0; y < canvas.height; y++) {
-        for (let x = 0; x < canvas.width; x++) {
-          const idx = (y * canvas.width + x) * 4;
-          const r = data[idx];
-          const g = data[idx+1];
-          const b = data[idx+2];
-          const a = data[idx+3];
-
-          if (a > 50) { // If not transparent
-            const hex = "#" + ((1 << 24) + (r << 16) + (g << 8) + b).toString(16).slice(1);
-            paths.push(`<rect x="${x}" y="${y}" width="${pixelSize}" height="${pixelSize}" fill="${hex}" />`);
+      const paths = [];
+      for (let y = 0; y < h; y++) {
+        let x = 0;
+        while (x < w) {
+          const i = (y * w + x) * 4;
+          if (data[i + 3] <= 50) {
+            x++;
+            continue;
           }
+          const hex =
+            "#" + ((1 << 24) + (data[i] << 16) + (data[i + 1] << 8) + data[i + 2]).toString(16).slice(1);
+          let run = 1;
+          while (x + run < w) {
+            const ni = (y * w + x + run) * 4;
+            if (data[ni + 3] <= 50) break;
+            const nHex =
+              "#" + ((1 << 24) + (data[ni] << 16) + (data[ni + 1] << 8) + data[ni + 2]).toString(16).slice(1);
+            if (nHex !== hex) break;
+            run++;
+          }
+          paths.push(`<rect x="${x}" y="${y}" width="${run}" height="1" fill="${hex}" />`);
+          x += run;
         }
       }
 
-      const svgOutput = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${canvas.width} ${canvas.height}" width="100%" height="100%" shape-rendering="crispEdges">
-  ${paths.join("\n  ")}
-</svg>`;
-      
-      setSvgCode(svgOutput);
+      setSvgCode(
+        `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" shape-rendering="crispEdges">\n  ${paths.join("\n  ")}\n</svg>`
+      );
       setTracing(false);
     };
   };
 
-  const download = () => {
-    const blob = new Blob([svgCode], { type: "image/svg+xml" });
-    const url = URL.createObjectURL(blob);
-    const link = document.createElement("a");
-    link.download = "vectorized.svg";
-    link.href = url;
-    link.click();
-    URL.revokeObjectURL(url);
+  const handleFile = (file) => {
+    if (preview) URL.revokeObjectURL(preview);
+    const url = URL.createObjectURL(file);
+    setPreview(url);
+    setFileName(file.name);
+    traceFromUrl(url, downscale);
+  };
+
+  const loadSampleRaster = () => {
+    const c = document.createElement("canvas");
+    c.width = 160;
+    c.height = 160;
+    const ctx = c.getContext("2d");
+    ctx.fillStyle = "#5B4EE8";
+    ctx.beginPath();
+    ctx.arc(80, 80, 62, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = "#FFFFFF";
+    ctx.fillRect(58, 58, 44, 44);
+    c.toBlob((b) => {
+      if (b) handleFile(new File([b], "sample_icon.png", { type: "image/png" }));
+    });
   };
 
   return (
-    <div className="glass-card">
-      <VectorUploadArea onFileSelected={handleFile} content={preview} onClear={() => { setPreview(""); setSvgCode(""); }} />
-      {preview && (
-        <div style={{ marginTop: "1.5rem", textAlign: "center" }}>
-          <div style={{ marginBottom: "1.5rem", maxWidth: "300px", margin: "0 auto 1.5rem auto" }}>
-            <label style={{ display: "flex", justifySpace: "space-between", fontSize: "0.9rem", fontWeight: "600", marginBottom: "0.5rem" }}>
-              <span>Detail Density (Resolution):</span>
-              <span>{downscale}px</span>
-            </label>
-            <input 
-              type="range" 
-              min="32" 
-              max="128" 
-              step="8" 
-              value={downscale} 
-              onChange={(e) => setDownscale(parseInt(e.target.value))} 
-              style={{ width: "100%" }}
-            />
-          </div>
-          <button onClick={traceImage} className="btn btn-primary" disabled={tracing}>
-            {tracing ? "Tracing..." : "Generate Vector SVG"}
-          </button>
-        </div>
-      )}
-
-      {svgCode && (
-        <div style={{ marginTop: "1.5rem" }}>
-          <div style={{ display: "grid", gridTemplateColumns: "1fr", gap: "1.5rem" }}>
-            <div style={{ border: "1px solid var(--border)", padding: "1rem", borderRadius: "8px", height: "200px", display: "flex", justifyContent: "center", alignItems: "center", backgroundColor: "#fff" }}>
-              {/* Safely inject preview */}
-              <div style={{ width: "150px", height: "150px" }} dangerouslySetInnerHTML={{ __html: svgCode }} />
-            </div>
-            <button onClick={download} className="btn btn-primary">
-              <Download size={16} /> Download Vector SVG
+    <SplitStudio>
+      <StudioPane
+        title="Uploaded Graphic"
+        meta={fileName}
+        actions={
+          preview ? (
+            <button
+              type="button"
+              className="ilc-btn ilc-btn-secondary ilc-btn-sm"
+              onClick={() => {
+                if (preview) URL.revokeObjectURL(preview);
+                setPreview("");
+                setFileName("");
+                setSvgCode("");
+              }}
+            >
+              <Trash2 size={13} />
+              <span>Clear</span>
             </button>
-          </div>
-        </div>
-      )}
-    </div>
+          ) : (
+            <button type="button" className="ilc-btn ilc-btn-secondary ilc-btn-sm" onClick={loadSampleRaster}>
+              <Sparkles size={13} />
+              <span>Try Sample</span>
+            </button>
+          )
+        }
+        footer={
+          preview ? (
+            <div>
+              <label style={{ display: "flex", justifyContent: "space-between", fontSize: "0.78rem", fontWeight: 600, marginBottom: "0.2rem" }}>
+                <span>Trace Grid Resolution</span>
+                <span>{downscale} px</span>
+              </label>
+              <input
+                type="range"
+                min="24"
+                max="96"
+                step="8"
+                value={downscale}
+                onChange={(e) => {
+                  const val = parseInt(e.target.value, 10);
+                  setDownscale(val);
+                  traceFromUrl(preview, val);
+                }}
+                style={{ width: "100%" }}
+              />
+            </div>
+          ) : null
+        }
+      >
+        {!preview ? (
+          <UploadDropzone
+            onFilesSelected={handleFile}
+            accept="image/png,image/jpeg,image/webp"
+            title="Drop PNG, JPG, or icon to vectorize into SVG"
+            hint="Best for flat logos and crisp shapes"
+          />
+        ) : (
+          <img src={preview} alt="Original raster" />
+        )}
+      </StudioPane>
+
+      <StudioPane
+        title="Traced SVG Preview"
+        meta={svgCode ? formatBytes(svgCode.length) : ""}
+        stageClassName={svgCode ? "ilc-checkerboard" : ""}
+        actions={
+          svgCode ? (
+            <>
+              <button
+                type="button"
+                className="ilc-btn ilc-btn-secondary ilc-btn-sm"
+                onClick={() => {
+                  navigator.clipboard.writeText(svgCode);
+                  setCopied(true);
+                  setTimeout(() => setCopied(false), 1600);
+                }}
+              >
+                {copied ? <Check size={13} /> : <Copy size={13} />}
+                <span>{copied ? "Copied" : "Copy"}</span>
+              </button>
+              <button
+                type="button"
+                className="ilc-btn ilc-btn-primary ilc-btn-sm"
+                onClick={() => downloadBlobText(svgCode, "image/svg+xml", "traced_vector.svg")}
+              >
+                <Download size={14} />
+                <span>Download SVG</span>
+              </button>
+            </>
+          ) : null
+        }
+      >
+        {tracing && !svgCode ? (
+          <span style={{ fontSize: "0.85rem", color: "var(--text-secondary)" }}>Tracing pixels to SVG...</span>
+        ) : svgCode ? (
+          <div style={{ width: "220px", height: "220px" }} dangerouslySetInnerHTML={{ __html: svgCode }} />
+        ) : (
+          <EmptyPreviewStage
+            icon={<Shapes size={20} />}
+            title="Vectorized SVG appears here"
+            hint="Upload a flat icon or click Try Sample on the left to generate crisp SVG paths."
+          />
+        )}
+      </StudioPane>
+    </SplitStudio>
   );
 }
 
@@ -329,158 +525,166 @@ export function VectorViewer() {
   const [code, setCode] = useState("");
   const [zoom, setZoom] = useState(1);
 
-  const handleFile = (file) => {
-    const reader = new FileReader();
-    reader.onload = (e) => {
-      setCode(e.target.result);
-    };
-    reader.readAsText(file);
-  };
-
   return (
-    <div className="glass-card">
-      <VectorUploadArea onFileSelected={handleFile} content={code} onClear={() => setCode("")} />
-      <div style={{ marginTop: "1rem" }}>
-        <textarea
-          value={code}
-          onChange={(e) => setCode(e.target.value)}
-          placeholder="Or paste SVG tags here..."
-          style={{ width: "100%", height: "100px", padding: "0.5rem", border: "1px solid var(--border)", borderRadius: "6px", backgroundColor: "var(--bg-surface)", fontFamily: "monospace", fontSize: "0.8rem", marginBottom: "1rem" }}
-        />
-        
-        {code && (
-          <div>
-            <div style={{ display: "flex", gap: "0.5rem", justifyContent: "center", marginBottom: "1rem" }}>
-              <button onClick={() => setZoom(z => Math.max(0.5, z - 0.25))} className="btn btn-secondary btn-icon" title="Zoom Out">
-                <ZoomOut size={16} />
+    <SplitStudio>
+      <SvgInputPane
+        title="SVG Source"
+        code={code}
+        setCode={setCode}
+        onClear={() => {
+          setCode("");
+          setZoom(1);
+        }}
+        dropTitle="Drop an .svg file or paste markup to inspect"
+      />
+
+      <StudioPane
+        title="Interactive Vector Stage"
+        stageClassName={code.trim() ? "ilc-checkerboard" : ""}
+        actions={
+          code.trim() ? (
+            <div style={{ display: "flex", gap: "0.3rem", alignItems: "center" }}>
+              <button type="button" onClick={() => setZoom((z) => Math.max(0.5, z - 0.25))} className="ilc-icon-btn" style={{ width: 30, height: 30 }} aria-label="Zoom out">
+                <ZoomOut size={13} />
               </button>
-              <button onClick={() => setZoom(1)} className="btn btn-secondary" style={{ padding: "0 1rem" }}>
-                Reset ({Math.round(zoom * 100)}%)
+              <button type="button" onClick={() => setZoom(1)} className="ilc-btn ilc-btn-secondary ilc-btn-sm">
+                {Math.round(zoom * 100)}%
               </button>
-              <button onClick={() => setZoom(z => Math.min(4, z + 0.25))} className="btn btn-secondary btn-icon" title="Zoom In">
-                <ZoomIn size={16} />
+              <button type="button" onClick={() => setZoom((z) => Math.min(3, z + 0.25))} className="ilc-icon-btn" style={{ width: 30, height: 30 }} aria-label="Zoom in">
+                <ZoomIn size={13} />
+              </button>
+              <button
+                type="button"
+                className="ilc-btn ilc-btn-primary ilc-btn-sm"
+                onClick={() => downloadBlobText(code, "image/svg+xml", "vector.svg")}
+              >
+                <Download size={13} />
+                <span>Save</span>
               </button>
             </div>
-            
-            <div 
-              style={{
-                border: "1px solid var(--border)",
-                borderRadius: "8px",
-                padding: "2rem",
-                display: "flex",
-                justifyContent: "center",
-                alignItems: "center",
-                backgroundColor: "#ffffff",
-                overflow: "auto",
-                minHeight: "250px"
-              }}
-            >
-              <div 
-                style={{
-                  transform: `scale(${zoom})`,
-                  transition: "transform 0.15s ease",
-                  display: "inline-block",
-                  maxWidth: "200px",
-                  maxHeight: "200px"
-                }}
-                dangerouslySetInnerHTML={{ __html: code }}
-              />
-            </div>
-          </div>
+          ) : null
+        }
+      >
+        {code.trim() ? (
+          <div
+            style={{
+              transform: `scale(${zoom})`,
+              transition: "transform 0.15s ease",
+              maxWidth: "180px",
+              maxHeight: "180px",
+            }}
+            dangerouslySetInnerHTML={{ __html: code }}
+          />
+        ) : (
+          <EmptyPreviewStage
+            icon={<Shapes size={20} />}
+            title="Live SVG canvas appears here"
+            hint="Upload an SVG or paste XML on the left to inspect and zoom cleanly."
+          />
         )}
-      </div>
-    </div>
+      </StudioPane>
+    </SplitStudio>
   );
 }
 
 // 15. SVG Compressor
 export function SVGCompressor() {
   const [code, setCode] = useState("");
-  const [compressed, setCompressed] = useState("");
-  const [precision, setPrecision] = useState(1); // decimal places
+  const [precision, setPrecision] = useState(1);
+  const [copied, setCopied] = useState(false);
 
-  const handleFile = (file) => {
-    const reader = new FileReader();
-    reader.onload = (e) => {
-      setCode(e.target.result);
-    };
-    reader.readAsText(file);
-  };
-
-  const compress = () => {
-    if (!code) return;
-    
-    // Round decimals in coordinate pathways: matches numbers like d="M10.234,23.456"
+  const compressed = useMemo(() => {
+    if (!code.trim()) return "";
     const coordRegex = /(-?\d+\.\d+)/g;
-    let minified = code.replace(coordRegex, (val) => {
-      return parseFloat(parseFloat(val).toFixed(precision)).toString();
-    });
+    const rounded = code.replace(coordRegex, (val) =>
+      parseFloat(parseFloat(val).toFixed(precision)).toString()
+    );
+    return minifyHTML(rounded);
+  }, [code, precision]);
 
-    // Minify whitespace tags
-    minified = minifyHTML(minified);
-
-    setCompressed(minified);
-  };
-
-  const download = () => {
-    const blob = new Blob([compressed], { type: "image/svg+xml" });
-    const url = URL.createObjectURL(blob);
-    const link = document.createElement("a");
-    link.download = "compressed_vector.svg";
-    link.href = url;
-    link.click();
-    URL.revokeObjectURL(url);
-  };
-
-  const ratio = code && compressed ? (1 - compressed.length / code.length) * 100 : 0;
+  const savedPct =
+    code.length > 0 && compressed.length > 0
+      ? Math.max(0, Math.round((1 - compressed.length / code.length) * 100))
+      : 0;
 
   return (
-    <div className="glass-card">
-      <VectorUploadArea onFileSelected={handleFile} content={code} onClear={() => { setCode(""); setCompressed(""); }} />
-      <div style={{ marginTop: "1rem" }}>
-        <textarea
-          value={code}
-          onChange={(e) => setCode(e.target.value)}
-          placeholder="Paste SVG code here..."
-          style={{ width: "100%", height: "120px", padding: "0.5rem", border: "1px solid var(--border)", borderRadius: "6px", backgroundColor: "var(--bg-surface)", fontFamily: "monospace", fontSize: "0.8rem" }}
-        />
-      </div>
+    <SplitStudio>
+      <SvgInputPane
+        code={code}
+        setCode={setCode}
+        onClear={() => setCode("")}
+        dropTitle="Drop an SVG file to round coordinates & compress"
+        footer={
+          <div style={{ maxWidth: "220px" }}>
+            <label style={{ fontSize: "0.78rem", fontWeight: 600, display: "block", marginBottom: "0.2rem" }}>
+              Coordinate Precision
+            </label>
+            <select
+              value={precision}
+              onChange={(e) => setPrecision(parseInt(e.target.value, 10))}
+              className="ilc-select"
+              style={{ width: "100%", height: "35px", padding: "0 0.55rem", fontSize: "0.84rem" }}
+            >
+              <option value="0">0 (Integer coordinates)</option>
+              <option value="1">1 decimal place</option>
+              <option value="2">2 decimal places</option>
+              <option value="3">3 decimal places</option>
+            </select>
+          </div>
+        }
+      />
 
-      {code && (
-        <div style={{ marginTop: "1.5rem" }}>
-          <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "1rem", alignItems: "center", maxWidth: "450px", margin: "0 auto 1.5rem auto" }}>
-            <div>
-              <label style={{ fontSize: "0.85rem", fontWeight: "600", display: "block", marginBottom: "0.25rem" }}>Decimal Precision</label>
-              <select
-                value={precision}
-                onChange={(e) => setPrecision(parseInt(e.target.value))}
-                style={{ width: "100%", padding: "0.5rem", border: "1px solid var(--border)", borderRadius: "6px", backgroundColor: "var(--bg-surface)" }}
+      <StudioPane
+        title="Compressed SVG Output"
+        meta={compressed ? `${code.length} → ${compressed.length} B (-${savedPct}%)` : ""}
+        bodyMode={Boolean(compressed)}
+        actions={
+          compressed ? (
+            <>
+              <button
+                type="button"
+                className="ilc-btn ilc-btn-secondary ilc-btn-sm"
+                onClick={() => {
+                  navigator.clipboard.writeText(compressed);
+                  setCopied(true);
+                  setTimeout(() => setCopied(false), 1600);
+                }}
               >
-                <option value="0">0 (Integer Coordinates)</option>
-                <option value="1">1 Decimal Place</option>
-                <option value="2">2 Decimal Places</option>
-                <option value="3">3 Decimal Places</option>
-              </select>
+                {copied ? <Check size={13} /> : <Copy size={13} />}
+                <span>{copied ? "Copied" : "Copy"}</span>
+              </button>
+              <button
+                type="button"
+                className="ilc-btn ilc-btn-primary ilc-btn-sm"
+                onClick={() => downloadBlobText(compressed, "image/svg+xml", "compressed_vector.svg")}
+              >
+                <Download size={14} />
+                <span>Download SVG</span>
+              </button>
+            </>
+          ) : null
+        }
+      >
+        {compressed ? (
+          <>
+            <div className="ilc-checkerboard" style={{ borderRadius: "var(--radius-sm)", border: "1px solid var(--border)", padding: "1rem", display: "flex", alignItems: "center", justifyContent: "center", minHeight: "145px" }}>
+              <div style={{ maxWidth: "145px", maxHeight: "145px" }} dangerouslySetInnerHTML={{ __html: compressed }} />
             </div>
-            <button onClick={compress} className="btn btn-primary" style={{ marginTop: "1.25rem" }}>
-              Compress Vector
-            </button>
-          </div>
-        </div>
-      )}
-
-      {compressed && (
-        <div style={{ marginTop: "1.5rem", textAlign: "center" }}>
-          <div style={{ padding: "1rem", border: "1px solid var(--border)", borderRadius: "8px", backgroundColor: "var(--accent-light)", marginBottom: "1rem", display: "inline-block" }}>
-            File size reduced by <strong>{ratio.toFixed(1)}%</strong> ({code.length} bytes to {compressed.length} bytes)
-          </div>
-          <div>
-            <button onClick={download} className="btn btn-primary">
-              <Download size={16} /> Download Compressed SVG
-            </button>
-          </div>
-        </div>
-      )}
-    </div>
+            <textarea
+              readOnly
+              value={compressed}
+              className="ilc-textarea mono"
+              style={{ width: "100%", flex: 1, minHeight: "110px", padding: "0.65rem", fontSize: "0.76rem" }}
+            />
+          </>
+        ) : (
+          <EmptyPreviewStage
+            icon={<Shapes size={20} />}
+            title="Compressed SVG appears here"
+            hint="Upload an SVG or paste code on the left to inspect size savings and download."
+          />
+        )}
+      </StudioPane>
+    </SplitStudio>
   );
 }

@@ -1,55 +1,57 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import Link from "next/link";
+import { Heart, Trash2 } from "lucide-react";
 import Breadcrumbs from "../../components/Breadcrumbs";
 import ToolCard from "../../components/ToolCard";
-import Link from "next/link";
 import { useFavorites } from "../../hooks/useFavorites";
 import { tools } from "../../data/tools";
-import { Heart } from "lucide-react";
 
-export default function Favorites() {
-  const { favorites } = useFavorites();
-  const [pinnedTools, setPinnedTools] = useState([]);
-  const [mounted, setMounted] = useState(false);
-
-  useEffect(() => {
-    setMounted(true);
-    if (favorites.length > 0) {
-      setPinnedTools(tools.filter(t => favorites.includes(t.slug)));
-    } else {
-      setPinnedTools([]);
-    }
-  }, [favorites]);
-
-  const breadcrumbs = [
-    { label: "Bookmarked Tools" }
-  ];
+export default function FavoritesPage() {
+  const { favorites, clearFavorites } = useFavorites();
+  const favTools = favorites
+    .map((slug) => tools.find((t) => t.slug === slug))
+    .filter(Boolean);
 
   return (
-    <div style={{ padding: "3rem 0" }}>
-      <div className="container">
-        <Breadcrumbs items={breadcrumbs} />
-        
-        <h1 className="heading-lg" style={{ fontSize: "2.5rem", marginBottom: "1.5rem" }}>Bookmarked Tools</h1>
+    <div className="ilc-page-shell">
+      <div className="ilc-container">
+        <Breadcrumbs items={[{ label: "Favorites" }]} />
 
-        {!mounted ? (
-          <p style={{ color: "var(--text-secondary)" }}>Loading your bookmarks...</p>
-        ) : pinnedTools.length > 0 ? (
-          <div className="grid-cols-3">
-            {pinnedTools.map((tool) => (
+        <div className="ilc-page-header">
+          <div>
+            <h1 className="ilc-page-title">Saved Favorites ({favTools.length})</h1>
+            <p className="ilc-page-desc">
+              Tools you bookmark are stored locally inside your browser for instant one-click access.
+            </p>
+          </div>
+          {favTools.length > 0 && (
+            <button
+              type="button"
+              className="ilc-btn ilc-btn-secondary ilc-btn-sm"
+              onClick={clearFavorites}
+            >
+              <Trash2 size={14} />
+              <span>Clear All</span>
+            </button>
+          )}
+        </div>
+
+        {favTools.length > 0 ? (
+          <div className="ilc-grid-3">
+            {favTools.map((tool) => (
               <ToolCard key={tool.slug} tool={tool} />
             ))}
           </div>
         ) : (
-          <div className="glass-card text-center" style={{ padding: "4rem 1.5rem" }}>
-            <Heart size={48} color="var(--text-secondary)" style={{ marginBottom: "1rem", opacity: 0.5 }} />
-            <h3 style={{ marginBottom: "0.5rem" }}>No Bookmarked Tools Found</h3>
-            <p style={{ color: "var(--text-secondary)", marginBottom: "1.5rem" }}>
-              Pin tools you use frequently by clicking the heart button on their pages.
+          <div className="ilc-empty-state">
+            <Heart size={38} className="ilc-empty-icon" />
+            <h2>No bookmarked tools yet</h2>
+            <p>
+              Click the heart icon on any tool card or inside a tool studio header to pin your most-used utilities here.
             </p>
-            <Link href="/" className="btn btn-primary">
-              Browse All Tools
+            <Link href="/tools/" className="ilc-btn ilc-btn-primary">
+              Explore All {tools.length} Tools
             </Link>
           </div>
         )}

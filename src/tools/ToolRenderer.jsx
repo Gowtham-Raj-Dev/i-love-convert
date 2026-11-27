@@ -1,81 +1,103 @@
 "use client";
 
-import * as ImageTools from "./ImageTools";
-import * as VectorTools from "./VectorTools";
-import * as DocumentTools from "./DocumentTools";
-import * as DeveloperTools from "./DeveloperTools";
-import * as TextTools from "./TextTools";
-import * as ColorTools from "./ColorTools";
-import * as WebTools from "./WebTools";
+import dynamic from "next/dynamic";
+
+const ToolLoading = () => (
+  <div
+    className="glass-card"
+    style={{
+      padding: "2.5rem 1rem",
+      textAlign: "center",
+      color: "var(--text-secondary)",
+      fontSize: "0.9rem",
+    }}
+  >
+    Loading studio workspace...
+  </div>
+);
+
+const lazy = (loader, exportName) =>
+  dynamic(() => loader().then((m) => m[exportName]), {
+    ssr: false,
+    loading: ToolLoading,
+  });
+
+const loadImageTools = () => import("./ImageTools");
+const loadVectorTools = () => import("./VectorTools");
+const loadDocumentTools = () => import("./DocumentTools");
+const loadDeveloperTools = () => import("./DeveloperTools");
+const loadTextTools = () => import("./TextTools");
+const loadColorTools = () => import("./ColorTools");
+const loadWebTools = () => import("./WebTools");
 
 const componentsMap = {
-  // Image Tools
-  "jpg-to-png": ImageTools.JpgToPng,
-  "png-to-jpg": ImageTools.PngToJpg,
-  "webp-to-png": ImageTools.WebpToPng,
-  "image-compressor": ImageTools.ImageCompressor,
-  "image-resizer": ImageTools.ImageResizer,
-  "crop-image": ImageTools.CropImage,
-  "rotate-image": ImageTools.RotateImage,
-  "watermark-image": ImageTools.WatermarkImage,
-  "background-remover": ImageTools.BackgroundRemover,
-  "image-to-base64": ImageTools.ImageToBase64,
+  // Image Tools (10)
+  "jpg-to-png": lazy(loadImageTools, "JpgToPng"),
+  "png-to-jpg": lazy(loadImageTools, "PngToJpg"),
+  "webp-to-png": lazy(loadImageTools, "WebpToPng"),
+  "image-compressor": lazy(loadImageTools, "ImageCompressor"),
+  "image-resizer": lazy(loadImageTools, "ImageResizer"),
+  "crop-image": lazy(loadImageTools, "CropImage"),
+  "rotate-image": lazy(loadImageTools, "RotateImage"),
+  "watermark-image": lazy(loadImageTools, "WatermarkImage"),
+  "background-remover": lazy(loadImageTools, "BackgroundRemover"),
+  "image-to-base64": lazy(loadImageTools, "ImageToBase64"),
 
-  // Vector Tools
-  "svg-optimizer": VectorTools.SvgOptimizer,
-  "svg-to-png": VectorTools.SvgToPng,
-  "png-to-svg": VectorTools.PngToSvg,
-  "vector-viewer": VectorTools.VectorViewer,
-  "svg-compressor": VectorTools.SVGCompressor,
+  // Vector Tools (5)
+  "svg-optimizer": lazy(loadVectorTools, "SvgOptimizer"),
+  "svg-to-png": lazy(loadVectorTools, "SvgToPng"),
+  "png-to-svg": lazy(loadVectorTools, "PngToSvg"),
+  "vector-viewer": lazy(loadVectorTools, "VectorViewer"),
+  "svg-compressor": lazy(loadVectorTools, "SVGCompressor"),
 
-  // Document Tools
-  "pdf-to-word": DocumentTools.PdfToWord,
-  "word-to-pdf": DocumentTools.WordToPdf,
-  "merge-pdf": DocumentTools.MergePdf,
-  "split-pdf": DocumentTools.SplitPdf,
-  "compress-pdf": DocumentTools.CompressPdf,
-  "pdf-unlock": DocumentTools.PdfUnlock,
-  "pdf-protect": DocumentTools.PdfProtect,
-  "excel-to-pdf": DocumentTools.ExcelToPdf,
-  "ppt-to-pdf": DocumentTools.PptToPdf,
-  "text-to-pdf": DocumentTools.TextToPdf,
+  // Document Tools (10)
+  "pdf-to-word": lazy(loadDocumentTools, "PdfToWord"),
+  "word-to-pdf": lazy(loadDocumentTools, "WordToPdf"),
+  "merge-pdf": lazy(loadDocumentTools, "MergePdf"),
+  "split-pdf": lazy(loadDocumentTools, "SplitPdf"),
+  "compress-pdf": lazy(loadDocumentTools, "CompressPdf"),
+  "pdf-unlock": lazy(loadDocumentTools, "PdfUnlock"),
+  "pdf-protect": lazy(loadDocumentTools, "PdfProtect"),
+  "excel-to-pdf": lazy(loadDocumentTools, "ExcelToPdf"),
+  "ppt-to-pdf": lazy(loadDocumentTools, "PptToPdf"),
+  "text-to-pdf": lazy(loadDocumentTools, "TextToPdf"),
 
-  // Developer Tools
-  "json-formatter": DeveloperTools.JsonFormatter,
-  "json-validator": DeveloperTools.JsonValidator,
-  "html-minifier": DeveloperTools.HtmlMinifier,
-  "css-minifier": DeveloperTools.CssMinifier,
-  "js-minifier": DeveloperTools.JsMinifier,
-  "base64-encoder": DeveloperTools.Base64Encoder,
-  "base64-decoder": DeveloperTools.Base64Decoder,
-  "url-encoder": DeveloperTools.UrlEncoder,
-  "url-decoder": DeveloperTools.UrlDecoder,
-  "jwt-decoder": DeveloperTools.JwtDecoder,
-  "regex-tester": DeveloperTools.RegexTester,
-  "code-beautifier": DeveloperTools.CodeBeautifier,
-  "xml-formatter": DeveloperTools.XmlFormatter,
-  "sql-formatter": DeveloperTools.SqlFormatter,
-  "markdown-previewer": DeveloperTools.MarkdownPreviewer,
+  // Developer Tools (15)
+  "json-formatter": lazy(loadDeveloperTools, "JsonFormatter"),
+  "json-validator": lazy(loadDeveloperTools, "JsonValidator"),
+  "html-minifier": lazy(loadDeveloperTools, "HtmlMinifier"),
+  "css-minifier": lazy(loadDeveloperTools, "CssMinifier"),
+  "js-minifier": lazy(loadDeveloperTools, "JsMinifier"),
+  "base64-encoder": lazy(loadDeveloperTools, "Base64Encoder"),
+  "base64-decoder": lazy(loadDeveloperTools, "Base64Decoder"),
+  "url-encoder": lazy(loadDeveloperTools, "UrlEncoder"),
+  "url-decoder": lazy(loadDeveloperTools, "UrlDecoder"),
+  "jwt-decoder": lazy(loadDeveloperTools, "JwtDecoder"),
+  "regex-tester": lazy(loadDeveloperTools, "RegexTester"),
+  "code-beautifier": lazy(loadDeveloperTools, "CodeBeautifier"),
+  "xml-formatter": lazy(loadDeveloperTools, "XmlFormatter"),
+  "sql-formatter": lazy(loadDeveloperTools, "SqlFormatter"),
+  "markdown-previewer": lazy(loadDeveloperTools, "MarkdownPreviewer"),
 
-  // Text Tools
-  "word-counter": TextTools.WordCounter,
-  "character-counter": TextTools.CharacterCounter,
-  "remove-duplicate-lines": TextTools.RemoveDuplicateLines,
-  "case-converter": TextTools.CaseConverter,
-  "text-sorter": TextTools.TextSorter,
+  // Text Tools (5)
+  "word-counter": lazy(loadTextTools, "WordCounter"),
+  "character-counter": lazy(loadTextTools, "CharacterCounter"),
+  "remove-duplicate-lines": lazy(loadTextTools, "RemoveDuplicateLines"),
+  "case-converter": lazy(loadTextTools, "CaseConverter"),
+  "text-sorter": lazy(loadTextTools, "TextSorter"),
 
-  // Color Tools
-  "hex-to-rgb": ColorTools.HexToRgb,
-  "rgb-to-hex": ColorTools.RgbToHex,
-  "color-picker": ColorTools.ColorPicker,
-  "gradient-generator": ColorTools.GradientGenerator,
-  "palette-generator": ColorTools.PaletteGenerator,
+  // Color Tools (5)
+  "hex-to-rgb": lazy(loadColorTools, "HexToRgb"),
+  "rgb-to-hex": lazy(loadColorTools, "RgbToHex"),
+  "color-picker": lazy(loadColorTools, "ColorPicker"),
+  "gradient-generator": lazy(loadColorTools, "GradientGenerator"),
+  "palette-generator": lazy(loadColorTools, "PaletteGenerator"),
 
-  // Web Tools
-  "qr-code-generator": WebTools.QrCodeGenerator,
-  "qr-scanner": WebTools.QrScanner,
-  "barcode-generator": WebTools.BarcodeGenerator,
-  "barcode-reader": WebTools.BarcodeReader
+  // Web Tools (4)
+  "qr-code-generator": lazy(loadWebTools, "QrCodeGenerator"),
+  "qr-scanner": lazy(loadWebTools, "QrScanner"),
+  "barcode-generator": lazy(loadWebTools, "BarcodeGenerator"),
+  "barcode-reader": lazy(loadWebTools, "BarcodeReader"),
 };
 
 export default function ToolRenderer({ slug }) {
@@ -83,9 +105,9 @@ export default function ToolRenderer({ slug }) {
 
   if (!Component) {
     return (
-      <div className="glass-card" style={{ textAlign: "center", padding: "3rem 1rem" }}>
-        <h3 style={{ marginBottom: "1rem" }}>Tool Not Found</h3>
-        <p style={{ color: "var(--text-secondary)" }}>The requested tool "{slug}" does not exist or has been moved.</p>
+      <div className="ilc-empty-state">
+        <h3>Tool Not Found</h3>
+        <p>The requested tool &ldquo;{slug}&rdquo; is not available.</p>
       </div>
     );
   }

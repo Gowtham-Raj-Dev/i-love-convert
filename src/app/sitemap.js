@@ -1,38 +1,39 @@
 import { categories, tools } from "../data/tools";
+import { SITE } from "../lib/site";
 
 export const dynamic = "force-static";
 
 export default function sitemap() {
-  const baseUrl = "https://gowthamraj2003.github.io/tools"; // Adjust base path for github hosting deployment
+  const baseUrl = SITE.url;
+  const lastModified = new Date().toISOString().split("T")[0];
 
-  // Core Static Pages
   const staticPages = [
-    "",
-    "/about/",
-    "/contact/",
-    "/privacy-policy/",
-    "/terms-of-service/",
-    "/disclaimer/",
-    "/favorites/",
-  ].map((route) => ({
-    url: `${baseUrl}${route}`,
-    lastModified: new Date().toISOString().split("T")[0],
-    changeFrequency: "weekly",
-    priority: route === "" ? 1.0 : 0.8,
+    { route: "/", priority: 1.0, freq: "weekly" },
+    { route: "/tools/", priority: 0.95, freq: "weekly" },
+    { route: "/favorites/", priority: 0.6, freq: "monthly" },
+    { route: "/recently-used/", priority: 0.6, freq: "monthly" },
+    { route: "/about/", priority: 0.7, freq: "monthly" },
+    { route: "/contact/", priority: 0.6, freq: "monthly" },
+    { route: "/privacy-policy/", priority: 0.5, freq: "monthly" },
+    { route: "/terms-of-service/", priority: 0.5, freq: "monthly" },
+    { route: "/disclaimer/", priority: 0.5, freq: "monthly" },
+  ].map((item) => ({
+    url: `${baseUrl}${item.route}`,
+    lastModified,
+    changeFrequency: item.freq,
+    priority: item.priority,
   }));
 
-  // Category Pages
   const categoryPages = categories.map((cat) => ({
     url: `${baseUrl}/category/${cat.id}/`,
-    lastModified: new Date().toISOString().split("T")[0],
+    lastModified,
     changeFrequency: "weekly",
-    priority: 0.8,
+    priority: 0.85,
   }));
 
-  // Tool Pages
   const toolPages = tools.map((tool) => ({
     url: `${baseUrl}/tools/${tool.category}/${tool.slug}/`,
-    lastModified: new Date().toISOString().split("T")[0],
+    lastModified,
     changeFrequency: "monthly",
     priority: 0.9,
   }));

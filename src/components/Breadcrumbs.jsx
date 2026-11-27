@@ -1,23 +1,27 @@
 import Link from "next/link";
 import { ChevronRight, Home } from "lucide-react";
 
-export default function Breadcrumbs({ items }) {
+export default function Breadcrumbs({ items = [] }) {
   return (
-    <nav className="breadcrumbs" aria-label="Breadcrumb">
-      <Link href="/" style={{ display: "flex", alignItems: "center", gap: "0.25rem" }}>
-        <Home size={14} />
-        <span>Home</span>
+    <nav className="ilc-breadcrumbs" aria-label="Breadcrumb">
+      <Link href="/" className="ilc-crumb-link">
+        <Home size={13} aria-hidden="true" />
+        <span>Studio</span>
       </Link>
-      
       {items.map((item, idx) => {
         const isLast = idx === items.length - 1;
+        const target = item.url || item.href || "/";
         return (
-          <span key={idx} style={{ display: "flex", alignItems: "center", gap: "0.5rem" }}>
-            <ChevronRight size={14} className="separator" style={{ color: "var(--text-muted)" }} />
+          <span key={idx} className="ilc-crumb-segment">
+            <ChevronRight size={13} className="ilc-crumb-sep" aria-hidden="true" />
             {isLast ? (
-              <span className="current" style={{ fontWeight: 600 }}>{item.label}</span>
+              <span className="ilc-crumb-current" aria-current="page">
+                {item.label}
+              </span>
             ) : (
-              <Link href={item.href || "#"}>{item.label}</Link>
+              <Link href={target} className="ilc-crumb-link">
+                {item.label}
+              </Link>
             )}
           </span>
         );

@@ -6,12 +6,18 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "typecheck": "npx tsc --noEmit"
   },
   "dependencies": {
+    "@pdfsmaller/pdf-encrypt-lite": "^1.2.0",
+    "@zxing/library": "^0.21.3",
+    "jsqr": "^1.4.0",
+    "jszip": "^3.10.1",
     "lucide-react": "^1.17.0",
     "next": "16.2.6",
     "pdf-lib": "^1.17.1",
+    "pdfjs-dist": "^5.4.149",
     "qrcode": "^1.5.4",
     "react": "19.2.4",
     "react-dom": "19.2.4"

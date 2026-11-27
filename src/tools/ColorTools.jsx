@@ -1,344 +1,374 @@
 "use client";
 
-import { useState, useEffect } from "react";
-import { Copy, RefreshCw, Check } from "lucide-react";
+import { useState, useMemo } from "react";
+import { Copy, RefreshCw, Check, Palette, Trash2, Sparkles } from "lucide-react";
 import * as helpers from "../utils/toolHelpers";
-
-const ColorPreviewBox = ({ hex, height = "120px" }) => (
-  <div 
-    style={{
-      height,
-      backgroundColor: hex || "#3b82f6",
-      borderRadius: "8px",
-      border: "1px solid var(--border)",
-      marginBottom: "1.5rem",
-      transition: "background-color 0.2s ease",
-      boxShadow: "inset 0 2px 4px rgba(0,0,0,0.06)"
-    }}
-  />
-);
+import { SplitStudio, StudioPane, EmptyPreviewStage } from "../components/SplitStudio";
 
 // 46. HEX to RGB
 export function HexToRgb() {
-  const [hex, setHex] = useState("#3B82F6");
-  const [rgbStr, setRgbStr] = useState("rgb(59, 130, 246)");
+  const [hex, setHex] = useState("");
   const [copied, setCopied] = useState(false);
 
-  useEffect(() => {
-    const result = helpers.hexToRgb(hex);
-    if (result) {
-      setRgbStr(`rgb(${result.r}, ${result.g}, ${result.b})`);
-    } else {
-      setRgbStr("Invalid HEX Code");
-    }
-  }, [hex]);
+  const parsed = useMemo(() => (hex.trim() ? helpers.hexToRgb(hex.trim()) : null), [hex]);
+  const rgbStr = parsed ? `rgb(${parsed.r}, ${parsed.g}, ${parsed.b})` : "";
 
   const copy = () => {
+    if (!rgbStr) return;
     navigator.clipboard.writeText(rgbStr);
     setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
+    setTimeout(() => setCopied(false), 1800);
   };
 
   return (
-    <div className="glass-card" style={{ maxWidth: "400px", margin: "0 auto" }}>
-      <ColorPreviewBox hex={hex} />
-      <div style={{ marginBottom: "1.5rem" }}>
-        <label style={{ fontSize: "0.85rem", fontWeight: "600", display: "block", marginBottom: "0.25rem" }}>HEX Code</label>
+    <SplitStudio>
+      <StudioPane
+        title="HEX Color Input"
+        bodyMode
+        actions={
+          <>
+            <button type="button" className="ilc-btn ilc-btn-secondary ilc-btn-sm" onClick={() => setHex("#5B4EE8")}>
+              <Sparkles size={13} />
+              <span>Sample</span>
+            </button>
+            {hex && (
+              <button type="button" className="ilc-btn ilc-btn-secondary ilc-btn-sm" onClick={() => setHex("")}>
+                <Trash2 size={13} />
+                <span>Clear</span>
+              </button>
+            )}
+          </>
+        }
+      >
+        <label style={{ fontSize: "0.82rem", fontWeight: 600 }}>Enter HEX Color Code</label>
         <input
           type="text"
           value={hex}
           onChange={(e) => setHex(e.target.value)}
-          placeholder="#3B82F6"
-          style={{ width: "100%", padding: "0.5rem", border: "1px solid var(--border)", borderRadius: "6px", textAlign: "center", textTransform: "uppercase", fontWeight: "700", backgroundColor: "var(--bg-surface)" }}
+          placeholder="#5B4EE8 or #0F766E"
+          className="ilc-input mono"
+          style={{ width: "100%", padding: "0.65rem 0.75rem", textTransform: "uppercase", fontWeight: 700, fontSize: "1rem" }}
         />
-      </div>
+        {hex.trim() && !parsed && (
+          <p style={{ fontSize: "0.82rem", color: "var(--error)" }}>Enter a valid 6-digit HEX code (e.g. #5B4EE8).</p>
+        )}
+      </StudioPane>
 
-      <div style={{ padding: "0.75rem", border: "1px solid var(--border)", borderRadius: "8px", backgroundColor: "var(--bg-base)", textAlign: "center", marginBottom: "1.5rem" }}>
-        <div style={{ fontSize: "0.8rem", color: "var(--text-secondary)", marginBottom: "0.25rem" }}>RGB String</div>
-        <div style={{ fontSize: "1.2rem", fontWeight: "700", fontFamily: "monospace" }}>{rgbStr}</div>
-      </div>
-
-      <div style={{ textAlign: "center" }}>
-        <button onClick={copy} className="btn btn-primary" disabled={rgbStr === "Invalid HEX Code"}>
-          {copied ? <Check size={16} /> : <Copy size={16} />} {copied ? "Copied!" : "Copy RGB Code"}
-        </button>
-      </div>
-    </div>
+      <StudioPane
+        title="RGB Preview & Value"
+        bodyMode={Boolean(parsed)}
+        actions={
+          parsed ? (
+            <button type="button" onClick={copy} className="ilc-btn ilc-btn-primary ilc-btn-sm">
+              {copied ? <Check size={14} /> : <Copy size={14} />}
+              <span>{copied ? "Copied" : "Copy RGB"}</span>
+            </button>
+          ) : null
+        }
+      >
+        {parsed ? (
+          <div style={{ display: "flex", flexDirection: "column", gap: "0.85rem", flex: 1 }}>
+            <div style={{ flex: 1, minHeight: "140px", backgroundColor: hex.trim(), borderRadius: "var(--radius-sm)", border: "1px solid var(--border)" }} />
+            <div style={{ padding: "0.75rem", border: "1px solid var(--border)", borderRadius: "var(--radius-sm)", backgroundColor: "var(--bg-surface)", textAlign: "center" }}>
+              <div style={{ fontSize: "0.74rem", color: "var(--text-secondary)", marginBottom: "0.2rem" }}>Converted RGB</div>
+              <div className="mono" style={{ fontSize: "1.1rem", fontWeight: 700 }}>{rgbStr}</div>
+            </div>
+          </div>
+        ) : (
+          <EmptyPreviewStage
+            icon={<Palette size={20} />}
+            title="Color swatch & RGB appear here"
+            hint="Enter a HEX color code or click Sample on the left."
+          />
+        )}
+      </StudioPane>
+    </SplitStudio>
   );
 }
 
 // 47. RGB to HEX
 export function RgbToHex() {
-  const [rgb, setRgb] = useState({ r: 59, g: 130, b: 246 });
-  const [hex, setHex] = useState("#3B82F6");
+  const [rgb, setRgb] = useState({ r: 91, g: 78, b: 232 });
   const [copied, setCopied] = useState(false);
 
-  useEffect(() => {
-    setHex(helpers.rgbToHex(rgb.r, rgb.g, rgb.b));
-  }, [rgb]);
+  const hex = useMemo(() => helpers.rgbToHex(rgb.r, rgb.g, rgb.b), [rgb]);
 
   const handleSlider = (e) => {
     const { name, value } = e.target;
-    setRgb({ ...rgb, [name]: parseInt(value) || 0 });
-  };
-
-  const copy = () => {
-    navigator.clipboard.writeText(hex);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
+    setRgb((prev) => ({
+      ...prev,
+      [name]: Math.max(0, Math.min(255, parseInt(value, 10) || 0)),
+    }));
   };
 
   return (
-    <div className="glass-card" style={{ maxWidth: "450px", margin: "0 auto" }}>
-      <ColorPreviewBox hex={hex} />
-      
-      <div style={{ display: "flex", flexDirection: "column", gap: "1rem", marginBottom: "1.5rem" }}>
-        {["r", "g", "b"].map((colorKey) => (
-          <div key={colorKey} style={{ display: "grid", gridTemplateColumns: "20px 1fr 50px", gap: "1rem", alignItems: "center" }}>
-            <span style={{ fontWeight: "700", textTransform: "uppercase", fontSize: "0.9rem" }}>{colorKey}</span>
-            <input
-              type="range"
-              name={colorKey}
-              min="0"
-              max="255"
-              value={rgb[colorKey]}
-              onChange={handleSlider}
-              style={{ width: "100%" }}
-            />
-            <input
-              type="number"
-              name={colorKey}
-              min="0"
-              max="255"
-              value={rgb[colorKey]}
-              onChange={handleSlider}
-              style={{ width: "100%", padding: "0.25rem", border: "1px solid var(--border)", borderRadius: "4px", textAlign: "center", backgroundColor: "var(--bg-surface)" }}
-            />
-          </div>
-        ))}
-      </div>
+    <SplitStudio>
+      <StudioPane
+        title="RGB Channels"
+        bodyMode
+        actions={
+          <button type="button" className="ilc-btn ilc-btn-secondary ilc-btn-sm" onClick={() => setRgb({ r: 91, g: 78, b: 232 })}>
+            <RefreshCw size={13} />
+            <span>Reset</span>
+          </button>
+        }
+      >
+        <div style={{ display: "flex", flexDirection: "column", gap: "0.95rem", justifyContent: "center", flex: 1 }}>
+          {["r", "g", "b"].map((colorKey) => (
+            <div key={colorKey} style={{ display: "grid", gridTemplateColumns: "22px 1fr 60px", gap: "0.65rem", alignItems: "center" }}>
+              <span style={{ fontWeight: 700, textTransform: "uppercase", fontSize: "0.86rem" }}>{colorKey}</span>
+              <input
+                type="range"
+                name={colorKey}
+                min="0"
+                max="255"
+                value={rgb[colorKey]}
+                onChange={handleSlider}
+                style={{ width: "100%", accentColor: "var(--accent)" }}
+              />
+              <input
+                type="number"
+                name={colorKey}
+                min="0"
+                max="255"
+                value={rgb[colorKey]}
+                onChange={handleSlider}
+                className="ilc-input"
+                style={{ width: "100%", padding: "0.3rem", textAlign: "center" }}
+              />
+            </div>
+          ))}
+        </div>
+      </StudioPane>
 
-      <div style={{ padding: "0.75rem", border: "1px solid var(--border)", borderRadius: "8px", backgroundColor: "var(--bg-base)", textAlign: "center", marginBottom: "1.5rem" }}>
-        <div style={{ fontSize: "0.8rem", color: "var(--text-secondary)", marginBottom: "0.25rem" }}>HEX Code</div>
-        <div style={{ fontSize: "1.2rem", fontWeight: "700", fontFamily: "monospace", color: "var(--accent)" }}>{hex}</div>
-      </div>
-
-      <div style={{ textAlign: "center" }}>
-        <button onClick={copy} className="btn btn-primary">
-          {copied ? <Check size={16} /> : <Copy size={16} />} {copied ? "Copied!" : "Copy HEX Code"}
-        </button>
-      </div>
-    </div>
+      <StudioPane
+        title="HEX Preview & Value"
+        bodyMode
+        actions={
+          <button
+            type="button"
+            className="ilc-btn ilc-btn-primary ilc-btn-sm"
+            onClick={() => {
+              navigator.clipboard.writeText(hex);
+              setCopied(true);
+              setTimeout(() => setCopied(false), 1800);
+            }}
+          >
+            {copied ? <Check size={14} /> : <Copy size={14} />}
+            <span>{copied ? "Copied" : "Copy HEX"}</span>
+          </button>
+        }
+      >
+        <div style={{ flex: 1, minHeight: "145px", backgroundColor: hex, borderRadius: "var(--radius-sm)", border: "1px solid var(--border)" }} />
+        <div style={{ padding: "0.75rem", border: "1px solid var(--border)", borderRadius: "var(--radius-sm)", backgroundColor: "var(--bg-surface)", textAlign: "center" }}>
+          <div style={{ fontSize: "0.74rem", color: "var(--text-secondary)", marginBottom: "0.2rem" }}>HEX Output</div>
+          <div className="mono" style={{ fontSize: "1.15rem", fontWeight: 700, color: "var(--accent)" }}>{hex}</div>
+        </div>
+      </StudioPane>
+    </SplitStudio>
   );
 }
 
 // 48. Color Picker
 export function ColorPicker() {
-  const [color, setColor] = useState("#3b82f6");
+  const [color, setColor] = useState("#5B4EE8");
   const [copied, setCopied] = useState("");
 
   const copyVal = (val, key) => {
     navigator.clipboard.writeText(val);
     setCopied(key);
-    setTimeout(() => setCopied(""), 2000);
+    setTimeout(() => setCopied(""), 1800);
   };
 
-  const getRgb = () => {
-    const res = helpers.hexToRgb(color) || { r: 59, g: 130, b: 246 };
+  const rgbVal = useMemo(() => {
+    const res = helpers.hexToRgb(color) || { r: 91, g: 78, b: 232 };
     return `rgb(${res.r}, ${res.g}, ${res.b})`;
-  };
+  }, [color]);
+
+  const hslVal = useMemo(() => {
+    const res = helpers.hexToRgb(color) || { r: 91, g: 78, b: 232 };
+    const r = res.r / 255;
+    const g = res.g / 255;
+    const b = res.b / 255;
+    const max = Math.max(r, g, b);
+    const min = Math.min(r, g, b);
+    const l = (max + min) / 2;
+    let h = 0;
+    let s = 0;
+    if (max !== min) {
+      const d = max - min;
+      s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
+      switch (max) {
+        case r: h = (g - b) / d + (g < b ? 6 : 0); break;
+        case g: h = (b - r) / d + 2; break;
+        case b: h = (r - g) / d + 4; break;
+      }
+      h /= 6;
+    }
+    return `hsl(${Math.round(h * 360)}, ${Math.round(s * 100)}%, ${Math.round(l * 100)}%)`;
+  }, [color]);
 
   return (
-    <div className="glass-card" style={{ maxWidth: "450px", margin: "0 auto" }}>
-      <div style={{ textAlign: "center", marginBottom: "1.5rem" }}>
-        <input 
-          type="color" 
-          value={color} 
-          onChange={(e) => setColor(e.target.value)}
-          style={{ width: "100px", height: "100px", border: "none", borderRadius: "50%", cursor: "pointer", outline: "none", padding: "0" }}
-        />
-        <p style={{ fontSize: "0.85rem", color: "var(--text-muted)", marginTop: "0.5rem" }}>Click color disc above to open system eyedropper wheel</p>
-      </div>
+    <SplitStudio>
+      <StudioPane title="Select Color">
+        <div style={{ textAlign: "center" }}>
+          <input
+            type="color"
+            value={color}
+            onChange={(e) => setColor(e.target.value)}
+            aria-label="Pick a color"
+            style={{ width: "120px", height: "120px", border: "1px solid var(--border)", borderRadius: "20px", cursor: "pointer", padding: "5px", backgroundColor: "var(--bg-surface)" }}
+          />
+          <p style={{ fontSize: "0.84rem", color: "var(--text-secondary)", marginTop: "0.65rem" }}>
+            Tap swatch to open color wheel
+          </p>
+        </div>
+      </StudioPane>
 
-      <div style={{ display: "flex", flexDirection: "column", gap: "0.75rem" }}>
-        {[
-          { label: "HEX", val: color.toUpperCase() },
-          { label: "RGB", val: getRgb() }
-        ].map((item, idx) => (
-          <div key={idx} style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "0.6rem 1rem", border: "1px solid var(--border)", borderRadius: "8px", backgroundColor: "var(--bg-base)" }}>
-            <div>
-              <span style={{ fontSize: "0.75rem", fontWeight: "700", color: "var(--text-secondary)", marginRight: "1rem" }}>{item.label}</span>
-              <strong style={{ fontFamily: "monospace" }}>{item.val}</strong>
+      <StudioPane title="HEX / RGB / HSL Preview" bodyMode>
+        <div style={{ height: "90px", backgroundColor: color, borderRadius: "var(--radius-sm)", border: "1px solid var(--border)" }} />
+        <div style={{ display: "flex", flexDirection: "column", gap: "0.55rem" }}>
+          {[
+            { label: "HEX", val: color.toUpperCase() },
+            { label: "RGB", val: rgbVal },
+            { label: "HSL", val: hslVal },
+          ].map((item) => (
+            <div key={item.label} style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "0.5rem", padding: "0.55rem 0.75rem", border: "1px solid var(--border)", borderRadius: "var(--radius-sm)", backgroundColor: "var(--bg-surface)" }}>
+              <div style={{ minWidth: 0 }}>
+                <span style={{ fontSize: "0.7rem", fontWeight: 700, color: "var(--text-secondary)", marginRight: "0.65rem" }}>{item.label}</span>
+                <strong className="mono" style={{ fontSize: "0.86rem", wordBreak: "break-all" }}>{item.val}</strong>
+              </div>
+              <button type="button" onClick={() => copyVal(item.val, item.label)} className="ilc-btn ilc-btn-secondary ilc-btn-sm">
+                {copied === item.label ? "Copied" : <Copy size={13} />}
+              </button>
             </div>
-            <button onClick={() => copyVal(item.val, item.label)} className="btn btn-secondary" style={{ padding: "0.3rem 0.6rem", fontSize: "0.75rem" }}>
-              {copied === item.label ? "Copied!" : <Copy size={12} />}
-            </button>
-          </div>
-        ))}
-      </div>
-    </div>
+          ))}
+        </div>
+      </StudioPane>
+    </SplitStudio>
   );
 }
 
 // 49. Gradient Generator
 export function GradientGenerator() {
-  const [color1, setColor1] = useState("#3b82f6");
-  const [color2, setColor2] = useState("#8b5cf6");
+  const [color1, setColor1] = useState("#5B4EE8");
+  const [color2, setColor2] = useState("#0F766E");
   const [angle, setAngle] = useState(135);
-  const [type, setType] = useState("linear"); // linear or radial
-  const [cssRule, setCssRule] = useState("");
+  const [type, setType] = useState("linear");
   const [copied, setCopied] = useState(false);
 
-  useEffect(() => {
-    if (type === "linear") {
-      setCssRule(`linear-gradient(${angle}deg, ${color1}, ${color2})`);
-    } else {
-      setCssRule(`radial-gradient(circle, ${color1}, ${color2})`);
-    }
-  }, [color1, color2, angle, type]);
-
-  const copy = () => {
-    navigator.clipboard.writeText(`background: ${cssRule};`);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
-  };
+  const cssRule =
+    type === "linear"
+      ? `linear-gradient(${angle}deg, ${color1}, ${color2})`
+      : `radial-gradient(circle, ${color1}, ${color2})`;
 
   return (
-    <div className="glass-card">
-      <div 
-        style={{
-          height: "150px",
-          background: cssRule,
-          borderRadius: "8px",
-          border: "1px solid var(--border)",
-          boxShadow: "var(--shadow-md)",
-          marginBottom: "1.5rem"
-        }}
-      />
-
-      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(130px, 1fr))", gap: "1rem", marginBottom: "1.5rem" }}>
-        <div>
-          <label style={{ fontSize: "0.85rem", fontWeight: "600", display: "block", marginBottom: "0.25rem" }}>Color Stop 1</label>
-          <input 
-            type="color" 
-            value={color1} 
-            onChange={(e) => setColor1(e.target.value)} 
-            style={{ width: "100%", height: "38px", padding: "2px", border: "1px solid var(--border)", borderRadius: "6px", cursor: "pointer", backgroundColor: "var(--bg-surface)" }} 
-          />
+    <SplitStudio>
+      <StudioPane title="Gradient Settings" bodyMode>
+        <div className="ilc-form-grid-2">
+          <div>
+            <label style={{ fontSize: "0.78rem", fontWeight: 600, display: "block", marginBottom: "0.25rem" }}>Stop 1</label>
+            <input type="color" value={color1} onChange={(e) => setColor1(e.target.value)} style={{ width: "100%", height: "40px", padding: "2px", border: "1px solid var(--border)", borderRadius: "var(--radius-sm)" }} />
+          </div>
+          <div>
+            <label style={{ fontSize: "0.78rem", fontWeight: 600, display: "block", marginBottom: "0.25rem" }}>Stop 2</label>
+            <input type="color" value={color2} onChange={(e) => setColor2(e.target.value)} style={{ width: "100%", height: "40px", padding: "2px", border: "1px solid var(--border)", borderRadius: "var(--radius-sm)" }} />
+          </div>
         </div>
         <div>
-          <label style={{ fontSize: "0.85rem", fontWeight: "600", display: "block", marginBottom: "0.25rem" }}>Color Stop 2</label>
-          <input 
-            type="color" 
-            value={color2} 
-            onChange={(e) => setColor2(e.target.value)} 
-            style={{ width: "100%", height: "38px", padding: "2px", border: "1px solid var(--border)", borderRadius: "6px", cursor: "pointer", backgroundColor: "var(--bg-surface)" }} 
-          />
-        </div>
-        <div>
-          <label style={{ fontSize: "0.85rem", fontWeight: "600", display: "block", marginBottom: "0.25rem" }}>Gradient Style</label>
-          <select 
-            value={type} 
-            onChange={(e) => setType(e.target.value)}
-            style={{ width: "100%", padding: "0.5rem", border: "1px solid var(--border)", borderRadius: "6px", height: "38px", backgroundColor: "var(--bg-surface)" }}
-          >
-            <option value="linear">Linear</option>
-            <option value="radial">Radial</option>
+          <label style={{ fontSize: "0.78rem", fontWeight: 600, display: "block", marginBottom: "0.25rem" }}>Gradient Type</label>
+          <select value={type} onChange={(e) => setType(e.target.value)} className="ilc-select" style={{ width: "100%", height: "38px", padding: "0 0.55rem" }}>
+            <option value="linear">Linear Gradient</option>
+            <option value="radial">Radial Gradient</option>
           </select>
         </div>
         {type === "linear" && (
           <div>
-            <label style={{ fontSize: "0.85rem", fontWeight: "600", display: "block", marginBottom: "0.25rem" }}>Angle ({angle}°)</label>
-            <input 
-              type="range" 
-              min="0" 
-              max="360" 
-              value={angle} 
-              onChange={(e) => setAngle(parseInt(e.target.value))} 
-              style={{ width: "100%", marginTop: "0.5rem" }} 
-            />
+            <label style={{ display: "flex", justifyContent: "space-between", fontSize: "0.78rem", fontWeight: 600, marginBottom: "0.25rem" }}>
+              <span>Angle</span>
+              <span>{angle}&deg;</span>
+            </label>
+            <input type="range" min="0" max="360" value={angle} onChange={(e) => setAngle(parseInt(e.target.value, 10))} style={{ width: "100%", accentColor: "var(--accent)" }} />
           </div>
         )}
-      </div>
+      </StudioPane>
 
-      <div style={{ padding: "0.75rem", border: "1px solid var(--border)", borderRadius: "8px", backgroundColor: "var(--bg-base)", marginBottom: "1.5rem" }}>
-        <code style={{ fontSize: "0.85rem", fontFamily: "monospace", display: "block", wordBreak: "break-all" }}>
-          background: {cssRule};
-        </code>
-      </div>
-
-      <div style={{ textAlign: "center" }}>
-        <button onClick={copy} className="btn btn-primary">
-          {copied ? <Check size={16} /> : <Copy size={16} />} {copied ? "Copied CSS!" : "Copy CSS background Rule"}
-        </button>
-      </div>
-    </div>
+      <StudioPane
+        title="Gradient Preview & CSS"
+        bodyMode
+        actions={
+          <button
+            type="button"
+            className="ilc-btn ilc-btn-primary ilc-btn-sm"
+            onClick={() => {
+              navigator.clipboard.writeText(`background: ${cssRule};`);
+              setCopied(true);
+              setTimeout(() => setCopied(false), 1800);
+            }}
+          >
+            {copied ? <Check size={14} /> : <Copy size={14} />}
+            <span>{copied ? "Copied CSS" : "Copy CSS"}</span>
+          </button>
+        }
+      >
+        <div style={{ flex: 1, minHeight: "160px", background: cssRule, borderRadius: "var(--radius-sm)", border: "1px solid var(--border)" }} />
+        <div style={{ padding: "0.65rem 0.75rem", border: "1px solid var(--border)", borderRadius: "var(--radius-sm)", backgroundColor: "var(--bg-surface)" }}>
+          <code className="mono" style={{ fontSize: "0.8rem", wordBreak: "break-all" }}>background: {cssRule};</code>
+        </div>
+      </StudioPane>
+    </SplitStudio>
   );
 }
 
 // 50. Palette Generator
 export function PaletteGenerator() {
-  const [baseColor, setBaseColor] = useState("#3b82f6");
+  const [baseColor, setBaseColor] = useState("#5B4EE8");
   const [mode, setMode] = useState("monochromatic");
-  const [colors, setColors] = useState([]);
+  const [randomPalette, setRandomPalette] = useState(() => helpers.generateRandomPalette("random", "#5B4EE8"));
   const [copiedIndex, setCopiedIndex] = useState(null);
 
-  const generate = () => {
-    setColors(helpers.generateRandomPalette(mode, baseColor));
-  };
+  const colors = useMemo(() => {
+    if (mode === "random") return randomPalette;
+    return helpers.generateRandomPalette(mode, baseColor);
+  }, [mode, baseColor, randomPalette]);
 
-  useEffect(() => {
-    generate();
-  }, [baseColor, mode]);
-
-  const copy = (hex, idx) => {
-    navigator.clipboard.writeText(hex);
-    setCopiedIndex(idx);
-    setTimeout(() => setCopiedIndex(null), 2000);
+  const regenerate = () => {
+    if (mode === "random") {
+      setRandomPalette(helpers.generateRandomPalette("random", baseColor));
+    } else {
+      setBaseColor(
+        helpers.rgbToHex(Math.floor(Math.random() * 256), Math.floor(Math.random() * 256), Math.floor(Math.random() * 256))
+      );
+    }
   };
 
   return (
-    <div className="glass-card">
-      <div style={{ display: "grid", gridTemplateColumns: "repeat(5, 1fr)", gap: "0.5rem", marginBottom: "2rem" }}>
-        {colors.map((c, idx) => (
-          <div key={idx} style={{ textAlign: "center" }}>
-            <div 
-              style={{
-                height: "100px",
-                backgroundColor: c,
-                borderRadius: "8px",
-                border: "1px solid var(--border)",
-                marginBottom: "0.5rem",
-                boxShadow: "var(--shadow-sm)"
-              }}
-            />
-            <button 
-              onClick={() => copy(c, idx)} 
-              className="btn btn-secondary" 
-              style={{ padding: "0.3rem 0.5rem", fontSize: "0.75rem", width: "100%", textOverflow: "ellipsis", overflow: "hidden" }}
-            >
-              {copiedIndex === idx ? "Copied!" : c}
-            </button>
-          </div>
-        ))}
-      </div>
-
-      <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "1rem", alignItems: "center", maxWidth: "450px", margin: "0 auto 1.5rem auto" }}>
+    <SplitStudio>
+      <StudioPane
+        title="Palette Controls"
+        bodyMode
+        actions={
+          <button type="button" onClick={regenerate} className="ilc-btn ilc-btn-primary ilc-btn-sm">
+            <RefreshCw size={13} />
+            <span>{mode === "random" ? "Shuffle" : "Randomize"}</span>
+          </button>
+        }
+      >
         <div>
-          <label style={{ fontSize: "0.85rem", fontWeight: "600", display: "block", marginBottom: "0.25rem" }}>Base Color</label>
-          <input 
-            type="color" 
-            value={baseColor} 
-            onChange={(e) => setBaseColor(e.target.value)} 
-            style={{ width: "100%", height: "38px", padding: "2px", border: "1px solid var(--border)", borderRadius: "6px", cursor: "pointer", backgroundColor: "var(--bg-surface)" }} 
-          />
+          <label style={{ fontSize: "0.78rem", fontWeight: 600, display: "block", marginBottom: "0.25rem" }}>Base Color</label>
+          <input type="color" value={baseColor} onChange={(e) => setBaseColor(e.target.value)} style={{ width: "100%", height: "44px", padding: "3px", border: "1px solid var(--border)", borderRadius: "var(--radius-sm)" }} />
         </div>
         <div>
-          <label style={{ fontSize: "0.85rem", fontWeight: "600", display: "block", marginBottom: "0.25rem" }}>Harmony Rules</label>
-          <select 
-            value={mode} 
-            onChange={(e) => setMode(e.target.value)}
-            style={{ width: "100%", padding: "0.5rem", border: "1px solid var(--border)", borderRadius: "6px", height: "38px", backgroundColor: "var(--bg-surface)" }}
+          <label style={{ fontSize: "0.78rem", fontWeight: 600, display: "block", marginBottom: "0.25rem" }}>Harmony Rule</label>
+          <select
+            value={mode}
+            onChange={(e) => {
+              const nextMode = e.target.value;
+              setMode(nextMode);
+              if (nextMode === "random") setRandomPalette(helpers.generateRandomPalette("random", baseColor));
+            }}
+            className="ilc-select"
+            style={{ width: "100%", height: "38px", padding: "0 0.55rem" }}
           >
             <option value="monochromatic">Monochromatic</option>
             <option value="analogous">Analogous</option>
@@ -347,13 +377,29 @@ export function PaletteGenerator() {
             <option value="random">Randomized</option>
           </select>
         </div>
-      </div>
+      </StudioPane>
 
-      <div style={{ textAlign: "center" }}>
-        <button onClick={generate} className="btn btn-primary" style={{ display: "inline-flex", gap: "0.5rem" }}>
-          <RefreshCw size={16} /> Regenerate Palette
-        </button>
-      </div>
-    </div>
+      <StudioPane title="Generated Swatches" meta={`${colors.length} colors`} bodyMode>
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(95px, 1fr))", gap: "0.65rem", alignContent: "start" }}>
+          {colors.map((c, idx) => (
+            <div key={idx} style={{ textAlign: "center" }}>
+              <div style={{ height: "90px", backgroundColor: c, borderRadius: "var(--radius-sm)", border: "1px solid var(--border)", marginBottom: "0.35rem" }} />
+              <button
+                type="button"
+                onClick={() => {
+                  navigator.clipboard.writeText(c);
+                  setCopiedIndex(idx);
+                  setTimeout(() => setCopiedIndex(null), 1600);
+                }}
+                className="ilc-btn ilc-btn-secondary ilc-btn-sm mono"
+                style={{ width: "100%" }}
+              >
+                {copiedIndex === idx ? "Copied" : c}
+              </button>
+            </div>
+          ))}
+        </div>
+      </StudioPane>
+    </SplitStudio>
   );
 }

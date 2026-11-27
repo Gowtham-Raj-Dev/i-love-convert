@@ -1,42 +1,45 @@
 import Breadcrumbs from "../../components/Breadcrumbs";
+import { SITE } from "../../lib/site";
 
 export const metadata = {
-  title: "Terms of Service | ILoveConvert",
-  description: "Read the Terms of Service for using the ILoveConvert platform and tools.",
+  title: `Terms of Service | ${SITE.name}`,
+  description: `Terms of service for using browser-based conversion and developer tools on ${SITE.domain}.`,
   alternates: {
-    canonical: "https://gowthamraj2003.github.io/tools/terms-of-service/",
-  }
+    canonical: `${SITE.url}/terms-of-service/`,
+  },
 };
 
-export default function TermsOfService() {
-  const breadcrumbs = [
-    { label: "Terms of Service" }
-  ];
-
+export default function TermsOfServicePage() {
   return (
-    <div style={{ padding: "3rem 0" }}>
-      <div className="container" style={{ maxWidth: "800px" }}>
-        <Breadcrumbs items={breadcrumbs} />
-        
-        <h1 className="heading-lg" style={{ fontSize: "2.5rem", marginBottom: "1.5rem" }}>Terms of Service</h1>
-        <div style={{ lineHeight: "1.8", display: "flex", flexDirection: "column", gap: "1.5rem", color: "var(--text-secondary)" }}>
+    <div className="ilc-page-shell">
+      <div className="ilc-container">
+        <Breadcrumbs items={[{ label: "Terms of Service" }]} />
+
+        <div className="ilc-page-header">
+          <div>
+            <h1 className="ilc-page-title">Terms of Service</h1>
+            <p className="ilc-page-desc">Guidelines for using {SITE.name}.</p>
+          </div>
+        </div>
+
+        <div className="ilc-prose-card">
           <p>
-            By accessing and utilizing <strong>ILoveConvert</strong>, you agree to comply with the terms of use detailed below.
+            By accessing <strong>{SITE.name}</strong> ({SITE.url}), you agree to the terms outlined below.
           </p>
 
-          <h2 style={{ color: "var(--text-primary)", fontWeight: "700", fontSize: "1.4rem", marginTop: "1rem" }}>1. Permitted Use</h2>
+          <h2>1. Free Browser Utilities</h2>
           <p>
-            You are granted a non-exclusive license to use the tools on this website for both personal and professional business purposes. Because all actions execute within your browser sandbox, you must confirm your activities do not violate local network compliance standards.
+            All 54 tools are provided free of charge for personal, educational, and commercial workflows directly in your browser.
           </p>
 
-          <h2 style={{ color: "var(--text-primary)", fontWeight: "700", fontSize: "1.4rem", marginTop: "1rem" }}>2. Security Disclaimer</h2>
+          <h2>2. Client-Side Responsibility</h2>
           <p>
-            Our web platform runs serverless. This means we are unable to restore deleted content, retrieve passwords, or recover lost items because your inputs are never received by our servers. You are solely responsible for saving output conversions to your device.
+            Because conversions occur locally without server backups, you are responsible for verifying and downloading your output files, keeping copies of original documents, and remembering any passwords used with PDF protection tools.
           </p>
 
-          <h2 style={{ color: "var(--text-primary)", fontWeight: "700", fontSize: "1.4rem", marginTop: "1rem" }}>3. Modifications to Services</h2>
+          <h2>3. Service Updates</h2>
           <p>
-            ILoveConvert reserves the right to modify, remove, optimize, or replace tools within this suite at any time without prior notice.
+            We may refine, upgrade, or adjust individual tools and supported formats over time to improve browser compatibility and accuracy.
           </p>
         </div>
       </div>

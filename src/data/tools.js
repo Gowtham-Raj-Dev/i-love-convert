@@ -4,7 +4,7 @@ export const categories = [
     name: "Image Tools",
     desc: "Compress, resize, crop, and convert images instantly in your browser.",
     icon: "Image",
-    seoTitle: "Free Image Tools Online - Compress, Resize & Convert - ConvertixLab",
+    seoTitle: "Free Image Tools Online - Compress, Resize & Convert - ILoveConvert",
     seoDesc: "Access free online image tools: JPG to PNG, image compressor, resizer, crop, rotate, watermark, background remover, and image to Base64 encoder.",
     keywords: "image tools, compress image, resize image, convert jpg, png to webp, background remover"
   },
@@ -13,7 +13,7 @@ export const categories = [
     name: "Vector Tools",
     desc: "Optimize, view, and convert SVG and vector formats client-side.",
     icon: "Sparkles",
-    seoTitle: "Vector & SVG Tools - Optimize, View & Convert - ConvertixLab",
+    seoTitle: "Vector & SVG Tools - Optimize, View & Convert - ILoveConvert",
     seoDesc: "Free online vector utilities. Optimize SVGs, convert SVG to PNG, PNG to SVG trace, and view vector files securely without uploading to servers.",
     keywords: "svg optimizer, svg to png, png to svg, vector viewer, compress svg"
   },
@@ -22,7 +22,7 @@ export const categories = [
     name: "Document Tools",
     desc: "Manage, convert, and secure PDF, Word, Excel, and other document formats.",
     icon: "FileText",
-    seoTitle: "Document & PDF Tools - Convert, Merge & Protect - ConvertixLab",
+    seoTitle: "Document & PDF Tools - Convert, Merge & Protect - ILoveConvert",
     seoDesc: "Fast online PDF and document tools. Merge, split, compress, lock and unlock PDFs. Convert Word, Excel, PowerPoint, and Text to PDF directly.",
     keywords: "pdf merger, split pdf, compress pdf, word to pdf, excel to pdf, encrypt pdf"
   },
@@ -31,7 +31,7 @@ export const categories = [
     name: "Developer Tools",
     desc: "Format, minify, validate, and convert code, JSON, SQL, base64, and regex.",
     icon: "Code",
-    seoTitle: "Developer Utilities & Code Formatters - ConvertixLab",
+    seoTitle: "Developer Utilities & Code Formatters - ILoveConvert",
     seoDesc: "Essential tools for developers: JSON validators, minifiers (HTML, CSS, JS), base64/URL encoders, JWT decoders, SQL formatters, and markdown previewers.",
     keywords: "json validator, html minifier, css minifier, jwt decoder, regex tester, sql formatter"
   },
@@ -40,7 +40,7 @@ export const categories = [
     name: "Text Tools",
     desc: "Analyse, clean, sort, and format text files, words, and characters.",
     icon: "AlignLeft",
-    seoTitle: "Text Processing Tools - Counter, Cleaner & Sorter - ConvertixLab",
+    seoTitle: "Text Processing Tools - Counter, Cleaner & Sorter - ILoveConvert",
     seoDesc: "Free text manipulation tools. Word and character counters, duplicate line removers, case converters, and alphabetical text sorters.",
     keywords: "word counter, remove duplicate lines, case converter, text sorter, character count"
   },
@@ -49,7 +49,7 @@ export const categories = [
     name: "Color Tools",
     desc: "Pick, generate, and convert colors, gradients, and palettes.",
     icon: "Palette",
-    seoTitle: "Color Palette & Gradient Generators - ConvertixLab",
+    seoTitle: "Color Palette & Gradient Generators - ILoveConvert",
     seoDesc: "Create beautiful color schemes. HEX to RGB converters, visual color pickers, CSS gradient generators, and color palette generators.",
     keywords: "hex to rgb, color picker, gradient generator, palette generator, color converter"
   },
@@ -58,7 +58,7 @@ export const categories = [
     name: "Web Tools",
     desc: "Generate and scan QR codes and barcodes for websites and products.",
     icon: "Globe",
-    seoTitle: "Web QR & Barcode Generator & Scanner - ConvertixLab",
+    seoTitle: "Web QR & Barcode Generator & Scanner - ILoveConvert",
     seoDesc: "Generate QR codes and barcodes. Scan QR codes or read barcodes instantly from images using client-side scanning algorithms.",
     keywords: "qr generator, qr scanner, barcode generator, read barcode online, scan qr code"
   }
@@ -76,7 +76,7 @@ export const tools = [
     keywords: "jpg to png, image converter, free png converter, convert jpg online, lightweight image tool",
     faqs: [
       { q: "How to convert JPG to PNG?", a: "Simply upload your JPG file, and our tool will automatically convert and provide a high-quality PNG download link instantly." },
-      { q: "Is this JPG to PNG tool free?", a: "Yes, ConvertixLab provides this tool 100% free with no limits, no registration required." },
+      { q: "Is this JPG to PNG tool free?", a: "Yes, ILoveConvert provides this tool 100% free with no limits, no registration required." },
       { q: "Are uploaded images secure?", a: "Absolutely! All processing is done client-side in your browser. Your images are never sent to any server." }
     ],
     steps: [
@@ -89,7 +89,7 @@ export const tools = [
     slug: "png-to-jpg",
     category: "image-tools",
     name: "PNG to JPG",
-    title: "Convert PNG to JPG Online Free - ConvertixLab",
+    title: "Convert PNG to JPG Online Free - ILoveConvert",
     desc: "Convert PNG files to JPG formats with adjustable quality compression. Fast, safe, and works directly in your browser.",
     h1: "PNG to JPG Converter",
     keywords: "png to jpg, convert png online, png converter, free jpg converter, client-side converter",
@@ -108,10 +108,10 @@ export const tools = [
     slug: "webp-to-png",
     category: "image-tools",
     name: "WEBP to PNG",
-    title: "WEBP to PNG Converter - Free & Secure - ConvertixLab",
+    title: "WEBP to PNG Converter - Free & Secure - ILoveConvert",
     desc: "Convert modern WEBP images back to standard PNG format easily in seconds. 100% client-side, zero image uploads.",
     h1: "WEBP to PNG Converter",
-    keywords: "webp to png, convert webp, convertixlab webp converter, webp image to png, static convert webp",
+    keywords: "webp to png, convert webp, iloveconvert webp converter, webp image to png, static convert webp",
     faqs: [
       { q: "What is WEBP?", a: "WEBP is a modern image format by Google offering superior compression, but it isn't supported by some older software." },
       { q: "Does converting WEBP to PNG reduce quality?", a: "No, PNG is a lossless format, so the original pixels are preserved exactly as they are in the source WEBP." }
@@ -126,7 +126,7 @@ export const tools = [
     slug: "image-compressor",
     category: "image-tools",
     name: "Image Compressor",
-    title: "Compress Image Online Without Quality Loss - ConvertixLab",
+    title: "Compress Image Online Without Quality Loss - ILoveConvert",
     desc: "Reduce image file sizes instantly. Compress JPG, PNG, or WEBP images with real-time file size comparison.",
     h1: "Online Image Compressor",
     keywords: "image compressor, compress image, reduce photo size, online photo shrinker, optimize image size",
@@ -234,7 +234,7 @@ export const tools = [
     slug: "image-to-base64",
     category: "image-tools",
     name: "Image to Base64",
-    title: "Convert Image to Base64 Online - ConvertixLab",
+    title: "Convert Image to Base64 Online - ILoveConvert",
     desc: "Convert image files directly into Base64 URI strings. Perfect for embedding images in HTML, CSS, or JSON documents.",
     h1: "Image to Base64 Converter",
     keywords: "image to base64, base64 encoder, image stringify, data uri generator, inline image css",
@@ -340,34 +340,34 @@ export const tools = [
     slug: "pdf-to-word",
     category: "document-tools",
     name: "PDF to Word",
-    title: "Convert PDF to Word Online Free - Extract Text to DOCX",
-    desc: "Extract text and structural layouts from PDF documents and save them as editable Microsoft Word files.",
-    h1: "PDF to Word Converter",
-    keywords: "pdf to word, convert pdf to docx, extract pdf to word, pdf docx online, editable pdf",
+    title: "Extract PDF Text to Word (.doc) Online Free - ILoveConvert",
+    desc: "Extract selectable text page-by-page from PDF documents and export editable Word-compatible files locally in your browser.",
+    h1: "PDF to Word Text Extractor",
+    keywords: "pdf to word, extract pdf text, pdf to doc online, client side pdf text extractor",
     faqs: [
-      { q: "Is the layout preserved?", a: "Our converter parses document paragraphs, headers, and text streams to preserve the reading order in the output Word file." }
+      { q: "Are complex layouts, tables, or scanned images converted 1:1?", a: "No. Client-side PDF extraction reads selectable text streams page-by-page rather than rebuilding multi-column desktop layouts or OCRing scanned images." }
     ],
     steps: [
-      "Upload your PDF document.",
-      "Our system extracts the text structures.",
-      "Download your editable Word document."
+      "Upload or drop your PDF document.",
+      "Click 'Extract PDF Text' to parse selectable text locally via pdf.js.",
+      "Copy the extracted text or download the Word-compatible .doc file."
     ]
   },
   {
     slug: "word-to-pdf",
     category: "document-tools",
     name: "Word to PDF",
-    title: "Convert Word to PDF Online - Free DOCX to PDF",
-    desc: "Convert Microsoft Word (.docx or .doc) documents into standard, professional PDF format right in your browser.",
-    h1: "Word to PDF Converter",
-    keywords: "word to pdf, convert docx to pdf, free word converter, docx to pdf client, secure docx conversion",
+    title: "Convert Word (.docx) to PDF Online Free - ILoveConvert",
+    desc: "Parse Word (.docx) documents or author formatted text and compile clean multi-page PDF files directly inside your browser.",
+    h1: "Word (.docx) to PDF Converter",
+    keywords: "word to pdf, convert docx to pdf, free word converter, docx to pdf browser",
     faqs: [
-      { q: "How does the conversion occur?", a: "It builds a preview of the Word document content and compiles it using a PDF page compiler, fully client-side for maximum speed and security." }
+      { q: "How does .docx conversion work?", a: "It unzips your .docx document locally using JSZip, extracts paragraphs and headings from word/document.xml, and compiles wrapped multi-page PDF pages." }
     ],
     steps: [
-      "Choose a .docx file.",
-      "Preview the parsed document text.",
-      "Click 'Generate PDF' to compile and download the PDF."
+      "Drop a .docx file or edit document text directly in the editor.",
+      "Review the document title and extracted paragraphs.",
+      "Click 'Convert & Generate PDF' to download."
     ]
   },
   {
@@ -443,50 +443,50 @@ export const tools = [
     category: "document-tools",
     name: "PDF Protect",
     title: "Protect PDF Online - Encrypt PDF with Password",
-    desc: "Add strong encryption and passwords to your PDF files to protect confidential information from unauthorized access.",
+    desc: "Add 128-bit RC4 password encryption to your PDF files locally so confidential documents require your password to open.",
     h1: "Protect PDF with Password",
     keywords: "protect pdf, encrypt pdf, lock pdf with password, secure pdf file, restrict pdf permissions",
     faqs: [
-      { q: "What level of encryption is used?", a: "The tool utilizes standard 128-bit RC4 / AES equivalent encryption formats supported by pdf-lib to safeguard your files." }
+      { q: "What level of encryption is used?", a: "The tool applies standard 128-bit RC4 PDF password encryption directly in browser memory." }
     ],
     steps: [
       "Upload the PDF you want to secure.",
-      "Enter and confirm a strong password.",
-      "Click 'Encrypt & Protect' to download your secure PDF."
+      "Enter a strong open password.",
+      "Click 'Encrypt & Protect PDF' to download your locked file."
     ]
   },
   {
     slug: "excel-to-pdf",
     category: "document-tools",
     name: "Excel to PDF",
-    title: "Convert Excel to PDF Online - XLSX to PDF",
-    desc: "Convert Excel sheets (.xlsx, .xls) into printable PDF formats. View columns, rows, and grid lines perfectly formatted.",
-    h1: "Excel to PDF Converter",
-    keywords: "excel to pdf, convert xlsx to pdf, spreadsheet to pdf, print excel to pdf, free xlsx converter",
+    title: "Convert Excel (.xlsx & .csv) to PDF Online - ILoveConvert",
+    desc: "Parse Excel workbooks (.xlsx) or CSV sheets, preview and edit rows, and export clean tabular PDF pages directly in your browser.",
+    h1: "Excel & CSV to PDF Converter",
+    keywords: "excel to pdf, convert xlsx to pdf, csv to pdf, spreadsheet to pdf, browser xlsx converter",
     faqs: [
-      { q: "Does it support multiple sheets?", a: "Yes, each spreadsheet tab is converted to separate pages or sections in the output PDF document." }
+      { q: "Does it support multi-sheet Excel workbooks?", a: "Yes. All worksheets parsed from your .xlsx workbook can be switched in preview and exported as separate sections in the generated PDF." }
     ],
     steps: [
-      "Select an Excel sheet file.",
-      "Preview the parsed rows/columns.",
-      "Click 'Convert to PDF' and download."
+      "Drop an .xlsx or .csv file (or edit the table directly).",
+      "Switch sheets or adjust cells if needed.",
+      "Click 'Export Table to PDF' and download."
     ]
   },
   {
     slug: "ppt-to-pdf",
     category: "document-tools",
     name: "PPT to PDF",
-    title: "Convert PPT to PDF Online - PowerPoint to PDF",
-    desc: "Convert PowerPoint slide presentations (.pptx, .ppt) to PDF format. Slides are formatted correctly as PDF pages.",
-    h1: "PowerPoint to PDF Converter",
-    keywords: "ppt to pdf, convert pptx to pdf, powerpoint to pdf online, export slides to pdf, slide converter",
+    title: "Slide-to-PDF Builder & PPTX Text Importer - ILoveConvert",
+    desc: "Import text from PowerPoint (.pptx) presentations or compose slide decks directly and export them as landscape PDF pages.",
+    h1: "Slide-to-PDF Builder (.pptx Importer)",
+    keywords: "ppt to pdf, convert pptx to pdf, slide to pdf builder, powerpoint text to pdf",
     faqs: [
-      { q: "Are slide layouts and text shapes kept?", a: "Yes, slide titles, paragraphs, and lists are arranged page-by-page inside the compiled PDF document." }
+      { q: "Does it render animations, SmartArt, and embedded charts 1:1?", a: "No. In-browser .pptx parsing imports slide headings and body text into editable landscape PDF slides rather than rendering complex PowerPoint vector/media effects." }
     ],
     steps: [
-      "Upload a PowerPoint presentation.",
-      "Our parser loads presentation slides.",
-      "Download your presentation as a multi-page PDF."
+      "Optional: drop a .pptx file to import slide titles and body text, or write slides directly.",
+      "Review or add slides in the builder.",
+      "Click 'Export Slides as PDF' to download."
     ]
   },
   {
@@ -512,7 +512,7 @@ export const tools = [
     slug: "json-formatter",
     category: "developer-tools",
     name: "JSON Formatter",
-    title: "JSON Formatter & Beautifier Online - ConvertixLab",
+    title: "JSON Formatter & Beautifier Online - ILoveConvert",
     desc: "Clean, indent, and format raw JSON strings. Beautify nested JSON code with customizable indent spacings.",
     h1: "JSON Formatter & Beautifier",
     keywords: "json formatter, beautify json, pretty print json, format json string, json syntax helper",
@@ -904,24 +904,25 @@ export const tools = [
   {
     slug: "gradient-generator",
     category: "color-tools",
-    name: "CSS Gradient Generator - Linear & Radial Gradients",
+    name: "Gradient Generator",
+    title: "CSS Gradient Generator - Linear & Radial Gradients - ILoveConvert",
     desc: "Create beautiful CSS gradients visually. Generate linear or radial gradient background styles with multiple color stops.",
     h1: "CSS Gradient Generator",
     keywords: "gradient generator, css gradient, linear gradient, radial gradient, gradient background maker",
     faqs: [
-      { q: "Can I add multiple color stops?", a: "Yes, click along the gradient slider to add as many colors as you want, and slide them to adjust ratios." }
+      { q: "Can I add multiple color stops?", a: "Yes, select custom color stops, switch between linear and radial modes, adjust angles, and copy the CSS rule." }
     ],
     steps: [
       "Choose linear or radial gradient style.",
-      "Add and select colors on the slider track.",
-      "Adjust gradient angle or positioning.",
-      "Copy the generated `background: linear-gradient(...)` CSS rule."
+      "Pick color stops and angle.",
+      "Copy the generated background CSS rule."
     ]
   },
   {
     slug: "palette-generator",
     category: "color-tools",
-    name: "Color Palette Generator - Design Color Schemes",
+    name: "Color Palette Generator",
+    title: "Color Palette Generator - Design Color Schemes - ILoveConvert",
     desc: "Generate professional color schemes. Extract complementary, triadic, monochromatic, or random palettes.",
     h1: "Color Palette Generator",
     keywords: "palette generator, color scheme generator, website color palette, matching colors creator",
@@ -940,7 +941,7 @@ export const tools = [
     slug: "qr-code-generator",
     category: "web-tools",
     name: "QR Code Generator",
-    title: "Free QR Code Generator Online - ConvertixLab",
+    title: "Free QR Code Generator Online - ILoveConvert",
     desc: "Generate high-quality QR codes for URLs, text, Wi-Fi details, emails, or phone numbers. Customize color and size.",
     h1: "Online QR Code Generator",
     keywords: "qr code generator, make qr code, free qr generator, custom qr code, url to qr code",
@@ -957,51 +958,51 @@ export const tools = [
     slug: "qr-scanner",
     category: "web-tools",
     name: "QR Scanner",
-    title: "QR Code Scanner Online - Scan QR from Camera & Images",
-    desc: "Scan and read QR codes instantly. Upload QR images or use your camera to scan codes directly in the browser.",
+    title: "QR Code Scanner Online - Scan from Camera or Images - ILoveConvert",
+    desc: "Decode QR codes locally using jsQR from uploaded screenshots or your device camera stream.",
     h1: "QR Code Scanner",
-    keywords: "qr scanner, scan qr code, read qr online, camera qr scanner, upload qr image",
+    keywords: "qr scanner, scan qr code, read qr online, camera qr scanner, upload qr image, jsqr",
     faqs: [
-      { q: "Does the camera scan record video?", a: "No. The camera stream is parsed purely local in your browser to extract the QR code. No media data is saved or uploaded." }
+      { q: "Does the camera or image scanner send frames to a server?", a: "No. Images and video frames are decoded locally on-device with jsQR." }
     ],
     steps: [
-      "Upload a QR image, or click 'Start Camera' and grant permissions.",
-      "Point your camera at the QR code.",
-      "Read or open the decoded URL text instantly."
+      "Upload a QR code image or click 'Start Camera' and grant camera permission.",
+      "Point at the QR code or wait a moment for frame decoding.",
+      "Copy the decoded text or open detected URLs directly."
     ]
   },
   {
     slug: "barcode-generator",
     category: "web-tools",
     name: "Barcode Generator",
-    title: "Barcode Generator Online - Generate Barcodes Free",
-    desc: "Generate barcodes in formats like CODE128, EAN-13, UPC-A, and Code39. Enter product IDs and download barcode images.",
+    title: "Barcode Generator Online - CODE128 Barcodes Free - ILoveConvert",
+    desc: "Generate scannable CODE128 product barcodes cleanly in your browser and export crisp PNG images.",
     h1: "Online Barcode Generator",
-    keywords: "barcode generator, create barcode online, code128 generator, ean13 barcode, product label maker",
+    keywords: "barcode generator, create barcode online, code128 generator, product label maker",
     faqs: [
-      { q: "What format should I use?", a: "CODE128 is excellent for general alphanumeric data. EAN-13 and UPC-A are standard for retail products globally." }
+      { q: "What format does it generate?", a: "Generates standard CODE128 alphanumeric barcodes onto an HTML5 Canvas with configurable height and bar width." }
     ],
     steps: [
-      "Select barcode standard format.",
-      "Enter your alphanumeric text or product code.",
-      "Download the generated barcode image."
+      "Enter your alphanumeric barcode value.",
+      "Adjust bar height and scale multiplier.",
+      "Download the generated PNG barcode."
     ]
   },
   {
     slug: "barcode-reader",
     category: "web-tools",
     name: "Barcode Reader",
-    title: "Barcode Reader Online - Scan Barcodes from Images",
-    desc: "Scan and decode product barcodes from images or using your device's camera. Fast and fully client-side.",
+    title: "Barcode Reader Online - Decode Barcodes from Images - ILoveConvert",
+    desc: "Scan and decode 1D/2D product barcodes from images or camera streams using native BarcodeDetector and ZXing fallback.",
     h1: "Barcode Reader & Scanner",
-    keywords: "barcode reader, scan barcode, read barcode from image, ean scanner online, barcode validator",
+    keywords: "barcode reader, scan barcode, read barcode from image, code128 scanner, zxing browser",
     faqs: [
-      { q: "Can it read barcodes from a phone screen?", a: "Yes, just upload an image screenshot of the barcode, or point your webcam at it." }
+      { q: "Which browsers and formats are supported?", a: "Uses the browser's native BarcodeDetector API when available and automatically falls back to ZXing MultiFormatReader in browsers like Firefox or Safari for CODE128, EAN-13, UPC-A, Code 39, ITF, and QR." }
     ],
     steps: [
-      "Select or take a photo of a barcode.",
-      "The tool analyzes and decodes the number.",
-      "Copy the decoded barcode digits."
+      "Drop or select an image containing a clear barcode.",
+      "The reader decodes it using BarcodeDetector or ZXing.",
+      "Copy the decoded code and detected symbology."
     ]
   }
 ];

@@ -1,101 +1,67 @@
 "use client";
 
 import Link from "next/link";
-import { useFavorites } from "../hooks/useFavorites";
-import { Heart, ArrowRight } from "lucide-react";
-import * as LucideIcons from "lucide-react";
+import {
+  Image as ImageIcon,
+  Sparkles,
+  FileText,
+  Code2,
+  AlignLeft,
+  Palette,
+  QrCode,
+  ArrowUpRight,
+  Wrench,
+} from "lucide-react";
+import { CATEGORY_STYLE } from "../lib/site";
+import FavoriteButton from "./FavoriteButton";
 
-export default function ToolCard({ tool }) {
-  const { isFavorite, toggleFavorite } = useFavorites();
-  const favorited = isFavorite(tool.slug);
+const CATEGORY_ICONS = {
+  "image-tools": ImageIcon,
+  "vector-tools": Sparkles,
+  "document-tools": FileText,
+  "developer-tools": Code2,
+  "text-tools": AlignLeft,
+  "color-tools": Palette,
+  "web-tools": QrCode,
+};
 
-  // Map category to a display name
-  const catNames = {
-    "image-tools": "Image",
-    "vector-tools": "Vector",
-    "document-tools": "Document",
-    "developer-tools": "Developer",
-    "text-tools": "Text",
-    "color-tools": "Color",
-    "web-tools": "Web"
+export default function ToolCard({ tool, compact = false }) {
+  const meta = CATEGORY_STYLE[tool.category] || {
+    short: "Utility",
+    color: "#5B4EE8",
+    tint: "rgba(91, 78, 232, 0.1)",
   };
-
-  const getCategoryColor = (cat) => {
-    switch(cat) {
-      case "image-tools": return "#3b82f6";
-      case "vector-tools": return "#ec4899";
-      case "document-tools": return "#10b981";
-      case "developer-tools": return "#8b5cf6";
-      case "text-tools": return "#f59e0b";
-      case "color-tools": return "#ef4444";
-      case "web-tools": return "#14b8a6";
-      default: return "#6b7280";
-    }
-  };
+  const Icon = CATEGORY_ICONS[tool.category] || Wrench;
+  const href = `/tools/${tool.category}/${tool.slug}/`;
 
   return (
-    <div className="glass-card tool-card animate-slide-up" style={{ display: "flex", flexDirection: "column", height: "100%", position: "relative" }}>
-      {/* Category Badge & Favorite Toggle */}
-      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "1rem" }}>
-        <span 
-          style={{
-            fontSize: "0.75rem",
-            fontWeight: "700",
-            textTransform: "uppercase",
-            color: getCategoryColor(tool.category),
-            backgroundColor: `${getCategoryColor(tool.category)}15`,
-            padding: "0.25rem 0.6rem",
-            borderRadius: "9999px"
-          }}
-        >
-          {catNames[tool.category] || "Tool"}
-        </span>
-
-        <button
-          onClick={(e) => {
-            e.preventDefault();
-            e.stopPropagation();
-            toggleFavorite(tool.slug);
-          }}
-          style={{
-            background: "none",
-            border: "none",
-            cursor: "pointer",
-            color: favorited ? "var(--error)" : "var(--text-muted)",
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
-            padding: "0.25rem",
-            transition: "all 0.2s ease"
-          }}
-          aria-label={favorited ? "Remove from bookmarks" : "Add to bookmarks"}
-        >
-          <Heart size={18} fill={favorited ? "currentColor" : "none"} />
-        </button>
+    <article
+      className={`ilc-tool-card ${compact ? "is-compact" : ""}`}
+      style={{
+        "--cat-color": meta.color,
+        "--cat-tint": meta.tint,
+        "--cat-dark-color": meta.darkColor || meta.color,
+        "--cat-dark-tint": meta.darkTint || meta.tint,
+      }}
+    >
+      <div className="ilc-tool-card-top">
+        <div className="ilc-cat-pill">
+          <span className="ilc-cat-icon-box" aria-hidden="true">
+            <Icon size={15} />
+          </span>
+          <span>{meta.short}</span>
+        </div>
+        <FavoriteButton slug={tool.slug} />
       </div>
 
-      <h3 style={{ fontSize: "1.15rem", fontWeight: "700", marginBottom: "0.5rem", color: "var(--text-primary)" }}>
-        {tool.name}
-      </h3>
-      
-      <p style={{ fontSize: "0.9rem", color: "var(--text-secondary)", marginBottom: "1.5rem", flexGrow: 1 }}>
-        {tool.desc}
-      </p>
-
-      <Link 
-        href={`/tools/${tool.category}/${tool.slug}/`}
-        className="btn btn-secondary"
-        style={{
-          width: "100%",
-          padding: "0.6rem 1rem",
-          fontSize: "0.85rem",
-          marginTop: "auto",
-          justifyContent: "space-between"
-        }}
-      >
-        <span>Open Tool</span>
-        <ArrowRight size={14} />
+      <Link href={href} className="ilc-tool-card-body">
+        <h3 className="ilc-tool-card-title">{tool.name}</h3>
+        <p className="ilc-tool-card-desc">{tool.desc}</p>
+        <span className="ilc-tool-card-cta">
+          <span>Launch tool</span>
+          <ArrowUpRight size={14} className="ilc-tool-card-arrow" aria-hidden="true" />
+        </span>
       </Link>
-    </div>
+    </article>
   );
 }

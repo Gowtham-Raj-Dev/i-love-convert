@@ -1,55 +1,112 @@
+import { Inter, Plus_Jakarta_Sans, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
+import CommandPalette from "../components/CommandPalette";
+import { SITE } from "../lib/site";
+import { ROBOTS, orgPersonJsonLd } from "../lib/seo";
+import { THEME_SCRIPT } from "../hooks/useTheme";
+
+const inter = Inter({
+  subsets: ["latin"],
+  variable: "--font-inter",
+  display: "swap",
+});
+
+const plusJakarta = Plus_Jakarta_Sans({
+  subsets: ["latin"],
+  weight: ["500", "600", "700", "800"],
+  variable: "--font-jakarta",
+  display: "swap",
+});
+
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
+  variable: "--font-mono",
+  display: "swap",
+});
 
 export const metadata = {
-  metadataBase: new URL("https://gowthamraj2003.github.io/tools"),
-  title: "ILoveConvert - Free Online Multi-Tools & File Converters",
-  description: "Convert, format, edit, compress, and analyze text, images, and documents securely in your browser. Fast, free, and lightweight developer and creator tools.",
-  keywords: ["online tools", "image converter", "pdf tools", "code formatter", "base64 encoder", "color picker", "qr generator"],
-  authors: [{ name: "ILoveConvert" }],
-  creator: "ILoveConvert",
-  publisher: "ILoveConvert",
-  robots: { index: true, follow: true },
+  metadataBase: new URL(SITE.url),
+  title: {
+    default: "ILoveConvert — Browser-Based Utility Studio (54 Free Tools)",
+    template: "%s",
+  },
+  description: SITE.description,
+  keywords: [
+    "iloveconvert",
+    "online file converter",
+    "image compressor",
+    "merge pdf",
+    "split pdf",
+    "word to pdf",
+    "excel to pdf",
+    "json formatter",
+    "qr code generator",
+    "qr scanner",
+    "browser utility tools",
+  ],
+  authors: [{ name: SITE.creatorName, url: SITE.creatorUrl }],
+  creator: SITE.creatorName,
+  publisher: SITE.orgName,
+  robots: ROBOTS,
   alternates: {
-    canonical: "./",
+    canonical: `${SITE.url}/`,
   },
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: "https://gowthamraj2003.github.io/tools",
-    title: "ILoveConvert - Free Online Multi-Tools & File Converters",
-    description: "Convert, format, edit, compress, and analyze text, images, and documents securely inside your browser.",
-    siteName: "ILoveConvert",
+    url: `${SITE.url}/`,
+    siteName: SITE.name,
+    title: "ILoveConvert — Everything You Need to Convert, Create & Optimize",
+    description: SITE.description,
+    images: [
+      {
+        url: SITE.ogImage,
+        width: 1200,
+        height: 630,
+        alt: "ILoveConvert — Swiss-editorial browser utility studio",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "ILoveConvert - Free Online Multi-Tools & File Converters",
-    description: "Convert, format, edit, compress, and analyze text, images, and documents securely inside your browser.",
-  }
+    title: "ILoveConvert — 54 Free Browser-Based Tools",
+    description: SITE.description,
+    images: [SITE.ogImage],
+  },
+  icons: {
+    icon: [
+      { url: "/icon.svg", type: "image/svg+xml" },
+      { url: "/favicon-48.png", sizes: "48x48", type: "image/png" },
+    ],
+    apple: [{ url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
+  },
+  manifest: "/manifest.webmanifest",
 };
-
-const themeScript = `
-  (function() {
-    try {
-      var saved = localStorage.getItem('theme');
-      var system = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-      var theme = saved || system;
-      document.documentElement.setAttribute('data-theme', theme);
-    } catch (e) {}
-  })();
-`;
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html
+      lang="en"
+      className={`${inter.variable} ${plusJakarta.variable} ${jetbrainsMono.variable}`}
+      suppressHydrationWarning
+    >
       <head>
-        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+        <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
+        <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(orgPersonJsonLd()) }}
+        />
+        <script async src={SITE.adminTracker} />
       </head>
       <body>
         <Navbar />
-        <main>{children}</main>
+        <main className="ilc-main">{children}</main>
         <Footer />
+        <CommandPalette />
       </body>
     </html>
   );

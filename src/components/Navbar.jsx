@@ -1,219 +1,258 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useTheme } from "../hooks/useTheme";
-import { categories } from "../data/tools";
 import {
-  Sun,
-  Moon,
+  Search,
+  Heart,
+  Clock,
+  ChevronDown,
   Menu,
   X,
-  Search,
-  ChevronDown,
-  Heart,
-  Wrench
+  ArrowUpRight,
 } from "lucide-react";
+import Logo from "./Logo";
+import ThemeToggle from "./ThemeToggle";
+import { categories } from "../data/tools";
+import { useFavorites } from "../hooks/useFavorites";
+import { useRecentTools } from "../hooks/useRecentTools";
+
+const PRIMARY_LINKS = [
+  { label: "All Tools", href: "/tools/" },
+  { label: "Image", href: "/category/image-tools/" },
+  { label: "PDF", href: "/category/document-tools/" },
+  { label: "Developer", href: "/category/developer-tools/" },
+  { label: "Text", href: "/category/text-tools/" },
+  { label: "Color", href: "/category/color-tools/" },
+];
+
+const MORE_LINKS = [
+  { label: "Vector & SVG Tools", href: "/category/vector-tools/" },
+  { label: "Web & QR Tools", href: "/category/web-tools/" },
+  { label: "Recently Used", href: "/recently-used/" },
+  { label: "Favorites", href: "/favorites/" },
+  { label: "About ILoveConvert", href: "/about/" },
+  { label: "Contact", href: "/contact/" },
+];
 
 export default function Navbar() {
-  const { theme, toggleTheme } = useTheme();
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [dropdownOpen, setDropdownOpen] = useState(false);
-  const [mounted, setMounted] = useState(false);
   const pathname = usePathname();
+  const { favorites } = useFavorites();
+  const { recentSlugs } = useRecentTools();
+  const [moreOpen, setMoreOpen] = useState(false);
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const moreRef = useRef(null);
+
+  const closeMenus = () => {
+    setMoreOpen(false);
+    setMobileOpen(false);
+  };
 
   useEffect(() => {
-    setMounted(true);
+    const onOutside = (e) => {
+      if (moreRef.current && !moreRef.current.contains(e.target)) {
+        setMoreOpen(false);
+      }
+    };
+    document.addEventListener("mousedown", onOutside);
+    return () => document.removeEventListener("mousedown", onOutside);
   }, []);
 
-  // Close menus on page change
   useEffect(() => {
-    setMobileMenuOpen(false);
-    setDropdownOpen(false);
-  }, [pathname]);
+    document.body.style.overflow = mobileOpen ? "hidden" : "";
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [mobileOpen]);
 
-  const toggleMobileMenu = () => setMobileMenuOpen(!mobileMenuOpen);
-  const toggleDropdown = () => setDropdownOpen(!dropdownOpen);
+  const openCommandPalette = () => {
+    if (typeof window !== "undefined") {
+      window.dispatchEvent(new Event("ilc-open-command"));
+    }
+  };
 
   return (
-    <nav className="navbar">
-      <div className="container nav-container">
-        {/* Logo */}
-        <Link href="/" className="logo"><Wrench size={26} color="var(--accent-primary)" /><span className="logo-text">ILove<span className="logo-accent">Convert</span></span></Link>
-
-        {/* Desktop Links */}
-        <div className="nav-links">
-          <Link
-            href="/"
-            className={`nav-link ${pathname === "/" ? "active" : ""}`}
-          >
-            Home
-          </Link>
-
-          {/* Categories Dropdown */}
-          <div
-            className="dropdown-wrapper"
-            style={{ position: "relative" }}
-            onMouseEnter={() => setDropdownOpen(true)}
-            onMouseLeave={() => setDropdownOpen(false)}
-          >
-            <button
-              className="nav-link dropdown-toggle"
-              onClick={toggleDropdown}
-              style={{
-                background: "none",
-                border: "none",
-                display: "flex",
-                alignItems: "center",
-                gap: "0.25rem",
-                cursor: "pointer"
-              }}
-            >
-              Categories <ChevronDown size={16} />
-            </button>
-
-            {dropdownOpen && (
-              <div
-                className="dropdown-menu animate-fade-in"
-                style={{
-                  position: "absolute",
-                  top: "100%",
-                  left: "0",
-                  backgroundColor: "var(--bg-surface)",
-                  border: "1px solid var(--border)",
-                  borderRadius: "var(--border-radius)",
-                  boxShadow: "var(--shadow-lg)",
-                  padding: "0.75rem 0",
-                  minWidth: "200px",
-                  zIndex: 1000,
-                  display: "flex",
-                  flexDirection: "column",
-                  gap: "0.25rem"
-                }}
-              >
-                {categories.map((cat) => (
-                  <Link
-                    key={cat.id}
-                    href={`/category/${cat.id}/`}
-                    className="dropdown-item"
-                    style={{
-                      padding: "0.5rem 1.25rem",
-                      fontSize: "0.9rem",
-                      color: "var(--text-secondary)",
-                      display: "block",
-                      transition: "all 0.15s ease"
-                    }}
-                  >
-                    {cat.name}
-                  </Link>
-                ))}
-              </div>
-            )}
+    <>
+      <header className="ilc-navbar">
+        <div className="ilc-container ilc-nav-inner">
+          <div className="ilc-nav-left">
+            <Link href="/" className="ilc-brand-link" aria-label="ILoveConvert Home">
+              <Logo size={30} />
+            </Link>
           </div>
 
-          <Link
-            href="/favorites/"
-            className={`nav-link ${pathname === "/favorites/" ? "active" : ""}`}
-            style={{ display: "flex", alignItems: "center", gap: "0.25rem" }}
-          >
-            <Heart size={16} /> Favorites
-          </Link>
-
-          <Link
-            href="/about/"
-            className={`nav-link ${pathname === "/about/" ? "active" : ""}`}
-          >
-            About
-          </Link>
-
-          {/* Theme Toggle */}
-          {mounted && (
-            <button
-              onClick={toggleTheme}
-              className="theme-toggle-btn"
-              aria-label="Toggle theme"
-            >
-              {theme === "dark" ? <Sun size={20} /> : <Moon size={20} />}
-            </button>
-          )}
-
-          {/* Mobile Menu Icon */}
-          <button
-            className="mobile-toggle"
-            onClick={toggleMobileMenu}
-            aria-label="Open mobile menu"
-          >
-            <Menu size={24} />
-          </button>
-        </div>
-      </div>
-
-      {/* CSS Rules for Desktop and Mobile Navbar adjustment */}
-      <style jsx global>{`
-        @media (max-width: 768px) {
-          .nav-links {
-            display: none !important;
-          }
-        }
-        .dropdown-item:hover {
-          background-color: var(--accent-light);
-          color: var(--accent) !important;
-        }
-      `}</style>
-
-      {/* Mobile Drawer Navigation */}
-      <div
-        className={`mobile-menu-overlay ${mobileMenuOpen ? "open" : ""}`}
-        onClick={toggleMobileMenu}
-      />
-      <div className={`sidebar ${mobileMenuOpen ? "open" : ""}`}>
-        <div className="sidebar-header">
-          <span className="logo" style={{ fontSize: "1.2rem" }}><Wrench size={22} color="var(--accent-primary)" /><span className="logo-text">ILove<span className="logo-accent">Convert</span></span></span>
-          <button
-            onClick={toggleMobileMenu}
-            style={{ background: "none", border: "none", cursor: "pointer", color: "var(--text-primary)" }}
-          >
-            <X size={24} />
-          </button>
-        </div>
-
-        <div className="sidebar-nav">
-          <Link href="/" className="sidebar-link">Home</Link>
-
-          <div style={{ padding: "0.5rem 0" }}>
-            <p style={{ fontSize: "0.85rem", fontWeight: "700", textTransform: "uppercase", color: "var(--text-muted)", marginBottom: "0.5rem" }}>
-              Categories
-            </p>
-            <div style={{ display: "flex", flexDirection: "column", gap: "0.5rem", paddingLeft: "0.5rem" }}>
-              {categories.map((cat) => (
-                <Link key={cat.id} href={`/category/${cat.id}/`} className="sidebar-link" style={{ fontSize: "0.95rem", padding: "0.25rem 0", border: "none" }}>
-                  {cat.name}
+          <nav className="ilc-nav-center" aria-label="Main navigation">
+            {PRIMARY_LINKS.map((item) => {
+              const active =
+                pathname === item.href ||
+                (item.href !== "/tools/" && pathname?.startsWith(item.href));
+              return (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  className={`ilc-nav-link ${active ? "is-active" : ""}`}
+                >
+                  {item.label}
                 </Link>
-              ))}
+              );
+            })}
+
+            <div className="ilc-more-wrap" ref={moreRef}>
+              <button
+                type="button"
+                className={`ilc-nav-link ilc-nav-more-btn ${moreOpen ? "is-open" : ""}`}
+                onClick={() => setMoreOpen((v) => !v)}
+                aria-expanded={moreOpen}
+              >
+                <span>More</span>
+                <ChevronDown size={14} className="ilc-more-chevron" />
+              </button>
+
+              {moreOpen && (
+                <div className="ilc-more-menu" role="menu">
+                  {MORE_LINKS.map((item) => (
+                    <Link
+                      key={item.href}
+                      href={item.href}
+                      className="ilc-more-item"
+                      role="menuitem"
+                      onClick={closeMenus}
+                    >
+                      <span>{item.label}</span>
+                      <ArrowUpRight size={13} aria-hidden="true" />
+                    </Link>
+                  ))}
+                </div>
+              )}
             </div>
+          </nav>
+
+          <div className="ilc-nav-right">
+            <button
+              type="button"
+              onClick={openCommandPalette}
+              className="ilc-nav-search-btn"
+              aria-label="Search tools (Ctrl+K)"
+              title="Search tools (Ctrl+K)"
+            >
+              <Search size={16} aria-hidden="true" />
+              <span className="ilc-nav-search-label">Search</span>
+              <kbd className="ilc-nav-search-kbd">Ctrl K</kbd>
+            </button>
+
+            <Link
+              href="/favorites/"
+              className={`ilc-icon-btn ilc-badge-btn ${
+                pathname === "/favorites/" ? "is-active" : ""
+              }`}
+              aria-label={`Favorites (${favorites.length})`}
+              title="Favorites"
+            >
+              <Heart size={18} aria-hidden="true" />
+              {favorites.length > 0 && (
+                <span className="ilc-count-badge">{favorites.length}</span>
+              )}
+            </Link>
+
+            <Link
+              href="/recently-used/"
+              className={`ilc-icon-btn ilc-badge-btn ilc-hide-xs ${
+                pathname === "/recently-used/" ? "is-active" : ""
+              }`}
+              aria-label={`Recently used (${recentSlugs.length})`}
+              title="Recently Used"
+            >
+              <Clock size={18} aria-hidden="true" />
+              {recentSlugs.length > 0 && (
+                <span className="ilc-count-dot" aria-hidden="true" />
+              )}
+            </Link>
+
+            <ThemeToggle />
+
+            <button
+              type="button"
+              className="ilc-icon-btn ilc-mobile-menu-btn"
+              onClick={() => setMobileOpen(true)}
+              aria-label="Open navigation menu"
+            >
+              <Menu size={20} />
+            </button>
+          </div>
+        </div>
+      </header>
+
+      {mobileOpen && (
+        <div
+          className="ilc-drawer-overlay"
+          onClick={() => setMobileOpen(false)}
+          aria-hidden="true"
+        />
+      )}
+
+      <aside
+        className={`ilc-mobile-drawer ${mobileOpen ? "is-open" : ""}`}
+        aria-label="Mobile navigation"
+      >
+        <div className="ilc-drawer-head">
+          <Link href="/" onClick={() => setMobileOpen(false)}>
+            <Logo size={28} />
+          </Link>
+          <button
+            type="button"
+            className="ilc-icon-btn"
+            onClick={() => setMobileOpen(false)}
+            aria-label="Close navigation menu"
+          >
+            <X size={20} />
+          </button>
+        </div>
+
+        <div className="ilc-drawer-body">
+          <div className="ilc-drawer-group">
+            <Link href="/tools/" className="ilc-drawer-link" onClick={closeMenus}>
+              All 54 Tools
+            </Link>
+            <Link href="/favorites/" className="ilc-drawer-link" onClick={closeMenus}>
+              Favorites {favorites.length > 0 ? `(${favorites.length})` : ""}
+            </Link>
+            <Link href="/recently-used/" className="ilc-drawer-link" onClick={closeMenus}>
+              Recently Used
+            </Link>
           </div>
 
-          <Link href="/favorites/" className="sidebar-link" style={{ display: "flex", alignItems: "center", gap: "0.5rem" }}>
-            <Heart size={18} /> Bookmarks
-          </Link>
-          <Link href="/about/" className="sidebar-link">About Us</Link>
-          <Link href="/contact/" className="sidebar-link">Contact</Link>
-        </div>
+          <div className="ilc-drawer-section-label">Categories</div>
+          <div className="ilc-drawer-group">
+            {categories.map((cat) => (
+              <Link
+                key={cat.id}
+                href={`/category/${cat.id}/`}
+                className="ilc-drawer-link"
+                onClick={closeMenus}
+              >
+                {cat.name}
+              </Link>
+            ))}
+          </div>
 
-        <div style={{ marginTop: "auto", display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-          <span>Dark Mode</span>
-          {mounted && (
-            <button
-              onClick={toggleTheme}
-              className="theme-toggle-btn"
-              style={{ width: "44px", height: "44px" }}
-            >
-              {theme === "dark" ? <Sun size={20} /> : <Moon size={20} />}
-            </button>
-          )}
+          <div className="ilc-drawer-section-label">Studio</div>
+          <div className="ilc-drawer-group">
+            <Link href="/about/" className="ilc-drawer-link" onClick={closeMenus}>
+              About ILoveConvert
+            </Link>
+            <Link href="/contact/" className="ilc-drawer-link" onClick={closeMenus}>
+              Contact
+            </Link>
+            <Link href="/privacy-policy/" className="ilc-drawer-link" onClick={closeMenus}>
+              Privacy Policy
+            </Link>
+            <Link href="/terms-of-service/" className="ilc-drawer-link" onClick={closeMenus}>
+              Terms of Service
+            </Link>
+          </div>
         </div>
-      </div>
-    </nav >
+      </aside>
+    </>
   );
 }

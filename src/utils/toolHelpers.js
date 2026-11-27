@@ -207,10 +207,10 @@ export const minifyCSS = (css) => {
 export const minifyJS = (js) => {
   if (!js) return "";
   return js
-    .replace(/\/\*[\s\S]*?\*\//g, "")  // multiline comments
-    .replace(/\/\/[^\n]*\n/g, "")      // singleline comments
-    .replace(/\s+/g, " ")             // collapse whitespaces
-    .replace(/\s*([=\+\-\*\/\{\}\(\)\[\];,\?:\!])\s*/g, "$1") // spaces around syntax
+    .replace(/\/\*[\s\S]*?\*\//g, "")
+    .replace(/(^|[^:])\/\/[^\n]*/g, "$1")
+    .replace(/\s+/g, " ")
+    .replace(/\s*([=\+\-\*\{\}\(\)\[\];,\?:\!])\s*/g, "$1")
     .trim();
 };
 

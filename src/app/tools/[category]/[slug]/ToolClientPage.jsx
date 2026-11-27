@@ -1,118 +1,167 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
+import { Share2, Check, ShieldCheck, ArrowLeft } from "lucide-react";
 import { useRecentTools } from "../../../../hooks/useRecentTools";
-import { useFavorites } from "../../../../hooks/useFavorites";
+import { CATEGORY_STYLE } from "../../../../lib/site";
 import ToolRenderer from "../../../../tools/ToolRenderer";
+import FavoriteButton from "../../../../components/FavoriteButton";
+import ToolWorkspace from "../../../../components/ToolWorkspace";
+import ToolCard from "../../../../components/ToolCard";
 import FAQAccordion from "../../../../components/FAQAccordion";
-import AdSense from "../../../../components/AdSense";
-import { Heart, Share2, Copy, Check } from "lucide-react";
 
-export default function ToolClientPage({ tool, categoryName }) {
+export default function ToolClientPage({ tool, categoryName, relatedTools = [] }) {
   const { addRecentTool } = useRecentTools();
-  const { isFavorite, toggleFavorite } = useFavorites();
   const [shareCopied, setShareCopied] = useState(false);
-  const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
-    setMounted(true);
     addRecentTool(tool.slug);
-  }, [tool.slug]);
+  }, [tool.slug, addRecentTool]);
 
   const handleShare = () => {
-    if (typeof window !== "undefined") {
-      navigator.clipboard.writeText(window.location.href);
-      setShareCopied(true);
-      setTimeout(() => setShareCopied(false), 2000);
-    }
+    if (typeof window === "undefined") return;
+    navigator.clipboard.writeText(window.location.href);
+    setShareCopied(true);
+    setTimeout(() => setShareCopied(false), 1800);
   };
 
-  const favorited = mounted && isFavorite(tool.slug);
+  const catStyle = CATEGORY_STYLE[tool.category];
 
   return (
-    <div className="tool-grid">
-      {/* Main Tool Area */}
-      <div>
-        <div 
+    <div>
+      {/* Above-the-fold Studio Header */}
+      <header className="ilc-studio-head">
+        <div>
+          <span
+            className="ilc-badge-subtle"
+            style={{
+              color: catStyle?.color || "var(--accent)",
+              backgroundColor: catStyle?.tint || "var(--accent-light)",
+              marginBottom: "0.35rem",
+            }}
+          >
+            {categoryName}
+          </span>
+          <h1 className="ilc-studio-title">{tool.h1 || tool.name}</h1>
+          <p className="ilc-studio-desc">{tool.desc}</p>
+        </div>
+
+        <div className="ilc-studio-actions">
+          <FavoriteButton slug={tool.slug} variant="pill" />
+          <button
+            type="button"
+            onClick={handleShare}
+            className="ilc-btn ilc-btn-secondary"
+          >
+            {shareCopied ? (
+              <Check size={15} color="var(--success)" />
+            ) : (
+              <Share2 size={15} />
+            )}
+            <span>{shareCopied ? "Copied" : "Share"}</span>
+          </button>
+        </div>
+      </header>
+
+      {/* Main Studio Workspace (Above the fold) */}
+      <ToolWorkspace>
+        <ToolRenderer slug={tool.slug} />
+        <div
           style={{
             display: "flex",
-            justifyContent: "space-between",
             alignItems: "center",
-            marginBottom: "1.5rem",
+            justifyContent: "space-between",
             flexWrap: "wrap",
-            gap: "1rem"
+            gap: "0.75rem",
+            marginTop: "1rem",
+            paddingTop: "0.9rem",
+            borderTop: "1px solid var(--border)",
+            fontSize: "0.8rem",
+            color: "var(--text-secondary)",
           }}
         >
-          <div>
-            <h1 className="heading-lg" style={{ margin: 0, fontSize: "2.25rem" }}>{tool.h1 || tool.name}</h1>
-            <p style={{ color: "var(--text-secondary)", marginTop: "0.25rem" }}>{tool.desc}</p>
-          </div>
-          
-          {mounted && (
-            <div style={{ display: "flex", gap: "0.5rem" }}>
-              <button 
-                onClick={() => toggleFavorite(tool.slug)} 
-                className="btn btn-secondary"
-                style={{ padding: "0.5rem 1rem", fontSize: "0.85rem", gap: "0.25rem" }}
-              >
-                <Heart size={16} fill={favorited ? "var(--error)" : "none"} color={favorited ? "var(--error)" : "currentColor"} />
-                <span>{favorited ? "Bookmarked" : "Bookmark"}</span>
-              </button>
-              <button 
-                onClick={handleShare} 
-                className="btn btn-secondary"
-                style={{ padding: "0.5rem 1rem", fontSize: "0.85rem", gap: "0.25rem" }}
-              >
-                {shareCopied ? <Check size={16} color="var(--success)" /> : <Share2 size={16} />}
-                <span>{shareCopied ? "Link Copied!" : "Share"}</span>
-              </button>
-            </div>
-          )}
+          <span style={{ display: "inline-flex", alignItems: "center", gap: "0.4rem" }}>
+            <ShieldCheck size={14} color="var(--accent)" />
+            Processed locally inside your browser — files never upload to a server.
+          </span>
+          <Link
+            href={`/category/${tool.category}/`}
+            style={{ display: "inline-flex", alignItems: "center", gap: "0.35rem", fontWeight: 600 }}
+          >
+            <ArrowLeft size={13} />
+            <span>Back to {categoryName}</span>
+          </Link>
         </div>
+      </ToolWorkspace>
 
-        {/* AdSense Top */}
-        <AdSense slot="tool-top" />
-
-        {/* Dynamic Tool Interface */}
-        <div style={{ marginBottom: "3rem" }}>
-          <ToolRenderer slug={tool.slug} />
-        </div>
-
-        {/* How to use & Features */}
-        <section className="glass-card" style={{ marginBottom: "3rem" }}>
-          <h2 style={{ fontSize: "1.3rem", fontWeight: "700", marginBottom: "1rem" }}>How to use {tool.name}</h2>
-          <ol style={{ paddingLeft: "1.25rem", display: "flex", flexDirection: "column", gap: "0.5rem", color: "var(--text-secondary)" }}>
+      {/* Instructions & Architecture Notes Below Workspace */}
+      <div className="ilc-studio-docs">
+        <section className="ilc-doc-card">
+          <h2>How to use {tool.name}</h2>
+          <ol className="ilc-steps-list">
             {tool.steps.map((step, idx) => (
-              <li key={idx} style={{ fontSize: "0.95rem" }}>{step}</li>
+              <li key={idx}>{step}</li>
             ))}
           </ol>
+        </section>
 
-          <h3 style={{ fontSize: "1.1rem", fontWeight: "700", marginTop: "2rem", marginBottom: "0.75rem" }}>Key Features</h3>
-          <ul style={{ paddingLeft: "1.25rem", display: "flex", flexDirection: "column", gap: "0.5rem", color: "var(--text-secondary)", listStyleType: "disc" }}>
-            <li style={{ fontSize: "0.95rem" }}><strong>100% Client-Side:</strong> Processed locally on your device; files are never uploaded.</li>
-            <li style={{ fontSize: "0.95rem" }}><strong>Ultra Fast:</strong> Local conversions without server queues.</li>
-            <li style={{ fontSize: "0.95rem" }}><strong>Responsive design:</strong> Works on desktop, tablet, and mobile browsers.</li>
+        <section className="ilc-doc-card">
+          <h2>Privacy &amp; Studio Highlights</h2>
+          <ul className="ilc-feature-list">
+            <li>
+              <span className="ilc-feature-dot" aria-hidden="true" />
+              <span>
+                <strong>Client-side execution:</strong> Transformations run inside your browser sandbox with no remote server queue.
+              </span>
+            </li>
+            <li>
+              <span className="ilc-feature-dot" aria-hidden="true" />
+              <span>
+                <strong>Zero accounts:</strong> Launch and export directly without registration or daily usage throttles.
+              </span>
+            </li>
+            <li>
+              <span className="ilc-feature-dot" aria-hidden="true" />
+              <span>
+                <strong>Device compatibility:</strong> Clean, touch-ready studio layout across desktop, tablet, and phone screens.
+              </span>
+            </li>
           </ul>
         </section>
+      </div>
 
-        {/* FAQ Section */}
-        <section style={{ marginBottom: "3rem" }}>
-          <h2 style={{ fontSize: "1.5rem", fontWeight: "700" }}>Frequently Asked Questions</h2>
+      {/* Collapsible FAQs */}
+      {tool.faqs?.length > 0 && (
+        <section style={{ marginTop: "2.25rem", maxWidth: "820px" }}>
+          <h2 className="ilc-section-title" style={{ marginBottom: "1rem" }}>
+            Frequently Asked Questions
+          </h2>
           <FAQAccordion faqs={tool.faqs} />
         </section>
-      </div>
+      )}
 
-      {/* Sidebar Slots / Ad Slots */}
-      <div>
-        <AdSense slot="sidebar-box-1" style={{ minHeight: "250px" }} />
-        <div className="glass-card" style={{ marginTop: "1.5rem" }}>
-          <h3 style={{ fontSize: "1.05rem", fontWeight: "700", marginBottom: "0.75rem" }}>Why ILoveConvert?</h3>
-          <p style={{ fontSize: "0.85rem", color: "var(--text-secondary)", lineHeight: "1.6" }}>
-            ILoveConvert builds secure, serverless tools that operate completely on-device. No data leaks, no accounts, and no subscriptions. Clean, lightweight web productivity.
-          </p>
-        </div>
-        <AdSense slot="sidebar-box-2" style={{ minHeight: "250px", marginTop: "1.5rem" }} />
-      </div>
+      {/* Related Tools */}
+      {relatedTools.length > 0 && (
+        <section style={{ marginTop: "3rem" }}>
+          <div className="ilc-section-head">
+            <div>
+              <h2 className="ilc-section-title">Related {categoryName}</h2>
+              <p className="ilc-section-subtitle">
+                Continue your workflow with neighboring tools in this category.
+              </p>
+            </div>
+            <Link href={`/category/${tool.category}/`} className="ilc-section-more">
+              View all in {categoryName}
+            </Link>
+          </div>
+          <div className="ilc-grid-4">
+            {relatedTools.map((rel) => (
+              <ToolCard key={rel.slug} tool={rel} compact />
+            ))}
+          </div>
+        </section>
+      )}
     </div>
   );
 }

@@ -1,47 +1,51 @@
 import Breadcrumbs from "../../components/Breadcrumbs";
+import { SITE } from "../../lib/site";
 
 export const metadata = {
-  title: "Privacy Policy | ILoveConvert",
-  description: "Read our privacy policy. Learn how ILoveConvert processes images, documents, and code completely client-side without storing files.",
+  title: `Privacy Policy | ${SITE.name}`,
+  description:
+    "Read how ILoveConvert handles images, documents, code, and local preferences strictly inside your browser without uploading user files.",
   alternates: {
-    canonical: "https://gowthamraj2003.github.io/tools/privacy-policy/",
-  }
+    canonical: `${SITE.url}/privacy-policy/`,
+  },
 };
 
-export default function PrivacyPolicy() {
-  const breadcrumbs = [
-    { label: "Privacy Policy" }
-  ];
-
+export default function PrivacyPolicyPage() {
   return (
-    <div style={{ padding: "3rem 0" }}>
-      <div className="container" style={{ maxWidth: "800px" }}>
-        <Breadcrumbs items={breadcrumbs} />
-        
-        <h1 className="heading-lg" style={{ fontSize: "2.5rem", marginBottom: "1.5rem" }}>Privacy Policy</h1>
-        <div style={{ lineHeight: "1.8", display: "flex", flexDirection: "column", gap: "1.5rem", color: "var(--text-secondary)" }}>
+    <div className="ilc-page-shell">
+      <div className="ilc-container">
+        <Breadcrumbs items={[{ label: "Privacy Policy" }]} />
+
+        <div className="ilc-page-header">
+          <div>
+            <h1 className="ilc-page-title">Privacy Policy</h1>
+            <p className="ilc-page-desc">
+              Zero file upload architecture for {SITE.domain}.
+            </p>
+          </div>
+        </div>
+
+        <div className="ilc-prose-card">
           <p>
-            At <strong>ILoveConvert</strong>, we prioritize the privacy and security of our users. This policy outlines how data is handled across all of our tools.
+            <strong>ILoveConvert</strong> ({SITE.url}) is built to perform file conversions, document operations, code formatting, and color utilities directly inside your web browser.
           </p>
 
-          <h2 style={{ color: "var(--text-primary)", fontWeight: "700", fontSize: "1.4rem", marginTop: "1rem" }}>1. Zero Data Collection Architecture</h2>
+          <h2>1. Local File Processing</h2>
           <p>
-            We do not run backend databases or file storage systems to process your documents, graphics, vector layouts, or scripts. All operations are run entirely inside your browser's memory using HTML5 canvas buffers, CSS, and javascript modules. Your files are never uploaded to our servers, keeping them fully private.
+            We do not operate an upload server or database for the files, text, code, or images you open inside any of the 54 tools. Parsing, rendering, compression, and encoding execute in browser memory and are discarded when you clear the tool or close the tab.
           </p>
 
-          <h2 style={{ color: "var(--text-primary)", fontWeight: "700", fontSize: "1.4rem", marginTop: "1rem" }}>2. Local Storage Usage</h2>
-          <p>
-            We use browser standard cookies and LocalStorage resources to improve user experience. Specifically:
-          </p>
-          <ul style={{ paddingLeft: "1.25rem", listStyleType: "disc", display: "flex", flexDirection: "column", gap: "0.5rem" }}>
-            <li>Storing your dark/light theme options (`data-theme`).</li>
-            <li>Tracking your bookmarks list (`favorites`).</li>
-            <li>Displaying your recently used tools list to allow fast navigation.</li>
+          <h2>2. Browser Local Storage</h2>
+          <p>We store minimal non-personal preferences in browser storage:</p>
+          <ul>
+            <li><strong>Theme preference:</strong> Light or Dark mode selection (<code>ilc_theme</code>).</li>
+            <li><strong>Saved bookmarks:</strong> Your favorite tool slugs (<code>ilc_favorites</code>).</li>
+            <li><strong>Recent history:</strong> Recently opened tool slugs (<code>ilc_recent_tools</code>).</li>
           </ul>
 
-          <h2 style={{ color: "var(--text-primary)", fontWeight: "700", fontSize: "1.4rem", marginTop: "1rem" }}>3. Third-Party Advertisements</h2>
+          <h2>3. Basic Aggregate Analytics</h2>
           <p>
-            We use Google AdSense placements to display contextual banners. These ad brokers may set cookies or inspect browser headers to serve personalized banners. Check your browser preferences to disable ad cookies.
+            ILoveConvert uses CodeLove aggregate page-visit telemetry (<code>admin.codelove.in/t.js</code>) to count anonymous page views and monitor uptime without storing your converted files or form inputs.
           </p>
         </div>
       </div>

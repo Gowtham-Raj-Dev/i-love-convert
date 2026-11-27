@@ -1,60 +1,70 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useCallback, useLayoutEffect, useSyncExternalStore } from "react";
+
+export const THEME_KEY = "ilc_theme";
+const LEGACY_THEME_KEY = "theme";
+
+export const THEME_SCRIPT = `
+(function(){
+  try {
+    var k = '${THEME_KEY}';
+    var saved = localStorage.getItem(k) || localStorage.getItem('${LEGACY_THEME_KEY}');
+    var t = saved === 'dark' ? 'dark' : 'light';
+    document.documentElement.dataset.theme = t;
+    document.documentElement.style.colorScheme = t;
+  } catch (e) {
+    document.documentElement.dataset.theme = 'light';
+  }
+})();
+`;
+
+function subscribe(cb) {
+  if (typeof window === "undefined") return () => {};
+  const onEvent = () => cb();
+  window.addEventListener("storage", onEvent);
+  window.addEventListener("ilc-theme-change", onEvent);
+  return () => {
+    window.removeEventListener("storage", onEvent);
+    window.removeEventListener("ilc-theme-change", onEvent);
+  };
+}
+
+function getSnapshot() {
+  if (typeof document === "undefined") return "light";
+  try {
+    const attr = document.documentElement.dataset.theme;
+    if (attr === "dark" || attr === "light") return attr;
+    const saved =
+      localStorage.getItem(THEME_KEY) || localStorage.getItem(LEGACY_THEME_KEY);
+    return saved === "dark" ? "dark" : "light";
+  } catch {
+    return "light";
+  }
+}
 
 export function useTheme() {
-  const [theme, setTheme] = useState("light");
+  const theme = useSyncExternalStore(subscribe, getSnapshot, () => "light");
 
-  useEffect(() => {
-    const savedTheme = localStorage.getItem("theme");
-    const mediaQuery = window.matchMedia("(prefers-color-scheme: dark)");
-    
-    const getInitialTheme = () => {
-      if (savedTheme) return savedTheme;
-      return mediaQuery.matches ? "dark" : "light";
-    };
+  useLayoutEffect(() => {
+    document.documentElement.dataset.theme = theme;
+    document.documentElement.style.colorScheme = theme;
+  }, [theme]);
 
-    const initialTheme = getInitialTheme();
-    setTheme(initialTheme);
-    document.documentElement.setAttribute("data-theme", initialTheme);
-
-    // Listen for OS system theme updates
-    const handleChange = (e) => {
-      const newTheme = e.matches ? "dark" : "light";
-      setTheme(newTheme);
-      document.documentElement.setAttribute("data-theme", newTheme);
-      // Clear manual override when system theme changes to follow system behavior
-      localStorage.removeItem("theme");
-    };
-
-    if (mediaQuery.addEventListener) {
-      mediaQuery.addEventListener("change", handleChange);
-    } else {
-      mediaQuery.addListener(handleChange);
-    }
-
-    return () => {
-      if (mediaQuery.removeEventListener) {
-        mediaQuery.removeEventListener("change", handleChange);
-      } else {
-        mediaQuery.removeListener(handleChange);
-      }
-    };
+  const setTheme = useCallback((next) => {
+    const val = next === "dark" ? "dark" : "light";
+    try {
+      localStorage.setItem(THEME_KEY, val);
+      localStorage.setItem(LEGACY_THEME_KEY, val);
+    } catch {}
+    document.documentElement.dataset.theme = val;
+    document.documentElement.style.colorScheme = val;
+    window.dispatchEvent(new Event("ilc-theme-change"));
   }, []);
 
-  const toggleTheme = () => {
-    const newTheme = theme === "light" ? "dark" : "light";
-    setTheme(newTheme);
-    
-    // If the toggled theme matches the system theme, remove the localStorage override
-    const systemTheme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-    if (newTheme === systemTheme) {
-      localStorage.removeItem("theme");
-    } else {
-      localStorage.setItem("theme", newTheme);
-    }
-    document.documentElement.setAttribute("data-theme", newTheme);
-  };
+  const toggleTheme = useCallback(() => {
+    setTheme(getSnapshot() === "dark" ? "light" : "dark");
+  }, [setTheme]);
 
-  return { theme, toggleTheme };
+  return { theme, setTheme, toggleTheme };
 }
