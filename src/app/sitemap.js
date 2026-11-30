@@ -13,6 +13,7 @@ export default function sitemap() {
     { route: "/favorites/", priority: 0.6, freq: "monthly" },
     { route: "/recently-used/", priority: 0.6, freq: "monthly" },
     { route: "/about/", priority: 0.7, freq: "monthly" },
+    { route: "/community/", priority: 0.75, freq: "daily" },
     { route: "/contact/", priority: 0.6, freq: "monthly" },
     { route: "/privacy-policy/", priority: 0.5, freq: "monthly" },
     { route: "/terms-of-service/", priority: 0.5, freq: "monthly" },

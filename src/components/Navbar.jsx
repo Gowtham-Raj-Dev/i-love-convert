@@ -33,6 +33,7 @@ const MORE_LINKS = [
   { label: "Recently Used", href: "/recently-used/" },
   { label: "Favorites", href: "/favorites/" },
   { label: "About ILoveConvert", href: "/about/" },
+  { label: "Community", href: "/community/" },
   { label: "Contact", href: "/contact/" },
 ];
 

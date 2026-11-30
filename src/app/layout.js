@@ -3,6 +3,7 @@ import "./globals.css";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
 import CommandPalette from "../components/CommandPalette";
+import RouteScrollReset from "../components/RouteScrollReset";
 import { SITE } from "../lib/site";
 import { ROBOTS, orgPersonJsonLd } from "../lib/seo";
 import { THEME_SCRIPT } from "../hooks/useTheme";
@@ -109,6 +110,7 @@ export default function RootLayout({ children }) {
         <script async src={SITE.adminTracker} />
       </head>
       <body>
+        <RouteScrollReset />
         <Navbar />
         <main className="ilc-main">{children}</main>
         <Footer />
