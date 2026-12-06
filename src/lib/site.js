@@ -88,6 +88,7 @@ export const CODELOVE_NETWORK = [
   { name: "JavaPlay", url: "https://javaplay.codelove.in", tag: "J2ME" },
   { name: "Webly", url: "https://webly.codelove.in", tag: "Website Tools" },
   { name: "Minisites", url: "https://minisites.codelove.in", tag: "Small Website" },
+  { name: "Noise Remover", url: "https://noiseremover.codelove.in", tag: "Audio Tools" },
   { name: "Insta Downloader", url: "https://downloader.codelove.in", tag: "Media" },
   { name: "Link in Bio", url: "https://linkinbio.codelove.in", tag: "Creators" },
   { name: "Video to GIF", url: "https://videotogif.codelove.in", tag: "GIF" },
