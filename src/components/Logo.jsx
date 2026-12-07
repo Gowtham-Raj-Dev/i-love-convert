@@ -37,8 +37,8 @@ export default function Logo({ compact = false, size = 30 }) {
       <LogoMark size={size} className="ilc-logo-mark" />
       {!compact && (
         <span className="ilc-wordmark">
-          <span className="ilc-wordmark-i">ILove</span>
-          <span className="ilc-wordmark-convert">Convert</span>
+          <span className="ilc-wordmark-i">Tool</span>
+          <span className="ilc-wordmark-convert">kit</span>
         </span>
       )}
     </span>

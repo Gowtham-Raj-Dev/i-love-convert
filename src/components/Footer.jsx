@@ -15,7 +15,7 @@ export default function Footer() {
       <div className="ilc-container">
         <div className="ilc-footer-grid">
           <div className="ilc-footer-brand">
-            <Link href="/" aria-label="ILoveConvert Home">
+            <Link href="/" aria-label="Toolkit Home">
               <Logo size={28} />
             </Link>
             <p className="ilc-footer-desc">

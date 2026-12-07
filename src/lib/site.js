@@ -1,12 +1,12 @@
 export const SITE = {
-  name: "ILoveConvert",
-  shortName: "ILoveConvert",
+  name: "CodeLove Toolkit",
+  shortName: "Toolkit",
   tagline: "Everything you need to convert, create & optimize.",
   description:
     "54 browser-based tools for images, vectors, PDFs, developer code, text, colors, and QR/barcodes. Fast, free, private, and processed locally on your device.",
-  url: "https://iloveconvert.codelove.in",
-  domain: "iloveconvert.codelove.in",
-  ogImage: "https://iloveconvert.codelove.in/og.png",
+  url: "https://toolkit.codelove.in",
+  domain: "toolkit.codelove.in",
+  ogImage: "https://toolkit.codelove.in/og.png",
   email: "gowtham@codelove.in",
   creatorName: "Gowtham",
   creatorUrl: "https://gowtham.codelove.in",

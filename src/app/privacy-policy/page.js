@@ -4,7 +4,7 @@ import { SITE } from "../../lib/site";
 export const metadata = {
   title: `Privacy Policy | ${SITE.name}`,
   description:
-    "Read how ILoveConvert handles images, documents, code, and local preferences strictly inside your browser without uploading user files.",
+    "Read how Toolkit handles images, documents, code, and local preferences strictly inside your browser without uploading user files.",
   alternates: {
     canonical: `${SITE.url}/privacy-policy/`,
   },
@@ -27,7 +27,7 @@ export default function PrivacyPolicyPage() {
 
         <div className="ilc-prose-card">
           <p>
-            <strong>ILoveConvert</strong> ({SITE.url}) is built to perform file conversions, document operations, code formatting, and color utilities directly inside your web browser.
+            <strong>Toolkit</strong> ({SITE.url}) is built to perform file conversions, document operations, code formatting, and color utilities directly inside your web browser.
           </p>
 
           <h2>1. Local File Processing</h2>
@@ -45,7 +45,7 @@ export default function PrivacyPolicyPage() {
 
           <h2>3. Basic Aggregate Analytics</h2>
           <p>
-            ILoveConvert uses CodeLove aggregate page-visit telemetry (<code>admin.codelove.in/t.js</code>) to count anonymous page views and monitor uptime without storing your converted files or form inputs.
+            Toolkit uses CodeLove aggregate page-visit telemetry (<code>admin.codelove.in/t.js</code>) to count anonymous page views and monitor uptime without storing your converted files or form inputs.
           </p>
         </div>
       </div>

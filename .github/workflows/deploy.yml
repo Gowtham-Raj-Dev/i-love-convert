@@ -55,7 +55,7 @@ jobs:
       - name: Ping IndexNow
         continue-on-error: true
         env:
-          HOST: iloveconvert.codelove.in
+          HOST: toolkit.codelove.in
           KEY: 2c7c5ee4ac3ac04bee95a85d3a1eb7e2
         run: |
           sleep 20

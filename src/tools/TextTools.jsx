@@ -153,7 +153,7 @@ export function WordCounter() {
             <button
               type="button"
               className="ilc-btn ilc-btn-secondary ilc-btn-sm"
-              onClick={() => setVal("ILoveConvert processes words, sentences, and reading time instantly inside your browser.")}
+              onClick={() => setVal("Toolkit processes words, sentences, and reading time instantly inside your browser.")}
             >
               <Sparkles size={13} />
               <span>Sample</span>

@@ -32,7 +32,7 @@ const MORE_LINKS = [
   { label: "Web & QR Tools", href: "/category/web-tools/" },
   { label: "Recently Used", href: "/recently-used/" },
   { label: "Favorites", href: "/favorites/" },
-  { label: "About ILoveConvert", href: "/about/" },
+  { label: "About Toolkit", href: "/about/" },
   { label: "Community", href: "/community/" },
   { label: "Contact", href: "/contact/" },
 ];
@@ -78,7 +78,7 @@ export default function Navbar() {
       <header className="ilc-navbar">
         <div className="ilc-container ilc-nav-inner">
           <div className="ilc-nav-left">
-            <Link href="/" className="ilc-brand-link" aria-label="ILoveConvert Home">
+            <Link href="/" className="ilc-brand-link" aria-label="Toolkit Home">
               <Logo size={30} />
             </Link>
           </div>
@@ -240,7 +240,7 @@ export default function Navbar() {
           <div className="ilc-drawer-section-label">Studio</div>
           <div className="ilc-drawer-group">
             <Link href="/about/" className="ilc-drawer-link" onClick={closeMenus}>
-              About ILoveConvert
+              About Toolkit
             </Link>
             <Link href="/contact/" className="ilc-drawer-link" onClick={closeMenus}>
               Contact

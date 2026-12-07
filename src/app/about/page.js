@@ -6,7 +6,7 @@ import { tools, categories } from "../../data/tools";
 export const metadata = {
   title: `About ${SITE.name} — Browser Utility Studio`,
   description:
-    "Learn how ILoveConvert processes 54 image, vector, PDF, developer, text, color, and web tools locally in your browser without file uploads.",
+    "Learn how Toolkit processes 54 image, vector, PDF, developer, text, color, and web tools locally in your browser without file uploads.",
   alternates: {
     canonical: `${SITE.url}/about/`,
   },
@@ -20,7 +20,7 @@ export default function AboutPage() {
 
         <div className="ilc-page-header">
           <div>
-            <h1 className="ilc-page-title">About ILoveConvert</h1>
+            <h1 className="ilc-page-title">About CodeLove Toolkit</h1>
             <p className="ilc-page-desc">
               A focused, browser-based utility workbench with {tools.length} tools across {categories.length} categories — built for speed and device privacy.
             </p>
@@ -29,12 +29,12 @@ export default function AboutPage() {
 
         <div className="ilc-prose-card" style={{ marginBottom: "2.25rem" }}>
           <p>
-            <strong>ILoveConvert</strong> brings everyday file conversions, PDF operations, image edits, code formatters, color utilities, and QR/barcode workflows into one calm Swiss-editorial studio.
+            <strong>Toolkit</strong> brings everyday file conversions, PDF operations, image edits, code formatters, color utilities, and QR/barcode workflows into one calm Swiss-editorial studio.
           </p>
 
           <h2>Client-Side Browser Architecture</h2>
           <p>
-            Instead of sending your photos, PDFs, spreadsheets, or code snippets to remote queues, ILoveConvert executes inside your own browser tab using HTML5 Canvas, Web APIs, <code>pdf-lib</code>, <code>pdf.js</code>, <code>jszip</code>, <code>jsQR</code>, and <code>@zxing/library</code>.
+            Instead of sending your photos, PDFs, spreadsheets, or code snippets to remote queues, Toolkit executes inside your own browser tab using HTML5 Canvas, Web APIs, <code>pdf-lib</code>, <code>pdf.js</code>, <code>jszip</code>, <code>jsQR</code>, and <code>@zxing/library</code>.
           </p>
 
           <h2>What We Prioritize</h2>

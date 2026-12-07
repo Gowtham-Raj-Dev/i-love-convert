@@ -83,7 +83,7 @@ export function QrCodeGenerator() {
     const canvas = canvasRef.current;
     if (!canvas) return;
     const link = document.createElement("a");
-    link.download = "iloveconvert_qr.png";
+    link.download = "toolkit_qr.png";
     link.href = canvas.toDataURL("image/png");
     link.click();
   };
@@ -93,7 +93,7 @@ export function QrCodeGenerator() {
     const blob = new Blob([svgData], { type: "image/svg+xml" });
     const url = URL.createObjectURL(blob);
     const link = document.createElement("a");
-    link.download = "iloveconvert_qr.svg";
+    link.download = "toolkit_qr.svg";
     link.href = url;
     link.click();
     URL.revokeObjectURL(url);
@@ -106,7 +106,7 @@ export function QrCodeGenerator() {
         bodyMode
         actions={
           <>
-            <button type="button" className="ilc-btn ilc-btn-secondary ilc-btn-sm" onClick={() => setText("https://iloveconvert.codelove.in")}>
+            <button type="button" className="ilc-btn ilc-btn-secondary ilc-btn-sm" onClick={() => setText("https://toolkit.codelove.in")}>
               <Sparkles size={13} />
               <span>Sample</span>
             </button>
@@ -465,7 +465,7 @@ export function BarcodeGenerator() {
         bodyMode
         actions={
           <>
-            <button type="button" className="ilc-btn ilc-btn-secondary ilc-btn-sm" onClick={() => setValue("ILOVECONVERT")}>
+            <button type="button" className="ilc-btn ilc-btn-secondary ilc-btn-sm" onClick={() => setValue("TOOLKIT")}>
               <Sparkles size={13} />
               <span>Sample</span>
             </button>

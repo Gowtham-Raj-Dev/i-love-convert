@@ -31,12 +31,13 @@ const jetbrainsMono = JetBrains_Mono({
 export const metadata = {
   metadataBase: new URL(SITE.url),
   title: {
-    default: "ILoveConvert — Browser-Based Utility Studio (54 Free Tools)",
+    default: "CodeLove Toolkit — Browser-Based Utility Studio (54 Free Tools)",
     template: "%s",
   },
   description: SITE.description,
   keywords: [
-    "iloveconvert",
+    "codelove toolkit",
+    "toolkit codelove",
     "online file converter",
     "image compressor",
     "merge pdf",
@@ -60,20 +61,20 @@ export const metadata = {
     locale: "en_US",
     url: `${SITE.url}/`,
     siteName: SITE.name,
-    title: "ILoveConvert — Everything You Need to Convert, Create & Optimize",
+    title: "CodeLove Toolkit — Everything You Need to Convert, Create & Optimize",
     description: SITE.description,
     images: [
       {
         url: SITE.ogImage,
         width: 1200,
         height: 630,
-        alt: "ILoveConvert — Swiss-editorial browser utility studio",
+        alt: "CodeLove Toolkit — Swiss-editorial browser utility studio",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "ILoveConvert — 54 Free Browser-Based Tools",
+    title: "CodeLove Toolkit — 54 Free Browser-Based Tools",
     description: SITE.description,
     images: [SITE.ogImage],
   },

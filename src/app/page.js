@@ -11,7 +11,7 @@ import PrivacyBanner from "../components/PrivacyBanner";
 import FAQAccordion from "../components/FAQAccordion";
 
 export const metadata = {
-  title: "ILoveConvert — Everything You Need to Convert, Create & Optimize",
+  title: "CodeLove Toolkit — Everything You Need to Convert, Create & Optimize",
   description:
     "54 free browser-based tools for images, vectors, PDFs, developer code, text, colors, and QR/barcodes. No uploads, no accounts, instant results.",
   alternates: {
@@ -21,7 +21,7 @@ export const metadata = {
 
 const HOME_FAQS = [
   {
-    q: "How does ILoveConvert process files without uploading them?",
+    q: "How does Toolkit process files without uploading them?",
     a: "Every conversion runs directly inside your browser using HTML5 Canvas, pdf-lib, pdf.js, jsQR, and client-side JavaScript encoders. Your files stay in local browser memory on your device.",
   },
   {
@@ -137,7 +137,7 @@ export default function HomePage() {
             <div>
               <h2 className="ilc-section-title">Frequently Asked Questions</h2>
               <p className="ilc-section-subtitle" style={{ margin: "0.4rem auto 0" }}>
-                How ILoveConvert handles files, speed, and privacy locally in your browser.
+                How Toolkit handles files, speed, and privacy locally in your browser.
               </p>
             </div>
           </div>

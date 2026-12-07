@@ -20,9 +20,9 @@ import {
 import { CATEGORY_STYLE } from "../lib/site";
 
 const SAMPLE_TRIGGERS = [
-  { label: "Sample JSON", value: '{"studio":"ILoveConvert","tools":54,"private":true}' },
+  { label: "Sample JSON", value: '{"studio":"Toolkit","tools":54,"private":true}' },
   { label: "Color #5B4EE8", value: "#5B4EE8" },
-  { label: "URL", value: "https://iloveconvert.codelove.in/tools/" },
+  { label: "URL", value: "https://toolkit.codelove.in/tools/" },
 ];
 
 export default function QuickDropWorkbench() {

@@ -206,8 +206,8 @@ export function JsonFormatter() {
   return (
     <BaseDevTool
       accept=".json,.txt"
-      inputPlaceholder='{"name":"ILoveConvert","features":["fast","private"]}'
-      sampleInput='{"studio":"ILoveConvert","tools":54,"categories":["image","pdf","dev"]}'
+      inputPlaceholder='{"name":"Toolkit","features":["fast","private"]}'
+      sampleInput='{"studio":"Toolkit","tools":54,"categories":["image","pdf","dev"]}'
       onProcess={(input) => JSON.stringify(JSON.parse(input), null, 2)}
       outputLabel="Beautified JSON Preview"
       downloadName="formatted.json"
@@ -255,7 +255,7 @@ export function JsonValidator() {
               type="button"
               className="ilc-btn ilc-btn-secondary ilc-btn-sm"
               onClick={() => {
-                const s = '{\n  "studio": "ILoveConvert",\n  "private": true\n}';
+                const s = '{\n  "studio": "Toolkit",\n  "private": true\n}';
                 setVal(s);
                 validate(s);
               }}
@@ -357,7 +357,7 @@ export function HtmlMinifier() {
     <BaseDevTool
       accept=".html,.htm,.txt"
       inputPlaceholder="<!-- Comment -->\n<div class='container'>\n  <p>Hello World</p>\n</div>"
-      sampleInput={`<!-- Studio Header -->\n<div class="card">\n  <h1>ILoveConvert</h1>\n  <p>Private browser tools</p>\n</div>`}
+      sampleInput={`<!-- Studio Header -->\n<div class="card">\n  <h1>Toolkit</h1>\n  <p>Private browser tools</p>\n</div>`}
       onProcess={(input) => helpers.minifyHTML(input)}
       outputLabel="Minified HTML Preview"
       downloadName="minified.html"
@@ -385,7 +385,7 @@ export function JsMinifier() {
     <BaseDevTool
       accept=".js,.mjs,.txt"
       inputPlaceholder="function hello() {\n  console.log('Hello');\n}"
-      sampleInput={`// Greet helper\nfunction greet(name) {\n  const url = "https://iloveconvert.codelove.in";\n  return \`Hello \${name} from \${url}\`;\n}`}
+      sampleInput={`// Greet helper\nfunction greet(name) {\n  const url = "https://toolkit.codelove.in";\n  return \`Hello \${name} from \${url}\`;\n}`}
       onProcess={(input) => helpers.minifyJS(input)}
       outputLabel="Minified JavaScript Preview"
       downloadName="minified.js"
@@ -398,7 +398,7 @@ export function Base64Encoder() {
   return (
     <BaseDevTool
       inputPlaceholder="Type text to encode to Base64..."
-      sampleInput="ILoveConvert Studio — zero uploads!"
+      sampleInput="Toolkit Studio — zero uploads!"
       onProcess={(input) => btoa(unescape(encodeURIComponent(input)))}
       outputLabel="Encoded Base64 Preview"
       downloadName="encoded_base64.txt"
@@ -424,7 +424,7 @@ export function UrlEncoder() {
   return (
     <BaseDevTool
       inputPlaceholder="https://example.com/search?query=hello world"
-      sampleInput="https://iloveconvert.codelove.in/tools/?q=compress pdf & image"
+      sampleInput="https://toolkit.codelove.in/tools/?q=compress pdf & image"
       onProcess={(input) => encodeURIComponent(input)}
       outputLabel="Encoded URL Preview"
       downloadName="encoded_url.txt"
@@ -437,7 +437,7 @@ export function UrlDecoder() {
   return (
     <BaseDevTool
       inputPlaceholder="https%3A%2F%2Fexample.com%2Fsearch%3Fq%3Dhello%20world"
-      sampleInput="https%3A%2F%2Filoveconvert.codelove.in%2Ftools%2F%3Fq%3Dpdf%20merge"
+      sampleInput="https%3A%2F%2Ftoolkit.codelove.in%2Ftools%2F%3Fq%3Dpdf%20merge"
       onProcess={(input) => decodeURIComponent(input)}
       outputLabel="Decoded URL Preview"
       downloadName="decoded_url.txt"
@@ -668,7 +668,7 @@ export function XmlFormatter() {
     <BaseDevTool
       accept=".xml,.svg,.txt"
       inputPlaceholder="<root><child name='value'/></root>"
-      sampleInput="<studio name='ILoveConvert'><tools count='54'><category>Document</category></tools></studio>"
+      sampleInput="<studio name='Toolkit'><tools count='54'><category>Document</category></tools></studio>"
       onProcess={(input) => helpers.formatXML(input)}
       outputLabel="Formatted XML Preview"
       downloadName="formatted.xml"
@@ -734,7 +734,7 @@ export function MarkdownPreviewer() {
               type="button"
               className="ilc-btn ilc-btn-secondary ilc-btn-sm"
               onClick={() =>
-                setMd("# ILoveConvert Markdown\n\nPreview **bold**, *italics*, and code live.\n\n- Browser-only rendering\n- Clean Light & Dark themes\n\n```js\nconst site = 'ILoveConvert';\n```")
+                setMd("# Toolkit Markdown\n\nPreview **bold**, *italics*, and code live.\n\n- Browser-only rendering\n- Clean Light & Dark themes\n\n```js\nconst site = 'Toolkit';\n```")
               }
             >
               <Sparkles size={13} />

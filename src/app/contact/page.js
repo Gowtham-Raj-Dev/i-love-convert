@@ -13,7 +13,7 @@ export default function ContactPage() {
     e.preventDefault();
     if (!form.name || !form.email || !form.message) return;
     setSubmitted(true);
-    const subject = encodeURIComponent(`[ILoveConvert] Feedback from ${form.name}`);
+    const subject = encodeURIComponent(`[Toolkit] Feedback from ${form.name}`);
     const body = encodeURIComponent(
       `Name: ${form.name}\nEmail: ${form.email}\n\n${form.message}`
     );

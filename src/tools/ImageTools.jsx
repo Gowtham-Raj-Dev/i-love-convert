@@ -51,7 +51,7 @@ function triggerDownload(url, filename) {
   link.click();
 }
 
-async function downloadAllAsZip(outputs, zipName = "iloveconvert_images.zip") {
+async function downloadAllAsZip(outputs, zipName = "toolkit_images.zip") {
   const JSZip = (await import("jszip")).default;
   const zip = new JSZip();
   for (const item of outputs) {
@@ -82,7 +82,7 @@ async function createSampleImageFile() {
 
   ctx.fillStyle = "#FFFFFF";
   ctx.font = "bold 46px Arial, sans-serif";
-  ctx.fillText("ILoveConvert Sample", 76, 250);
+  ctx.fillText("Toolkit Sample", 76, 250);
   ctx.font = "500 24px Arial, sans-serif";
   ctx.fillStyle = "rgba(255,255,255,0.88)";
   ctx.fillText("900 × 560 · Browser Studio Test Asset", 76, 302);
@@ -448,7 +448,7 @@ function RightImagePreviewPane({
   outputs,
   checkerboard = false,
   processing = false,
-  zipName = "iloveconvert_batch.zip",
+  zipName = "toolkit_batch.zip",
   emptyTitle = "Preview appears here",
   emptyHint = "Upload image(s) on the left to inspect your converted preview and download.",
 }) {
@@ -543,7 +543,7 @@ function RightImagePreviewPane({
 function BatchRasterToFormat({
   targetMime = "image/png",
   targetExt = "png",
-  zipName = "iloveconvert_png.zip",
+  zipName = "toolkit_png.zip",
   dropTitle = "Drop one or multiple images to convert",
   defaultQuality = 0.92,
   showQuality = false,
@@ -679,7 +679,7 @@ export function JpgToPng() {
     <BatchRasterToFormat
       targetMime="image/png"
       targetExt="png"
-      zipName="iloveconvert_png_batch.zip"
+      zipName="toolkit_png_batch.zip"
       dropTitle="Drop JPG image(s) to convert cleanly to PNG"
     />
   );
@@ -690,7 +690,7 @@ export function PngToJpg() {
     <BatchRasterToFormat
       targetMime="image/jpeg"
       targetExt="jpg"
-      zipName="iloveconvert_jpg_batch.zip"
+      zipName="toolkit_jpg_batch.zip"
       showQuality
       showMatte
       defaultQuality={0.9}
@@ -704,7 +704,7 @@ export function WebpToPng() {
     <BatchRasterToFormat
       targetMime="image/png"
       targetExt="png"
-      zipName="iloveconvert_webp_to_png.zip"
+      zipName="toolkit_webp_to_png.zip"
       dropTitle="Drop WEBP image(s) to convert to PNG"
     />
   );
@@ -837,7 +837,7 @@ export function ImageCompressor() {
       <RightImagePreviewPane
         outputs={outputs}
         processing={compressing}
-        zipName="iloveconvert_compressed.zip"
+        zipName="toolkit_compressed.zip"
         emptyTitle="Compressed preview appears here"
         emptyHint="Upload JPG, PNG, or WEBP files on the left to compare file savings before downloading."
       />
@@ -1045,7 +1045,7 @@ export function ImageResizer() {
       <RightImagePreviewPane
         outputs={outputs}
         processing={resizing}
-        zipName="iloveconvert_resized.zip"
+        zipName="toolkit_resized.zip"
         emptyTitle="Resized preview appears here"
         emptyHint="Upload image(s) on the left and adjust dimensions or percentage to preview."
       />
@@ -1384,7 +1384,7 @@ export function RotateImage() {
       <RightImagePreviewPane
         outputs={outputs}
         processing={rendering}
-        zipName="iloveconvert_rotated.zip"
+        zipName="toolkit_rotated.zip"
         emptyTitle="Rotated preview appears here"
         emptyHint="Upload image(s) on the left and tap Rotate or Flip to inspect before saving."
       />
@@ -1395,7 +1395,7 @@ export function RotateImage() {
 // 8. Watermark Image
 export function WatermarkImage() {
   const { items, addFiles, removeAt, clearAll } = useImageQueue();
-  const [watermarkText, setWatermarkText] = useState("ILoveConvert");
+  const [watermarkText, setWatermarkText] = useState("Toolkit");
   const [opacity, setOpacity] = useState(0.5);
   const [color, setColor] = useState("#FFFFFF");
   const [position, setPosition] = useState("bottomRight");
@@ -1583,7 +1583,7 @@ export function WatermarkImage() {
       <RightImagePreviewPane
         outputs={outputs}
         processing={processing}
-        zipName="iloveconvert_watermarked.zip"
+        zipName="toolkit_watermarked.zip"
         emptyTitle="Watermarked preview appears here"
         emptyHint="Upload image(s) on the left and customize text, position, and opacity."
       />
@@ -2078,7 +2078,7 @@ export function BackgroundRemover() {
                 <button
                   type="button"
                   className="ilc-btn ilc-btn-secondary ilc-btn-sm"
-                  onClick={() => downloadAllAsZip(outputs, "iloveconvert_transparent.zip")}
+                  onClick={() => downloadAllAsZip(outputs, "toolkit_transparent.zip")}
                 >
                   <Download size={13} />
                   <span>ZIP ({outputs.length})</span>

@@ -474,7 +474,7 @@ export function WordToPdf() {
 
   const loadSample = () => {
     setDocTitle("Project Proposal");
-    setRawText("Overview\nClean document compiled locally in ILoveConvert.\n\nHighlights\nZero file uploads and instant multi-page PDF export.");
+    setRawText("Overview\nClean document compiled locally in Toolkit.\n\nHighlights\nZero file uploads and instant multi-page PDF export.");
     setParagraphs([]);
     setOutput(null);
   };
@@ -598,7 +598,7 @@ export function MergePdf() {
         pages.forEach((p) => mergedPdf.addPage(p));
       }
       const bytes = await mergedPdf.save();
-      setOutput(await makePdfDownload(bytes, "merged_iloveconvert.pdf"));
+      setOutput(await makePdfDownload(bytes, "merged_toolkit.pdf"));
     } catch {
       setError("Failed to merge PDFs. Ensure none of the files require a password.");
     } finally {
@@ -1529,7 +1529,7 @@ export function PptToPdf() {
               onClick={() => {
                 setFile(null);
                 setSlides([
-                  { title: "Presentation Overview", body: "Built locally inside ILoveConvert\nPrivate browser-based Slide-to-PDF builder" },
+                  { title: "Presentation Overview", body: "Built locally inside Toolkit\nPrivate browser-based Slide-to-PDF builder" },
                   { title: "Key Highlights", body: "Clean formatting & landscape framing\nZero server uploads" },
                 ]);
                 setOutput(null);
@@ -1683,7 +1683,7 @@ export function TextToPdf() {
               type="button"
               className="ilc-btn ilc-btn-secondary ilc-btn-sm"
               onClick={() => {
-                setText("ILoveConvert Text to PDF\n\nEverything compiles cleanly into wrapped A4 pages inside your browser with zero uploads.");
+                setText("Toolkit Text to PDF\n\nEverything compiles cleanly into wrapped A4 pages inside your browser with zero uploads.");
                 setOutput(null);
               }}
             >
