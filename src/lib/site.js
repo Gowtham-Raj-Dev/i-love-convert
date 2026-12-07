@@ -89,6 +89,8 @@ export const CODELOVE_NETWORK = [
   { name: "Webly", url: "https://webly.codelove.in", tag: "Website Tools" },
   { name: "Minisites", url: "https://minisites.codelove.in", tag: "Small Website" },
   { name: "Noise Remover", url: "https://noiseremover.codelove.in", tag: "Audio Tools" },
+  { name: "Audio to Text", url: "https://audiototext.codelove.in", tag: "Audio Tools" },
+  { name: "Audio Translator", url: "https://audiotranslator.codelove.in", tag: "Audio Tools" },
   { name: "Insta Downloader", url: "https://downloader.codelove.in", tag: "Media" },
   { name: "Link in Bio", url: "https://linkinbio.codelove.in", tag: "Creators" },
   { name: "Video to GIF", url: "https://videotogif.codelove.in", tag: "GIF" },
