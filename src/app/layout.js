@@ -8,6 +8,9 @@ import { SITE } from "../lib/site";
 import { ROBOTS, orgPersonJsonLd } from "../lib/seo";
 import { THEME_SCRIPT } from "../hooks/useTheme";
 
+// Google Analytics 4 property for toolkit.codelove.in
+const GA_ID = "G-DDM0V8K3K2";
+
 const inter = Inter({
   subsets: ["latin"],
   variable: "--font-inter",
@@ -109,6 +112,13 @@ export default function RootLayout({ children }) {
           dangerouslySetInnerHTML={{ __html: JSON.stringify(orgPersonJsonLd()) }}
         />
         <script async src={SITE.adminTracker} />
+        {/* Google Analytics 4: this site's own property */}
+        <script async src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`} />
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${GA_ID}');`,
+          }}
+        />
       </head>
       <body>
         <RouteScrollReset />
