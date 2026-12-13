@@ -357,9 +357,9 @@ export const tools = [
     slug: "word-to-pdf",
     category: "document-tools",
     name: "Word to PDF",
-    title: "Convert Word (.docx) to PDF Online Free - CodeLove Toolkit",
-    desc: "Parse Word (.docx) documents or author formatted text and compile clean multi-page PDF files directly inside your browser.",
-    h1: "Word (.docx) to PDF Converter",
+    title: "Client-Side Word to PDF Converter Free — No Upload, Private in Browser",
+    desc: "Convert Word (.docx) to clean multi-page PDF privately inside your browser — zero server uploads, no watermark, and no login required.",
+    h1: "Private Word (.docx) to PDF Converter (No Upload)",
     keywords: "word to pdf, convert docx to pdf, free word converter, docx to pdf browser",
     faqs: [
       { q: "How does .docx conversion work?", a: "It unzips your .docx document locally using JSZip, extracts paragraphs and headings from word/document.xml, and compiles wrapped multi-page PDF pages." }
@@ -425,9 +425,9 @@ export const tools = [
     slug: "pdf-unlock",
     category: "document-tools",
     name: "PDF Unlock",
-    title: "Unlock PDF Online - Remove Password Protection",
-    desc: "Remove passwords and security restrictions from locked PDF files so you can copy, edit, or print them.",
-    h1: "Unlock PDF Password",
+    title: "Unlock PDF Password Locally — No Upload, Free & Private in Browser",
+    desc: "Remove password protection from your own PDFs locally in browser memory — your private documents never leave your device.",
+    h1: "Private PDF Password Unlocker (Local in Browser)",
     keywords: "unlock pdf, remove pdf password, decrypted pdf, unlock secured pdf, open locked pdf",
     faqs: [
       { q: "Do I need to know the password?", a: "Yes. For security reasons, to decrypt the PDF and remove restrictions permanently, you must enter the original password." }
@@ -442,9 +442,9 @@ export const tools = [
     slug: "pdf-protect",
     category: "document-tools",
     name: "PDF Protect",
-    title: "Protect PDF Online - Encrypt PDF with Password",
-    desc: "Add 128-bit RC4 password encryption to your PDF files locally so confidential documents require your password to open.",
-    h1: "Protect PDF with Password",
+    title: "Encrypt & Password Protect PDF Locally — No Upload, Free Online",
+    desc: "Add 128-bit password encryption to confidential PDF files 100% locally in your browser without uploading files to external servers.",
+    h1: "Private PDF Password Protector (No Upload)",
     keywords: "protect pdf, encrypt pdf, lock pdf with password, secure pdf file, restrict pdf permissions",
     faqs: [
       { q: "What level of encryption is used?", a: "The tool applies standard 128-bit RC4 PDF password encryption directly in browser memory." }
@@ -459,9 +459,9 @@ export const tools = [
     slug: "excel-to-pdf",
     category: "document-tools",
     name: "Excel to PDF",
-    title: "Convert Excel (.xlsx & .csv) to PDF Online - CodeLove Toolkit",
-    desc: "Parse Excel workbooks (.xlsx) or CSV sheets, preview and edit rows, and export clean tabular PDF pages directly in your browser.",
-    h1: "Excel & CSV to PDF Converter",
+    title: "Private Excel (.xlsx & CSV) to PDF Converter — No Upload, Free Online",
+    desc: "Convert Excel workbooks (.xlsx) or CSV sheets to clean tabular PDF pages directly in your browser without uploading sensitive spreadsheets.",
+    h1: "Private Excel & CSV to PDF Converter (No Upload)",
     keywords: "excel to pdf, convert xlsx to pdf, csv to pdf, spreadsheet to pdf, browser xlsx converter",
     faqs: [
       { q: "Does it support multi-sheet Excel workbooks?", a: "Yes. All worksheets parsed from your .xlsx workbook can be switched in preview and exported as separate sections in the generated PDF." }
