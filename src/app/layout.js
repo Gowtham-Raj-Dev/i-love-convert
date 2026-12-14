@@ -7,6 +7,7 @@ import RouteScrollReset from "../components/RouteScrollReset";
 import { SITE } from "../lib/site";
 import { ROBOTS, orgPersonJsonLd } from "../lib/seo";
 import { THEME_SCRIPT } from "../hooks/useTheme";
+import { ADMAVEN_SCRIPT } from "../lib/admaven";
 
 // Google Analytics 4 property for toolkit.codelove.in
 const GA_ID = "G-DDM0V8K3K2";
@@ -119,6 +120,8 @@ export default function RootLayout({ children }) {
             __html: `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${GA_ID}');`,
           }}
         />
+        {/* AdMaven Pop + Floater: switch on or off in src/lib/admaven.js */}
+        {ADMAVEN_SCRIPT ? <script suppressHydrationWarning dangerouslySetInnerHTML={{ __html: ADMAVEN_SCRIPT }} /> : null}
       </head>
       <body>
         <RouteScrollReset />
