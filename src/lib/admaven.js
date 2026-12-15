@@ -8,8 +8,8 @@
  * - the Floater sits at the bottom of the screen on phones and computers (AdMaven's default is the top right)
  */
 export const ADMAVEN = {
-  enabled: false,
-  pop: { on: true, zone: "1740415" },
+  enabled: true,
+  pop: { on: false, zone: "1740415" },
   floater: { on: true, zone: "1740416" },
 };
 
