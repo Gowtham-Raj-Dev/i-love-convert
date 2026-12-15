@@ -1,5 +1,6 @@
 import { Inter, Plus_Jakarta_Sans, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
+import "./toolkit-ui.css";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
 import CommandPalette from "../components/CommandPalette";
@@ -35,7 +36,7 @@ const jetbrainsMono = JetBrains_Mono({
 export const metadata = {
   metadataBase: new URL(SITE.url),
   title: {
-    default: "CodeLove Toolkit — Browser-Based Utility Studio (54 Free Tools)",
+    default: "CodeLove Toolkit — Free Online PDF, Image & Developer Tools (70+ Tools)",
     template: "%s",
   },
   description: SITE.description,
@@ -78,7 +79,7 @@ export const metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "CodeLove Toolkit — 54 Free Browser-Based Tools",
+    title: "CodeLove Toolkit — 70+ Free Browser-Based Tools",
     description: SITE.description,
     images: [SITE.ogImage],
   },

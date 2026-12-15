@@ -6,7 +6,7 @@ import { tools, categories } from "../../data/tools";
 export const metadata = {
   title: `About ${SITE.name} — Browser Utility Studio`,
   description:
-    "Learn how Toolkit processes 54 image, vector, PDF, developer, text, color, and web tools locally in your browser without file uploads.",
+    "Learn how Toolkit processes 70+ image, vector, PDF, developer, text, color, and web tools locally in your browser without file uploads.",
   alternates: {
     canonical: `${SITE.url}/about/`,
   },

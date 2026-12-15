@@ -18,6 +18,7 @@ import {
   formatBytes,
 } from "../lib/quickDropDetect";
 import { CATEGORY_STYLE } from "../lib/site";
+import { tools } from "../data/tools";
 
 const SAMPLE_TRIGGERS = [
   { label: "Sample JSON", value: '{"studio":"Toolkit","tools":54,"private":true}' },
@@ -152,10 +153,10 @@ export default function QuickDropWorkbench() {
               <Upload size={24} />
             </div>
             <h2 className="ilc-quickdrop-title">
-              Drop any file, or paste text, code, color, or URL
+              Drop any file to find the right tool
             </h2>
             <p className="ilc-quickdrop-desc">
-              Instant client-side detection suggests the exact studio tool for JPG, PNG, WEBP, SVG, PDF, DOCX, XLSX, JSON, HEX, or URLs.
+              We check the file type on your device and suggest the tools that fit. You can also paste text, JSON, a color, or a link.
             </p>
 
             <div className="ilc-quickdrop-actions">
@@ -165,7 +166,7 @@ export default function QuickDropWorkbench() {
                 onClick={() => fileInputRef.current?.click()}
               >
                 <Upload size={16} />
-                <span>Choose File</span>
+                <span>Choose file</span>
               </button>
 
               <button
@@ -174,7 +175,7 @@ export default function QuickDropWorkbench() {
                 onClick={openCommandPalette}
               >
                 <Search size={15} />
-                <span>Search 54 Tools</span>
+                <span>Search tools</span>
                 <kbd className="ilc-inline-kbd">Ctrl K</kbd>
               </button>
             </div>
@@ -192,7 +193,7 @@ export default function QuickDropWorkbench() {
                     handleFile(pastedFile);
                   }
                 }}
-                placeholder="Or paste JSON, #HEX, SVG, URL, or press Ctrl+V anywhere..."
+                placeholder="Or paste JSON, #HEX, SVG, or a URL..."
                 className="ilc-paste-input"
                 aria-label="Paste text, URL, color, or code to detect matching tools"
               />
@@ -305,7 +306,7 @@ export default function QuickDropWorkbench() {
             ) : (
               <div className="ilc-suggested-fallback">
                 <Link href="/tools/" className="ilc-btn ilc-btn-primary ilc-btn-sm">
-                  Browse All 54 Tools
+                  Browse all {tools.length} tools
                 </Link>
               </div>
             )}
@@ -316,7 +317,7 @@ export default function QuickDropWorkbench() {
       <div className="ilc-workbench-trust">
         <ShieldCheck size={14} aria-hidden="true" />
         <span>
-          Privacy-first: files stay in your browser memory — zero uploads, zero server storage, zero accounts.
+          Your file is checked on your device. Nothing is uploaded.
         </span>
       </div>
     </div>

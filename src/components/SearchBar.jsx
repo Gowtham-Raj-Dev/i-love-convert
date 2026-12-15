@@ -4,12 +4,13 @@ import { useState, useMemo, useRef, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { Search, X, ArrowRight } from "lucide-react";
 import { tools } from "../data/tools";
-import { CATEGORY_STYLE } from "../lib/site";
+import { CATEGORY_STYLE, catVars } from "../lib/site";
+import { toolIcon } from "../lib/toolIcons";
 
 export default function SearchBar({
   value,
   onChange,
-  placeholder = "Search all 54 tools...",
+  placeholder = `Search all ${tools.length} tools...`,
   mode = "dropdown",
   showShortcut = true,
   className = "",
@@ -66,6 +67,15 @@ export default function SearchBar({
             if (mode === "dropdown") setOpen(true);
           }}
           onFocus={() => mode === "dropdown" && setOpen(true)}
+          onKeyDown={(e) => {
+            if (e.key === "Enter" && mode === "dropdown" && query.trim()) {
+              e.preventDefault();
+              const first = results[0];
+              router.push(first ? `/tools/${first.category}/${first.slug}/` : `/tools/?q=${encodeURIComponent(query.trim())}`);
+            } else if (e.key === "Escape") {
+              setOpen(false);
+            }
+          }}
           placeholder={placeholder}
           aria-label={placeholder}
           className="ilc-searchbar-input"
@@ -97,17 +107,22 @@ export default function SearchBar({
         <div className="ilc-search-dropdown" role="listbox">
           {results.map((tool) => {
             const cat = CATEGORY_STYLE[tool.category]?.short || "Tool";
+            const Icon = toolIcon(tool.slug, tool.category);
             return (
               <button
                 key={tool.slug}
                 type="button"
                 className="ilc-search-option"
+                style={catVars(tool.category)}
                 onClick={() => {
                   setOpen(false);
                   setQuery("");
                   router.push(`/tools/${tool.category}/${tool.slug}/`);
                 }}
               >
+                <span className="tk-tool-icon is-xs" aria-hidden="true">
+                  <Icon size={15} />
+                </span>
                 <div className="ilc-search-option-text">
                   <div className="ilc-search-option-top">
                     <span className="ilc-search-option-name">{tool.name}</span>

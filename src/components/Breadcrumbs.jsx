@@ -6,7 +6,7 @@ export default function Breadcrumbs({ items = [] }) {
     <nav className="ilc-breadcrumbs" aria-label="Breadcrumb">
       <Link href="/" className="ilc-crumb-link">
         <Home size={13} aria-hidden="true" />
-        <span>Studio</span>
+        <span>Home</span>
       </Link>
       {items.map((item, idx) => {
         const isLast = idx === items.length - 1;

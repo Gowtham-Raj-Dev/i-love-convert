@@ -11,6 +11,7 @@ import { SearchX } from "lucide-react";
 
 const SPECIAL_FILTERS = [
   { id: "all", label: "All Tools" },
+  { id: "new", label: "New tools" },
   { id: "popular", label: "Popular" },
   { id: "recent", label: "Recently Used" },
   { id: "favorites", label: "Favorites" },
@@ -27,6 +28,8 @@ export default function AllToolsClient() {
     const id = requestAnimationFrame(() => {
       const q = new URLSearchParams(window.location.search).get("q");
       if (q) setQuery(q);
+      const f = new URLSearchParams(window.location.search).get("filter");
+      if (f && (f === "new" || f === "popular" || categories.some((c) => c.id === f))) setActiveFilter(f);
     });
     return () => cancelAnimationFrame(id);
   }, []);
@@ -34,7 +37,9 @@ export default function AllToolsClient() {
   const filteredTools = useMemo(() => {
     let list = tools;
 
-    if (activeFilter === "popular") {
+    if (activeFilter === "new") {
+      list = tools.filter((t) => t.isNew);
+    } else if (activeFilter === "popular") {
       list = POPULAR_TOOL_SLUGS.map((s) => tools.find((t) => t.slug === s)).filter(
         Boolean
       );
@@ -65,6 +70,7 @@ export default function AllToolsClient() {
 
   const filterCount = (id) => {
     if (id === "all") return tools.length;
+    if (id === "new") return tools.filter((t) => t.isNew).length;
     if (id === "popular") return POPULAR_TOOL_SLUGS.length;
     if (id === "recent") return recentSlugs.length;
     if (id === "favorites") return favorites.length;
@@ -75,9 +81,9 @@ export default function AllToolsClient() {
     <div>
       <div className="ilc-page-header">
         <div>
-          <h1 className="ilc-page-title">All Studio Tools ({tools.length})</h1>
+          <h1 className="ilc-page-title">All Tools ({tools.length})</h1>
           <p className="ilc-page-desc">
-            Search and filter across all 7 categories. Every tool runs locally inside your browser.
+            Search and filter every tool. Each one runs in your browser, so your files stay on your device.
           </p>
         </div>
 

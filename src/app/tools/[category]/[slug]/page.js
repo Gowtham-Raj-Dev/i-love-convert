@@ -1,8 +1,7 @@
 import Link from "next/link";
 import { tools, categories } from "../../../../data/tools";
-import { SITE } from "../../../../lib/site";
+import { SITE, POPULAR_TOOL_SLUGS } from "../../../../lib/site";
 import { clampDescription, breadcrumbJsonLd, ROBOTS } from "../../../../lib/seo";
-import Breadcrumbs from "../../../../components/Breadcrumbs";
 import ToolClientPage from "./ToolClientPage";
 
 export async function generateStaticParams() {
@@ -66,16 +65,15 @@ export default async function ToolPage({ params }) {
     );
   }
 
-  const relatedTools = tools
-    .filter((t) => t.slug !== tool.slug && t.category === catId)
+  // Same-category tools, starting right after this one so each page links to different neighbours.
+  const siblings = tools.filter((t) => t.category === catId);
+  const at = siblings.findIndex((t) => t.slug === tool.slug);
+  const relatedTools = [...siblings.slice(at + 1), ...siblings.slice(0, at)].slice(0, 8);
+  const moreTools = POPULAR_TOOL_SLUGS.map((s) => tools.find((t) => t.slug === s))
+    .filter((t) => t && t.category !== catId)
     .slice(0, 4);
 
   const canonicalUrl = `${SITE.url}/tools/${category.id}/${tool.slug}/`;
-
-  const breadcrumbItems = [
-    { label: category.name, url: `/category/${category.id}/` },
-    { label: tool.name },
-  ];
 
   const appCategoryMap = {
     "image-tools": "MultimediaApplication",
@@ -101,7 +99,7 @@ export default async function ToolPage({ params }) {
   };
 
   const breadcrumbSchema = breadcrumbJsonLd([
-    { name: "Studio", url: "/" },
+    { name: "Home", url: "/" },
     { name: category.name, url: `/category/${category.id}/` },
     { name: tool.name, url: canonicalUrl },
   ]);
@@ -124,15 +122,13 @@ export default async function ToolPage({ params }) {
   };
 
   return (
-    <div className="ilc-page-shell">
-      <div className="ilc-container">
-        <Breadcrumbs items={breadcrumbItems} />
-        <ToolClientPage
-          tool={tool}
-          categoryName={category.name}
-          relatedTools={relatedTools}
-        />
-      </div>
+    <div className="tk-tool-page">
+      <ToolClientPage
+        tool={tool}
+        categoryName={category.name}
+        relatedTools={relatedTools}
+        moreTools={moreTools}
+      />
 
       <script
         type="application/ld+json"

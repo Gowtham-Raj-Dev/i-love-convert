@@ -1,31 +1,12 @@
 import Link from "next/link";
-import {
-  Image as ImageIcon,
-  Sparkles,
-  FileText,
-  Code2,
-  AlignLeft,
-  Palette,
-  QrCode,
-  Cpu,
-} from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { categories, tools } from "../../../data/tools";
-import { SITE, CATEGORY_STYLE } from "../../../lib/site";
+import { SITE, POPULAR_TOOL_SLUGS, catVars } from "../../../lib/site";
 import { clampDescription, breadcrumbJsonLd, ROBOTS } from "../../../lib/seo";
+import { categoryIcon } from "../../../lib/toolIcons";
 import Breadcrumbs from "../../../components/Breadcrumbs";
 import CategoryToolsClient from "../../../components/CategoryToolsClient";
 import ToolCard from "../../../components/ToolCard";
-
-const ICON_MAP = {
-  "image-tools": ImageIcon,
-  "vector-tools": Sparkles,
-  "document-tools": FileText,
-  "developer-tools": Code2,
-  "text-tools": AlignLeft,
-  "color-tools": Palette,
-  "web-tools": QrCode,
-};
-
 export async function generateStaticParams() {
   return categories.map((cat) => ({ id: cat.id }));
 }
@@ -83,86 +64,61 @@ export default async function CategoryPage({ params }) {
   }
 
   const categoryTools = tools.filter((t) => t.category === id);
-  const relatedTools = tools
-    .filter((t) => t.category !== id)
-    .slice(0, 4);
+  const relatedTools = POPULAR_TOOL_SLUGS.map((s) => tools.find((t) => t.slug === s))
+    .filter((t) => t && t.category !== id)
+    .slice(0, 8);
   const otherCategories = categories.filter((c) => c.id !== id);
-  const style = CATEGORY_STYLE[id] || {
-    color: "var(--accent)",
-    tint: "var(--accent-light)",
-  };
-  const Icon = ICON_MAP[id] || Cpu;
+  const Icon = categoryIcon(id);
+  const newCount = categoryTools.filter((t) => t.isNew).length;
 
   const schema = breadcrumbJsonLd([
-    { name: "Studio", url: "/" },
+    { name: "Home", url: "/" },
     { name: category.name, url: `/category/${id}/` },
   ]);
 
   return (
-    <div className="ilc-page-shell">
-      <div className="ilc-container">
-        <Breadcrumbs items={[{ label: category.name }]} />
-
-        <header
-          className="ilc-page-header"
-          style={{
-            "--cat-color": style.color,
-            "--cat-tint": style.tint,
-            "--cat-dark-color": style.darkColor || style.color,
-            "--cat-dark-tint": style.darkTint || style.tint,
-          }}
-        >
-          <div style={{ display: "flex", alignItems: "flex-start", gap: "1rem" }}>
-            <span className="ilc-category-icon" style={{ width: 52, height: 52, flexShrink: 0 }}>
-              <Icon size={24} />
+    <div style={catVars(id)}>
+      <section className="tk-tool-hero">
+        <div className="ilc-container">
+          <Breadcrumbs items={[{ label: category.name }]} />
+          <div className="tk-tool-head">
+            <span className="tk-tool-icon is-lg" aria-hidden="true">
+              <Icon size={28} />
             </span>
-            <div>
-              <div style={{ display: "flex", alignItems: "center", gap: "0.6rem", flexWrap: "wrap" }}>
-                <span className="ilc-category-count">
-                  {categoryTools.length} browser tools
-                </span>
+            <div className="tk-tool-head-text">
+              <div className="tk-tool-badges">
+                <span className="tk-cat-pill">{categoryTools.length} free tools</span>
+                {newCount ? <span className="tk-new-badge">{newCount} new</span> : null}
               </div>
-              <h1 className="ilc-page-title" style={{ marginTop: "0.35rem" }}>
-                {category.name}
-              </h1>
-              <p className="ilc-page-desc">{category.desc}</p>
+              <h1 className="tk-tool-title">{category.name}</h1>
+              <p className="tk-tool-desc">{category.desc} Everything runs in your browser, so your files stay private.</p>
+            </div>
+            <div className="tk-tool-actions">
+              <Link href="/tools/" className="ilc-btn ilc-btn-secondary">
+                All {tools.length} tools <ArrowRight size={15} aria-hidden="true" />
+              </Link>
             </div>
           </div>
+        </div>
+      </section>
 
-          <Link href="/tools/" className="ilc-section-more">
-            All {tools.length} Tools
-          </Link>
-        </header>
+      <div className="ilc-container tk-tool-body">
+        <CategoryToolsClient categoryTools={categoryTools} categoryName={category.name} />
 
-        <CategoryToolsClient
-          categoryTools={categoryTools}
-          categoryName={category.name}
-        />
-
-        {/* Related cross-category tools */}
-        <section className="ilc-section" style={{ paddingBottom: "1rem" }}>
-          <div className="ilc-section-head">
+        <section className="tk-section">
+          <div className="tk-section-head">
             <div>
-              <h2 className="ilc-section-title">Popular Across Other Disciplines</h2>
-              <p className="ilc-section-subtitle">
-                Explore other browser utilities or jump to a different studio category.
-              </p>
+              <h2 className="tk-h2 is-sm">Popular in other categories</h2>
             </div>
           </div>
-
-          <div className="ilc-grid-4" style={{ marginBottom: "1.75rem" }}>
+          <div className="tk-compact-grid" style={{ marginBottom: "1.5rem" }}>
             {relatedTools.map((tool) => (
               <ToolCard key={tool.slug} tool={tool} compact />
             ))}
           </div>
-
-          <div style={{ display: "flex", flexWrap: "wrap", gap: "0.5rem" }}>
+          <div className="tk-chip-row">
             {otherCategories.map((c) => (
-              <Link
-                key={c.id}
-                href={`/category/${c.id}/`}
-                className="ilc-btn ilc-btn-secondary ilc-btn-sm"
-              >
+              <Link key={c.id} href={`/category/${c.id}/`} className="tk-quick-chip">
                 {c.name} ({tools.filter((t) => t.category === c.id).length})
               </Link>
             ))}
@@ -170,10 +126,7 @@ export default async function CategoryPage({ params }) {
         </section>
       </div>
 
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
-      />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
     </div>
   );
 }

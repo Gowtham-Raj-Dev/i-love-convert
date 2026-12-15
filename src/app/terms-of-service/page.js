@@ -29,7 +29,7 @@ export default function TermsOfServicePage() {
 
           <h2>1. Free Browser Utilities</h2>
           <p>
-            All 54 tools are provided free of charge for personal, educational, and commercial workflows directly in your browser.
+            All tools are provided free of charge for personal, educational, and commercial workflows directly in your browser.
           </p>
 
           <h2>2. Client-Side Responsibility</h2>

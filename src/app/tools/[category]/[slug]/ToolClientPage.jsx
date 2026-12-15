@@ -2,166 +2,174 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { Share2, Check, ShieldCheck, ArrowLeft } from "lucide-react";
+import { ArrowRight, Check, Gift, MonitorSmartphone, Share2, ShieldCheck, UserX, Zap } from "lucide-react";
 import { useRecentTools } from "../../../../hooks/useRecentTools";
-import { CATEGORY_STYLE } from "../../../../lib/site";
+import { catVars } from "../../../../lib/site";
+import { toolIcon } from "../../../../lib/toolIcons";
 import ToolRenderer from "../../../../tools/ToolRenderer";
 import FavoriteButton from "../../../../components/FavoriteButton";
 import ToolWorkspace from "../../../../components/ToolWorkspace";
 import ToolCard from "../../../../components/ToolCard";
 import FAQAccordion from "../../../../components/FAQAccordion";
+import Breadcrumbs from "../../../../components/Breadcrumbs";
 
-export default function ToolClientPage({ tool, categoryName, relatedTools = [] }) {
+const PERKS = [
+  { icon: ShieldCheck, title: "Private", text: "Your files are processed in this browser tab and never uploaded." },
+  { icon: Zap, title: "Fast", text: "No upload queue. Results show up in seconds." },
+  { icon: Gift, title: "Free", text: "No sign-up, no watermark, and no daily limit." },
+  { icon: MonitorSmartphone, title: "Any device", text: "Works on phones, tablets, and computers." },
+];
+
+export default function ToolClientPage({ tool, categoryName, relatedTools = [], moreTools = [] }) {
   const { addRecentTool } = useRecentTools();
   const [shareCopied, setShareCopied] = useState(false);
+  const Icon = toolIcon(tool.slug, tool.category);
 
   useEffect(() => {
     addRecentTool(tool.slug);
   }, [tool.slug, addRecentTool]);
 
-  const handleShare = () => {
-    if (typeof window === "undefined") return;
-    navigator.clipboard.writeText(window.location.href);
+  const handleShare = async () => {
+    const url = window.location.href;
+    if (navigator.share && window.matchMedia("(pointer: coarse)").matches) {
+      try {
+        await navigator.share({ title: tool.name, url });
+        return;
+      } catch {
+        // fall back to copy
+      }
+    }
+    navigator.clipboard?.writeText(url);
     setShareCopied(true);
     setTimeout(() => setShareCopied(false), 1800);
   };
 
-  const catStyle = CATEGORY_STYLE[tool.category];
-
   return (
-    <div>
-      {/* Above-the-fold Studio Header */}
-      <header className="ilc-studio-head">
-        <div>
-          <span
-            className="ilc-badge-subtle"
-            style={{
-              color: catStyle?.color || "var(--accent)",
-              backgroundColor: catStyle?.tint || "var(--accent-light)",
-              marginBottom: "0.35rem",
-            }}
-          >
-            {categoryName}
-          </span>
-          <h1 className="ilc-studio-title">{tool.h1 || tool.name}</h1>
-          <p className="ilc-studio-desc">{tool.desc}</p>
-        </div>
-
-        <div className="ilc-studio-actions">
-          <FavoriteButton slug={tool.slug} variant="pill" />
-          <button
-            type="button"
-            onClick={handleShare}
-            className="ilc-btn ilc-btn-secondary"
-          >
-            {shareCopied ? (
-              <Check size={15} color="var(--success)" />
-            ) : (
-              <Share2 size={15} />
-            )}
-            <span>{shareCopied ? "Copied" : "Share"}</span>
-          </button>
-        </div>
-      </header>
-
-      {/* Main Studio Workspace (Above the fold) */}
-      <ToolWorkspace>
-        <ToolRenderer slug={tool.slug} />
-        <div
-          style={{
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "space-between",
-            flexWrap: "wrap",
-            gap: "0.75rem",
-            marginTop: "1rem",
-            paddingTop: "0.9rem",
-            borderTop: "1px solid var(--border)",
-            fontSize: "0.8rem",
-            color: "var(--text-secondary)",
-          }}
-        >
-          <span style={{ display: "inline-flex", alignItems: "center", gap: "0.4rem" }}>
-            <ShieldCheck size={14} color="var(--accent)" />
-            Processed locally inside your browser — files never upload to a server.
-          </span>
-          <Link
-            href={`/category/${tool.category}/`}
-            style={{ display: "inline-flex", alignItems: "center", gap: "0.35rem", fontWeight: 600 }}
-          >
-            <ArrowLeft size={13} />
-            <span>Back to {categoryName}</span>
-          </Link>
-        </div>
-      </ToolWorkspace>
-
-      {/* Instructions & Architecture Notes Below Workspace */}
-      <div className="ilc-studio-docs">
-        <section className="ilc-doc-card">
-          <h2>How to use {tool.name}</h2>
-          <ol className="ilc-steps-list">
-            {tool.steps.map((step, idx) => (
-              <li key={idx}>{step}</li>
-            ))}
-          </ol>
-        </section>
-
-        <section className="ilc-doc-card">
-          <h2>Privacy &amp; Studio Highlights</h2>
-          <ul className="ilc-feature-list">
+    <div style={catVars(tool.category)}>
+      <section className="tk-tool-hero">
+        <div className="ilc-container">
+          <Breadcrumbs
+            items={[
+              { label: categoryName, url: `/category/${tool.category}/` },
+              { label: tool.name },
+            ]}
+          />
+          <div className="tk-tool-head">
+            <span className="tk-tool-icon is-lg" aria-hidden="true">
+              <Icon size={28} />
+            </span>
+            <div className="tk-tool-head-text">
+              <div className="tk-tool-badges">
+                <Link href={`/category/${tool.category}/`} className="tk-cat-pill">
+                  {categoryName}
+                </Link>
+                {tool.isNew ? <span className="tk-new-badge">New</span> : null}
+              </div>
+              <h1 className="tk-tool-title">{tool.h1 || tool.name}</h1>
+              <p className="tk-tool-desc">{tool.desc}</p>
+            </div>
+            <div className="tk-tool-actions">
+              <FavoriteButton slug={tool.slug} variant="pill" />
+              <button type="button" onClick={handleShare} className="ilc-btn ilc-btn-secondary">
+                {shareCopied ? <Check size={15} /> : <Share2 size={15} />}
+                <span>{shareCopied ? "Link copied" : "Share"}</span>
+              </button>
+            </div>
+          </div>
+          <ul className="tk-tool-trust">
             <li>
-              <span className="ilc-feature-dot" aria-hidden="true" />
-              <span>
-                <strong>Client-side execution:</strong> Transformations run inside your browser sandbox with no remote server queue.
-              </span>
+              <ShieldCheck size={15} aria-hidden="true" /> Runs in your browser
             </li>
             <li>
-              <span className="ilc-feature-dot" aria-hidden="true" />
-              <span>
-                <strong>Zero accounts:</strong> Launch and export directly without registration or daily usage throttles.
-              </span>
+              <UserX size={15} aria-hidden="true" /> No sign-up
             </li>
             <li>
-              <span className="ilc-feature-dot" aria-hidden="true" />
-              <span>
-                <strong>Device compatibility:</strong> Clean, touch-ready studio layout across desktop, tablet, and phone screens.
-              </span>
+              <Gift size={15} aria-hidden="true" /> Free, no watermark
             </li>
           </ul>
-        </section>
-      </div>
+        </div>
+      </section>
 
-      {/* Collapsible FAQs */}
-      {tool.faqs?.length > 0 && (
-        <section style={{ marginTop: "2.25rem", maxWidth: "820px" }}>
-          <h2 className="ilc-section-title" style={{ marginBottom: "1rem" }}>
-            Frequently Asked Questions
-          </h2>
-          <FAQAccordion faqs={tool.faqs} />
-        </section>
-      )}
+      <div className="ilc-container tk-tool-body">
+        <ToolWorkspace className="tk-workspace">
+          <ToolRenderer slug={tool.slug} />
+        </ToolWorkspace>
 
-      {/* Related Tools */}
-      {relatedTools.length > 0 && (
-        <section style={{ marginTop: "3rem" }}>
-          <div className="ilc-section-head">
-            <div>
-              <h2 className="ilc-section-title">Related {categoryName}</h2>
-              <p className="ilc-section-subtitle">
-                Continue your workflow with neighboring tools in this category.
-              </p>
+        <div className="tk-tool-info">
+          <section className="tk-info-card">
+            <h2>How to use {tool.name}</h2>
+            <ol className="tk-steps-list">
+              {tool.steps.map((step, idx) => (
+                <li key={idx}>
+                  <span className="tk-step-dot">{idx + 1}</span>
+                  <span>{step}</span>
+                </li>
+              ))}
+            </ol>
+          </section>
+          <section className="tk-info-card">
+            <h2>Why use this tool</h2>
+            <ul className="tk-perk-list">
+              {PERKS.map((p) => {
+                const PIcon = p.icon;
+                return (
+                  <li key={p.title}>
+                    <span className="tk-perk-icon" aria-hidden="true">
+                      <PIcon size={16} />
+                    </span>
+                    <span>
+                      <strong>{p.title}.</strong> {p.text}
+                    </span>
+                  </li>
+                );
+              })}
+            </ul>
+          </section>
+        </div>
+
+        {tool.faqs?.length > 0 && (
+          <section className="tk-section tk-faq-wrap is-left">
+            <h2 className="tk-h2 is-sm">Frequently asked questions</h2>
+            <FAQAccordion faqs={tool.faqs} />
+          </section>
+        )}
+
+        {relatedTools.length > 0 && (
+          <section className="tk-section">
+            <div className="tk-section-head">
+              <div>
+                <h2 className="tk-h2 is-sm">More {categoryName.toLowerCase()}</h2>
+              </div>
+              <Link href={`/category/${tool.category}/`} className="tk-link-btn">
+                See all <ArrowRight size={15} aria-hidden="true" />
+              </Link>
             </div>
-            <Link href={`/category/${tool.category}/`} className="ilc-section-more">
-              View all in {categoryName}
-            </Link>
-          </div>
-          <div className="ilc-grid-4">
-            {relatedTools.map((rel) => (
-              <ToolCard key={rel.slug} tool={rel} compact />
-            ))}
-          </div>
-        </section>
-      )}
+            <div className="tk-compact-grid">
+              {relatedTools.map((rel) => (
+                <ToolCard key={rel.slug} tool={rel} compact showCategory={false} />
+              ))}
+            </div>
+          </section>
+        )}
+
+        {moreTools.length > 0 && (
+          <section className="tk-section" style={{ paddingTop: 0 }}>
+            <div className="tk-section-head">
+              <div>
+                <h2 className="tk-h2 is-sm">Popular tools</h2>
+              </div>
+              <Link href="/tools/" className="tk-link-btn">
+                All tools <ArrowRight size={15} aria-hidden="true" />
+              </Link>
+            </div>
+            <div className="tk-compact-grid">
+              {moreTools.map((rel) => (
+                <ToolCard key={rel.slug} tool={rel} compact />
+              ))}
+            </div>
+          </section>
+        )}
+      </div>
     </div>
   );
 }

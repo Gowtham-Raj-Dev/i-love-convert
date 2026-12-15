@@ -14,7 +14,7 @@ export const metadata = {
 
 export default function AllToolsPage() {
   const schema = breadcrumbJsonLd([
-    { name: "Studio", url: "/" },
+    { name: "Home", url: "/" },
     { name: `All Tools (${tools.length})`, url: "/tools/" },
   ]);
 

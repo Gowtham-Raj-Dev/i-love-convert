@@ -1,19 +1,33 @@
 import Link from "next/link";
-import { Star, ArrowRight, Layers } from "lucide-react";
-import { tools, categories } from "../data/tools";
-import { POPULAR_TOOL_SLUGS, SITE } from "../lib/site";
+import {
+  ArrowRight,
+  Download,
+  Gauge,
+  Infinity as InfinityIcon,
+  MonitorSmartphone,
+  MousePointerClick,
+  ShieldCheck,
+  Sparkles,
+  Upload,
+  UserX,
+  WifiOff,
+} from "lucide-react";
+import { tools } from "../data/tools";
+import { CATEGORY_STYLE, POPULAR_TOOL_SLUGS, QUICK_PICK_SLUGS, SITE, catVars } from "../lib/site";
+import { categoryIcon } from "../lib/toolIcons";
 import QuickDropWorkbench from "../components/QuickDropWorkbench";
+import SearchBar from "../components/SearchBar";
 import ToolCard from "../components/ToolCard";
-import CategoryCard from "../components/CategoryCard";
 import RecentlyUsedSection from "../components/RecentlyUsedSection";
 import FavoritesSection from "../components/FavoritesSection";
-import PrivacyBanner from "../components/PrivacyBanner";
 import FAQAccordion from "../components/FAQAccordion";
+import HomeToolExplorer from "../components/HomeToolExplorer";
+
+const NEW_COUNT = tools.filter((t) => t.isNew).length;
 
 export const metadata = {
-  title: "CodeLove Toolkit — Everything You Need to Convert, Create & Optimize",
-  description:
-    "54 free browser-based tools for images, vectors, PDFs, developer code, text, colors, and QR/barcodes. No uploads, no accounts, instant results.",
+  title: "CodeLove Toolkit — Free Online PDF, Image & Developer Tools",
+  description: `${tools.length} free tools that run in your browser: merge and convert PDFs, compress and convert images, format JSON, make QR codes, and more. No uploads, no sign-up.`,
   alternates: {
     canonical: `${SITE.url}/`,
   },
@@ -21,128 +35,199 @@ export const metadata = {
 
 const HOME_FAQS = [
   {
-    q: "How does Toolkit process files without uploading them?",
-    a: "Every conversion runs directly inside your browser using HTML5 Canvas, pdf-lib, pdf.js, jsQR, and client-side JavaScript encoders. Your files stay in local browser memory on your device.",
+    q: "Are these tools really free?",
+    a: `Yes. All ${tools.length} tools are free to use with no sign-up, no daily limits, and no watermarks on your files.`,
   },
   {
-    q: "Do I need an account or subscription?",
-    a: "No. All 54 tools across Image, Vector, Document, Developer, Text, Color, and Web utilities are open to use without signups or daily quotas.",
+    q: "Do you upload my files?",
+    a: "No. Every tool runs inside your browser using technologies like HTML5 Canvas, pdf-lib, and pdf.js. Your files stay on your device and are gone when you close the tab.",
   },
   {
-    q: "How does the Universal Quick-Drop Workbench choose tools?",
-    a: "When you drop a file or paste text, code, color codes, or a URL, the workbench inspects its real file extension/MIME type or text syntax locally and suggests the matching tools.",
+    q: "Do the tools work on my phone?",
+    a: "Yes. The site works in any modern browser on Android, iPhone, tablets, and computers. Large PDFs and many photos are faster on a computer.",
   },
   {
-    q: "Are my favorites and recent tools saved anywhere remotely?",
-    a: "No. Favorites, recently used tools, and your Light/Dark theme preference are stored solely in your browser's localStorage.",
+    q: "Can I convert many files at once?",
+    a: "Yes. Tools like Image Converter, Image Compressor, JPG to PDF, and PDF to JPG take many files and let you download everything as one ZIP.",
+  },
+  {
+    q: "Are my favorite and recent tools saved?",
+    a: "Only in your own browser (localStorage). We do not keep accounts, so nothing is stored on a server.",
   },
 ];
 
+const TRUST = [
+  { icon: ShieldCheck, title: "Private by design", text: "Files are processed on your device. Nothing is uploaded." },
+  { icon: Gauge, title: "Fast", text: "No upload or download wait. Results appear in seconds." },
+  { icon: UserX, title: "No sign-up", text: "Open a tool and start. No email, no account." },
+  { icon: InfinityIcon, title: "No limits", text: "Use any tool as often as you like, for free." },
+  { icon: MonitorSmartphone, title: "Works everywhere", text: "Phone, tablet, or computer, in any modern browser." },
+  { icon: WifiOff, title: "Works offline", text: "Once a tool has loaded, it keeps working without internet." },
+];
+
+const STEPS = [
+  { icon: MousePointerClick, title: "Pick a tool", text: "Search or browse by category." },
+  { icon: Upload, title: "Add your file", text: "Drop it in. It stays in your browser." },
+  { icon: Download, title: "Download", text: "Get the result instantly. No watermark." },
+];
+
+const CAT_ORDER = ["document-tools", "image-tools", "developer-tools", "text-tools", "color-tools", "vector-tools", "web-tools"];
+
 export default function HomePage() {
-  const popularTools = POPULAR_TOOL_SLUGS.map((slug) =>
-    tools.find((t) => t.slug === slug)
-  ).filter(Boolean);
+  const popularTools = POPULAR_TOOL_SLUGS.map((slug) => tools.find((t) => t.slug === slug)).filter(Boolean);
+  const quickPicks = QUICK_PICK_SLUGS.map((slug) => tools.find((t) => t.slug === slug)).filter(Boolean);
 
   return (
-    <div>
-      {/* Hero + Universal Quick-Drop Workbench */}
-      <section className="ilc-hero">
-        <div className="ilc-container">
-          <div className="ilc-hero-header">
-            <div className="ilc-hero-eyebrow">
-              <span className="ilc-hero-dot" aria-hidden="true" />
-              <span>Browser Utility Studio &middot; {tools.length} Tools</span>
-            </div>
-            <h1 className="ilc-hero-title">
-              Everything you need to{" "}
-              <span className="ilc-hero-accent">convert, create &amp; optimize.</span>
+    <div className="tk-home">
+      <section className="tk-hero">
+        <div className="tk-hero-bg" aria-hidden="true" />
+        <div className="ilc-container tk-hero-grid">
+          <div className="tk-hero-copy">
+            <Link href="/tools/?filter=new" className="tk-hero-pill">
+              <span className="tk-hero-pill-tag">New</span>
+              <span>{NEW_COUNT} new tools: PDF to JPG, Organize PDF, Image Converter and more</span>
+              <ArrowRight size={14} aria-hidden="true" />
+            </Link>
+            <h1 className="tk-hero-title">
+              Free online tools for <span className="tk-gradient-text">PDFs, images &amp; code</span>
             </h1>
-            <p className="ilc-hero-subtitle">
-              54+ powerful tools. No uploads. No accounts. Just instant results, directly in your browser.
+            <p className="tk-hero-sub">
+              Convert, compress, and edit files in seconds. Everything runs in your browser, so your files stay private. No sign-up, no limits.
             </p>
+            <div className="tk-hero-search">
+              <SearchBar placeholder={`Search ${tools.length} tools, e.g. merge pdf`} showShortcut={false} />
+            </div>
+            <div className="tk-quick-picks">
+              <span className="tk-quick-label">Popular:</span>
+              {quickPicks.map((t) => (
+                <Link key={t.slug} href={`/tools/${t.category}/${t.slug}/`} className="tk-quick-chip">
+                  {t.name}
+                </Link>
+              ))}
+            </div>
+            <ul className="tk-hero-trust">
+              <li>
+                <ShieldCheck size={16} aria-hidden="true" /> Files never leave your device
+              </li>
+              <li>
+                <UserX size={16} aria-hidden="true" /> No sign-up
+              </li>
+              <li>
+                <Sparkles size={16} aria-hidden="true" /> 100% free
+              </li>
+            </ul>
           </div>
-
-          <QuickDropWorkbench />
+          <div className="tk-hero-side">
+            <QuickDropWorkbench />
+          </div>
         </div>
       </section>
 
-      {/* Recently Used (hidden cleanly when empty) */}
-      <RecentlyUsedSection limit={4} />
+      <section className="ilc-container tk-cat-strip" aria-label="Tool categories">
+        {CAT_ORDER.map((id) => {
+          const Icon = categoryIcon(id);
+          const count = tools.filter((t) => t.category === id).length;
+          return (
+            <Link key={id} href={`/category/${id}/`} className="tk-cat-tile" style={catVars(id)}>
+              <span className="tk-tool-icon" aria-hidden="true">
+                <Icon size={20} />
+              </span>
+              <span className="tk-cat-tile-text">
+                <strong>{CATEGORY_STYLE[id].short}</strong>
+                <span>{count} tools</span>
+              </span>
+            </Link>
+          );
+        })}
+      </section>
 
-      {/* Bookmarks (hidden cleanly when empty) */}
+      <RecentlyUsedSection limit={4} />
       <FavoritesSection limit={4} />
 
-      {/* Popular Tools */}
-      <section className="ilc-section ilc-container">
-        <div className="ilc-section-head">
+      <section className="ilc-container tk-section">
+        <div className="tk-section-head">
           <div>
-            <span className="ilc-eyebrow">
-              <Star size={12} /> Most Used
-            </span>
-            <h2 className="ilc-section-title">Popular Studio Tools</h2>
-            <p className="ilc-section-subtitle">
-              Essential converters and optimizers ready to launch in one click.
-            </p>
+            <span className="tk-eyebrow">Most used</span>
+            <h2 className="tk-h2">Popular tools</h2>
+            <p className="tk-section-sub">The tools people open most, ready in one click.</p>
           </div>
-          <Link href="/tools/" className="ilc-section-more">
-            <span>Explore all {tools.length} tools</span>
-            <ArrowRight size={14} />
+          <Link href="/tools/" className="tk-link-btn">
+            All {tools.length} tools <ArrowRight size={15} aria-hidden="true" />
           </Link>
         </div>
-
-        <div className="ilc-grid-4">
+        <div className="tk-card-grid">
           {popularTools.map((tool) => (
             <ToolCard key={tool.slug} tool={tool} />
           ))}
         </div>
       </section>
 
-      {/* 7 Categories */}
-      <section className="ilc-section ilc-section-surface">
-        <div className="ilc-container">
-          <div className="ilc-section-head">
-            <div>
-              <span className="ilc-eyebrow">
-                <Layers size={12} /> 7 Disciplines
-              </span>
-              <h2 className="ilc-section-title">Browse by Category</h2>
-              <p className="ilc-section-subtitle">
-                Precision workspaces tailored to each format, from raster images and SVG paths to PDFs and code.
-              </p>
-            </div>
-            <Link href="/tools/" className="ilc-section-more">
-              <span>Full directory</span>
-              <ArrowRight size={14} />
-            </Link>
+      <section className="ilc-container tk-section" id="all-tools">
+        <div className="tk-section-head">
+          <div>
+            <span className="tk-eyebrow">Everything in one place</span>
+            <h2 className="tk-h2">Every tool you need</h2>
+            <p className="tk-section-sub">
+              {tools.length} tools for PDFs, images, code, text, colors, and QR codes.
+            </p>
           </div>
+        </div>
+        <HomeToolExplorer />
+      </section>
 
-          <div className="ilc-grid-3">
-            {categories.map((cat) => {
-              const count = tools.filter((t) => t.category === cat.id).length;
-              return <CategoryCard key={cat.id} category={cat} count={count} />;
+      <section className="tk-band">
+        <div className="ilc-container">
+          <div className="tk-band-head">
+            <span className="tk-eyebrow is-light">
+              <ShieldCheck size={13} aria-hidden="true" /> Privacy first
+            </span>
+            <h2 className="tk-h2">Your files stay on your device</h2>
+            <p>
+              Most online tools upload your files to a server. Toolkit does the work right inside your browser tab, so private documents and photos are never sent anywhere.
+            </p>
+          </div>
+          <div className="tk-steps">
+            {STEPS.map((s, i) => {
+              const Icon = s.icon;
+              return (
+                <div key={s.title} className="tk-step">
+                  <span className="tk-step-no">{i + 1}</span>
+                  <Icon size={20} aria-hidden="true" />
+                  <div>
+                    <strong>{s.title}</strong>
+                    <span>{s.text}</span>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+          <div className="tk-trust-grid">
+            {TRUST.map((t) => {
+              const Icon = t.icon;
+              return (
+                <div key={t.title} className="tk-trust-item">
+                  <span className="tk-trust-icon" aria-hidden="true">
+                    <Icon size={18} />
+                  </span>
+                  <div>
+                    <h3>{t.title}</h3>
+                    <p>{t.text}</p>
+                  </div>
+                </div>
+              );
             })}
           </div>
         </div>
       </section>
 
-      {/* Privacy Architecture */}
-      <div className="ilc-section ilc-container">
-        <PrivacyBanner />
-      </div>
-
-      {/* FAQs */}
-      <section className="ilc-section ilc-container" style={{ paddingTop: "0.5rem" }}>
-        <div style={{ maxWidth: "780px", margin: "0 auto" }}>
-          <div className="ilc-section-head" style={{ justifyContent: "center", textAlign: "center" }}>
-            <div>
-              <h2 className="ilc-section-title">Frequently Asked Questions</h2>
-              <p className="ilc-section-subtitle" style={{ margin: "0.4rem auto 0" }}>
-                How Toolkit handles files, speed, and privacy locally in your browser.
-              </p>
-            </div>
+      <section className="ilc-container tk-section tk-faq-wrap">
+        <div className="tk-section-head is-center">
+          <div>
+            <span className="tk-eyebrow">FAQ</span>
+            <h2 className="tk-h2">Questions and answers</h2>
           </div>
-          <FAQAccordion faqs={HOME_FAQS} />
         </div>
+        <FAQAccordion faqs={HOME_FAQS} />
       </section>
     </div>
   );

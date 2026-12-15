@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useLayoutEffect, useSyncExternalStore } from "react";
+import { useCallback, useSyncExternalStore } from "react";
 
 export const THEME_KEY = "ilc_theme";
 const LEGACY_THEME_KEY = "theme";
@@ -44,12 +44,10 @@ function getSnapshot() {
 }
 
 export function useTheme() {
+  // The <head> THEME_SCRIPT sets data-theme before paint and setTheme() updates it.
+  // Do not write the attribute from an effect here: during hydration the server
+  // snapshot ("light") would overwrite a saved dark theme.
   const theme = useSyncExternalStore(subscribe, getSnapshot, () => "light");
-
-  useLayoutEffect(() => {
-    document.documentElement.dataset.theme = theme;
-    document.documentElement.style.colorScheme = theme;
-  }, [theme]);
 
   const setTheme = useCallback((next) => {
     const val = next === "dark" ? "dark" : "light";

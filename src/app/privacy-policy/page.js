@@ -32,7 +32,7 @@ export default function PrivacyPolicyPage() {
 
           <h2>1. Local File Processing</h2>
           <p>
-            We do not operate an upload server or database for the files, text, code, or images you open inside any of the 54 tools. Parsing, rendering, compression, and encoding execute in browser memory and are discarded when you clear the tool or close the tab.
+            We do not operate an upload server or database for the files, text, code, or images you open inside any of our tools. Parsing, rendering, compression, and encoding execute in browser memory and are discarded when you clear the tool or close the tab.
           </p>
 
           <h2>2. Browser Local Storage</h2>

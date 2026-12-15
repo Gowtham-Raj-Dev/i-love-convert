@@ -3,7 +3,7 @@ export const SITE = {
   shortName: "Toolkit",
   tagline: "Everything you need to convert, create & optimize.",
   description:
-    "54 browser-based tools for images, vectors, PDFs, developer code, text, colors, and QR/barcodes. Fast, free, private, and processed locally on your device.",
+    "70+ free browser-based tools for PDFs, images, vectors, developer code, text, colors, and QR/barcodes. Fast, free, private, and processed locally on your device.",
   url: "https://toolkit.codelove.in",
   domain: "toolkit.codelove.in",
   ogImage: "https://toolkit.codelove.in/og.png",
@@ -22,61 +22,114 @@ export const CATEGORY_STYLE = {
     color: "#2563EB",
     tint: "rgba(37, 99, 235, 0.10)",
     darkColor: "#60A5FA",
-    darkTint: "rgba(96, 165, 250, 0.14)",
+    darkTint: "rgba(96, 165, 250, 0.15)",
   },
   "vector-tools": {
     short: "Vector",
-    color: "#0284C7",
-    tint: "rgba(2, 132, 199, 0.10)",
-    darkColor: "#38BDF8",
-    darkTint: "rgba(56, 189, 248, 0.14)",
+    color: "#0891B2",
+    tint: "rgba(8, 145, 178, 0.10)",
+    darkColor: "#22D3EE",
+    darkTint: "rgba(34, 211, 238, 0.14)",
   },
   "document-tools": {
-    short: "PDF & Docs",
-    color: "#5B4EE8",
-    tint: "rgba(91, 78, 232, 0.10)",
-    darkColor: "#8B80FF",
-    darkTint: "rgba(139, 128, 255, 0.14)",
+    short: "PDF",
+    color: "#E11D48",
+    tint: "rgba(225, 29, 72, 0.09)",
+    darkColor: "#FB7185",
+    darkTint: "rgba(251, 113, 133, 0.15)",
   },
   "developer-tools": {
     short: "Developer",
     color: "#7C3AED",
     tint: "rgba(124, 58, 237, 0.10)",
     darkColor: "#A78BFA",
-    darkTint: "rgba(167, 139, 250, 0.14)",
+    darkTint: "rgba(167, 139, 250, 0.15)",
   },
   "text-tools": {
     short: "Text",
-    color: "#B45309",
-    tint: "rgba(180, 83, 9, 0.10)",
+    color: "#D97706",
+    tint: "rgba(217, 119, 6, 0.10)",
     darkColor: "#FBBF24",
     darkTint: "rgba(251, 191, 36, 0.14)",
   },
   "color-tools": {
     short: "Color",
-    color: "#9333EA",
-    tint: "rgba(147, 51, 234, 0.10)",
-    darkColor: "#C084FC",
-    darkTint: "rgba(192, 132, 252, 0.14)",
+    color: "#DB2777",
+    tint: "rgba(219, 39, 119, 0.09)",
+    darkColor: "#F472B6",
+    darkTint: "rgba(244, 114, 182, 0.15)",
   },
   "web-tools": {
     short: "QR & Web",
-    color: "#0F766E",
-    tint: "rgba(15, 118, 110, 0.10)",
+    color: "#0D9488",
+    tint: "rgba(13, 148, 136, 0.10)",
     darkColor: "#2DD4BF",
     darkTint: "rgba(45, 212, 191, 0.14)",
   },
 };
 
+/** Inline CSS variables so a component can switch category colors in light/dark mode. */
+export function catVars(categoryId) {
+  const m = CATEGORY_STYLE[categoryId] || CATEGORY_STYLE["document-tools"];
+  return {
+    "--cat-color": m.color,
+    "--cat-tint": m.tint,
+    "--cat-dark-color": m.darkColor || m.color,
+    "--cat-dark-tint": m.darkTint || m.tint,
+  };
+}
+
+/** Header menu groups (each opens a dropdown listing its tools). */
+export const NAV_GROUPS = [
+  {
+    id: "pdf",
+    label: "PDF Tools",
+    blurb: "Merge, split, convert, number, and protect PDF files.",
+    sections: ["document-tools"],
+    href: "/category/document-tools/",
+  },
+  {
+    id: "image",
+    label: "Image Tools",
+    blurb: "Compress, convert, resize, and edit photos and SVGs.",
+    sections: ["image-tools", "vector-tools"],
+    href: "/category/image-tools/",
+  },
+  {
+    id: "dev",
+    label: "Developer",
+    blurb: "Format, convert, encode, and check code and data.",
+    sections: ["developer-tools"],
+    href: "/category/developer-tools/",
+  },
+  {
+    id: "more",
+    label: "More Tools",
+    blurb: "Text, color, and QR code tools for everyday work.",
+    sections: ["text-tools", "color-tools", "web-tools"],
+    href: "/tools/",
+  },
+];
+
 export const POPULAR_TOOL_SLUGS = [
   "image-compressor",
   "merge-pdf",
-  "pdf-to-word",
-  "jpg-to-png",
-  "json-formatter",
+  "pdf-to-jpg",
+  "jpg-to-pdf",
+  "image-converter",
   "background-remover",
+  "pdf-to-word",
   "qr-code-generator",
-  "image-resizer",
+];
+
+/** Quick links shown under the home search box. */
+export const QUICK_PICK_SLUGS = [
+  "image-compressor",
+  "merge-pdf",
+  "pdf-to-jpg",
+  "jpg-to-pdf",
+  "image-converter",
+  "json-formatter",
 ];
 
 export const CODELOVE_NETWORK = [
