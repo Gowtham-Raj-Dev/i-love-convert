@@ -3,16 +3,9 @@
 import dynamic from "next/dynamic";
 
 const ToolLoading = () => (
-  <div
-    className="glass-card"
-    style={{
-      padding: "2.5rem 1rem",
-      textAlign: "center",
-      color: "var(--text-secondary)",
-      fontSize: "0.9rem",
-    }}
-  >
-    Loading studio workspace...
+  <div className="tk-tool-loading" role="status">
+    <span className="tk-spinner" aria-hidden="true" />
+    Loading the tool...
   </div>
 );
 
@@ -29,6 +22,9 @@ const loadDeveloperTools = () => import("./DeveloperTools");
 const loadTextTools = () => import("./TextTools");
 const loadColorTools = () => import("./ColorTools");
 const loadWebTools = () => import("./WebTools");
+const loadImageExtras = () => import("./ImageExtraTools");
+const loadPdfExtras = () => import("./PdfExtraTools");
+const loadUtilityExtras = () => import("./UtilityExtraTools");
 
 const componentsMap = {
   // Image Tools (10)
@@ -98,6 +94,25 @@ const componentsMap = {
   "qr-scanner": lazy(loadWebTools, "QrScanner"),
   "barcode-generator": lazy(loadWebTools, "BarcodeGenerator"),
   "barcode-reader": lazy(loadWebTools, "BarcodeReader"),
+
+  // Newer tools
+  "image-converter": lazy(loadImageExtras, "ImageConverter"),
+  "favicon-generator": lazy(loadImageExtras, "FaviconGenerator"),
+  "image-color-picker": lazy(loadImageExtras, "ImageColorPicker"),
+  "jpg-to-pdf": lazy(loadPdfExtras, "JpgToPdf"),
+  "pdf-to-jpg": lazy(loadPdfExtras, "PdfToJpg"),
+  "organize-pdf": lazy(loadPdfExtras, "OrganizePdf"),
+  "rotate-pdf": lazy(loadPdfExtras, "RotatePdf"),
+  "add-page-numbers": lazy(loadPdfExtras, "AddPageNumbers"),
+  "watermark-pdf": lazy(loadPdfExtras, "WatermarkPdf"),
+  "hash-generator": lazy(loadUtilityExtras, "HashGenerator"),
+  "uuid-generator": lazy(loadUtilityExtras, "UuidGenerator"),
+  "password-generator": lazy(loadUtilityExtras, "PasswordGenerator"),
+  "json-to-csv": lazy(loadUtilityExtras, "JsonToCsv"),
+  "csv-to-json": lazy(loadUtilityExtras, "CsvToJson"),
+  "timestamp-converter": lazy(loadUtilityExtras, "TimestampConverter"),
+  "text-diff": lazy(loadUtilityExtras, "TextDiff"),
+  "lorem-ipsum-generator": lazy(loadUtilityExtras, "LoremIpsumGenerator"),
 };
 
 export default function ToolRenderer({ slug }) {

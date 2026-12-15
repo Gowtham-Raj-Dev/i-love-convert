@@ -30,7 +30,9 @@ export function detectFileInput(file) {
       summary: `${name} (${formatBytes(file.size)}) — JPG raster image ready for browser editing`,
       suggestedTools: bySlug([
         "jpg-to-png",
+        "image-converter",
         "image-compressor",
+        "jpg-to-pdf",
         "image-resizer",
         "crop-image",
         "rotate-image",
@@ -47,8 +49,12 @@ export function detectFileInput(file) {
       summary: `${name} (${formatBytes(file.size)}) — PNG image detected`,
       suggestedTools: bySlug([
         "png-to-jpg",
+        "image-converter",
         "png-to-svg",
         "image-compressor",
+        "jpg-to-pdf",
+        "favicon-generator",
+        "image-color-picker",
         "image-resizer",
         "crop-image",
         "background-remover",
@@ -66,6 +72,7 @@ export function detectFileInput(file) {
       summary: `${name} (${formatBytes(file.size)}) — WEBP image detected`,
       suggestedTools: bySlug([
         "webp-to-png",
+        "image-converter",
         "image-compressor",
         "image-resizer",
         "crop-image",
@@ -81,6 +88,7 @@ export function detectFileInput(file) {
       badge: ext ? ext.toUpperCase() : "Image",
       summary: `${name} (${formatBytes(file.size)}) — Raster image detected`,
       suggestedTools: bySlug([
+        "image-converter",
         "jpg-to-png",
         "png-to-jpg",
         "image-compressor",
@@ -101,7 +109,12 @@ export function detectFileInput(file) {
         "merge-pdf",
         "split-pdf",
         "compress-pdf",
+        "pdf-to-jpg",
+        "organize-pdf",
         "pdf-to-word",
+        "rotate-pdf",
+        "add-page-numbers",
+        "watermark-pdf",
         "pdf-unlock",
         "pdf-protect",
       ]),
@@ -130,7 +143,7 @@ export function detectFileInput(file) {
       kind: "xlsx",
       badge: ext === "csv" ? "CSV Sheet" : "Excel (.xlsx)",
       summary: `${name} (${formatBytes(file.size)}) — Spreadsheet ready to convert to PDF`,
-      suggestedTools: bySlug(["excel-to-pdf"]),
+      suggestedTools: bySlug(ext === "csv" || mime === "text/csv" ? ["csv-to-json", "excel-to-pdf"] : ["excel-to-pdf"]),
     };
   }
 
@@ -151,7 +164,7 @@ export function detectFileInput(file) {
       kind: "json",
       badge: "JSON File",
       summary: `${name} (${formatBytes(file.size)}) — JSON data file detected`,
-      suggestedTools: bySlug(["json-formatter", "json-validator", "base64-encoder"]),
+      suggestedTools: bySlug(["json-formatter", "json-validator", "json-to-csv", "base64-encoder"]),
     };
   }
 
@@ -206,7 +219,7 @@ export function detectFileInput(file) {
   return {
     kind: "unknown",
     badge: ext ? `.${ext.toUpperCase()} File` : "File Detected",
-    summary: `${name} (${formatBytes(file.size)}) — Not a specialized format match; browse all 54 tools below or encode via Base64.`,
+    summary: `${name} (${formatBytes(file.size)}) — Not a specialized format match; browse all tools below or encode via Base64.`,
     suggestedTools: [],
   };
 }
@@ -263,7 +276,7 @@ export function detectTextInput(raw) {
         kind: "json",
         badge: "Valid JSON",
         summary: `Parsed valid JSON payload (${value.length} chars).`,
-        suggestedTools: bySlug(["json-formatter", "json-validator", "base64-encoder"]),
+        suggestedTools: bySlug(["json-formatter", "json-validator", "json-to-csv", "base64-encoder"]),
       };
     } catch {
       return {

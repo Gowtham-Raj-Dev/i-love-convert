@@ -247,6 +247,47 @@ export const tools = [
       "Copy the raw Base64 string or the fully formatted HTML/CSS code snippet."
     ]
   },
+  {
+    slug: "image-converter",
+    category: "image-tools",
+    name: "Image Converter",
+    isNew: true,
+    title: "Image Converter Online - JPG, PNG, WebP & AVIF Batch Converter",
+    desc: "Convert many images at once to JPG, PNG, or WebP. Opens AVIF, GIF, BMP, and SVG too. Set quality, resize, and download as a ZIP.",
+    h1: "Image Converter (JPG, PNG, WebP, AVIF)",
+    keywords: "image converter, convert image to webp, png to webp, avif to jpg, webp to jpg, batch image converter, jpg to webp",
+    faqs: [
+      { q: "Which formats can I convert?", a: "You can open JPG, PNG, WebP, AVIF, GIF, BMP, and SVG files, and save them as JPG, PNG, or WebP. If your browser can encode AVIF, an AVIF option appears too." },
+      { q: "Can I convert many images at once?", a: "Yes. Add as many images as you like. Every image is converted with the same settings and you can download them one by one or all together as a ZIP file." },
+      { q: "Are my images uploaded?", a: "No. The conversion happens inside your browser using the canvas. Your images never leave your device." },
+      { q: "Can I also make the images smaller?", a: "Yes. Set a maximum width to shrink large photos, and lower the quality slider to make files lighter." }
+    ],
+    steps: [
+      "Add one or more images (JPG, PNG, WebP, AVIF, GIF, BMP, or SVG).",
+      "Pick JPG, PNG, or WebP, then set quality and an optional maximum width.",
+      "Download each image, or click 'Download all (ZIP)'."
+    ]
+  },
+  {
+    slug: "favicon-generator",
+    category: "image-tools",
+    name: "Favicon Generator",
+    isNew: true,
+    title: "Favicon Generator - Make favicon.ico & App Icons from Image or Text",
+    desc: "Create favicon.ico, Apple touch icon, and Android icons from an image or a letter. Get the HTML code and a ZIP with every size.",
+    h1: "Favicon Generator",
+    keywords: "favicon generator, favicon.ico, create favicon, apple touch icon, png to ico, website icon maker, text favicon",
+    faqs: [
+      { q: "What files do I get?", a: "A ZIP with favicon.ico (16, 32, and 48 px inside), PNG icons in 16, 32, 48, 180, 192, and 512 px, a site.webmanifest file, and the HTML code to paste into your page." },
+      { q: "What image works best?", a: "A square PNG or SVG with a simple shape. Small icons lose detail, so bold logos and single letters look best." },
+      { q: "Can I make a favicon from text?", a: "Yes. Switch to Text mode, type one or two letters, and pick the colors, font, and corner style." }
+    ],
+    steps: [
+      "Upload a logo image, or switch to Text mode and type a letter.",
+      "Choose background color, padding, and corner rounding.",
+      "Check the previews, then download the ZIP and paste the HTML code into your site."
+    ]
+  },
 
   // VECTOR TOOLS
   {
@@ -506,6 +547,124 @@ export const tools = [
       "Click 'Generate PDF' to download the compiled PDF."
     ]
   },
+  {
+    slug: "jpg-to-pdf",
+    category: "document-tools",
+    name: "JPG to PDF",
+    isNew: true,
+    title: "JPG to PDF Converter - Combine Images into One PDF Free",
+    desc: "Turn JPG, PNG, and WebP images into one PDF. Reorder pages, pick A4, Letter, or image size, and set margins. No upload.",
+    h1: "JPG to PDF (Images to PDF)",
+    keywords: "jpg to pdf, image to pdf, png to pdf, photos to pdf, combine images into pdf, convert pictures to pdf",
+    faqs: [
+      { q: "Can I put many images into one PDF?", a: "Yes. Add as many images as you need. Each image becomes one page, and you can move pages up or down before you save." },
+      { q: "Which page sizes are supported?", a: "A4, US Letter, or 'Same as image', where every page takes the exact size of its picture. Portrait or landscape is picked automatically to fit each image." },
+      { q: "Are my photos uploaded?", a: "No. The PDF is built inside your browser with pdf-lib. Your photos stay on your device." }
+    ],
+    steps: [
+      "Add your JPG, PNG, or WebP images.",
+      "Drag the order with the up and down buttons, then pick page size and margin.",
+      "Click 'Create PDF' and download the file."
+    ]
+  },
+  {
+    slug: "pdf-to-jpg",
+    category: "document-tools",
+    name: "PDF to JPG",
+    isNew: true,
+    title: "PDF to JPG Converter - Save PDF Pages as Images Free",
+    desc: "Convert every PDF page to a sharp JPG or PNG image. Choose quality and page range, then download one page or all as a ZIP.",
+    h1: "PDF to JPG (PDF to Images)",
+    keywords: "pdf to jpg, pdf to png, pdf to image, convert pdf pages to images, extract pdf pages as jpg",
+    faqs: [
+      { q: "How sharp are the images?", a: "Pick Normal (1.5x), High (2x), or Very high (3x). Higher settings give sharper images for printing but bigger files." },
+      { q: "Can I convert only some pages?", a: "Yes. Type page numbers and ranges like 1-3, 5 to convert just those pages." },
+      { q: "Is my PDF uploaded?", a: "No. Pages are drawn by pdf.js inside your browser, so the file never leaves your device." }
+    ],
+    steps: [
+      "Add a PDF file.",
+      "Choose JPG or PNG, image quality, and the pages you want.",
+      "Click 'Convert pages', then download single images or the full ZIP."
+    ]
+  },
+  {
+    slug: "organize-pdf",
+    category: "document-tools",
+    name: "Organize PDF",
+    isNew: true,
+    title: "Organize PDF Pages - Reorder, Rotate & Delete Pages Online",
+    desc: "See every page of your PDF, then move, rotate, or delete pages and save a clean new PDF. Free and private.",
+    h1: "Organize PDF Pages",
+    keywords: "organize pdf, reorder pdf pages, delete pdf pages, remove pages from pdf, rearrange pdf, sort pdf pages",
+    faqs: [
+      { q: "What can I change?", a: "You can move pages left or right, rotate single pages, and delete pages you do not need. Then save it as a new PDF." },
+      { q: "Does it lower the quality?", a: "No. Pages are copied as they are with pdf-lib, so text and images keep their original quality." },
+      { q: "Does it work with locked PDFs?", a: "Unlock the PDF first with our PDF Unlock tool, then open it here." }
+    ],
+    steps: [
+      "Add a PDF to see a thumbnail of each page.",
+      "Use the buttons on each page to move, rotate, or delete it.",
+      "Click 'Save PDF' to download the new file."
+    ]
+  },
+  {
+    slug: "rotate-pdf",
+    category: "document-tools",
+    name: "Rotate PDF",
+    isNew: true,
+    title: "Rotate PDF Pages Online - Turn PDF 90 or 180 Degrees Free",
+    desc: "Rotate all pages, odd or even pages, or chosen pages of a PDF by 90, 180, or 270 degrees and save it. No upload.",
+    h1: "Rotate PDF",
+    keywords: "rotate pdf, turn pdf pages, rotate pdf 90 degrees, fix upside down pdf, rotate pdf pages online",
+    faqs: [
+      { q: "Can I rotate only some pages?", a: "Yes. Choose all pages, odd pages, even pages, or type your own list like 1, 3-5." },
+      { q: "Is the rotation permanent?", a: "Yes. The saved PDF opens with the new rotation in every PDF reader." }
+    ],
+    steps: [
+      "Add a PDF.",
+      "Pick the angle and which pages to turn.",
+      "Click 'Rotate & save' to download."
+    ]
+  },
+  {
+    slug: "add-page-numbers",
+    category: "document-tools",
+    name: "Add Page Numbers",
+    isNew: true,
+    title: "Add Page Numbers to PDF Online Free - Custom Position & Style",
+    desc: "Put page numbers on a PDF. Choose the position, style like 'Page 1 of 10', starting number, and font size.",
+    h1: "Add Page Numbers to PDF",
+    keywords: "add page numbers to pdf, number pdf pages, pdf page numbering, insert page numbers pdf",
+    faqs: [
+      { q: "Where can the numbers go?", a: "Top or bottom of the page, on the left, center, or right." },
+      { q: "Can I skip the cover page?", a: "Yes. Turn on 'Skip first page' and numbering starts from the second page." },
+      { q: "Which styles are available?", a: "Plain numbers (1), 'Page 1', 'Page 1 of 10', and '1 / 10'." }
+    ],
+    steps: [
+      "Add a PDF.",
+      "Pick position, style, start number, and size.",
+      "Click 'Add numbers' and download the new PDF."
+    ]
+  },
+  {
+    slug: "watermark-pdf",
+    category: "document-tools",
+    name: "Watermark PDF",
+    isNew: true,
+    title: "Add Watermark to PDF Online - Text Stamp on Every Page Free",
+    desc: "Stamp text like CONFIDENTIAL or DRAFT on every PDF page. Set size, color, opacity, angle, and tiling. Private, no upload.",
+    h1: "Watermark PDF",
+    keywords: "watermark pdf, add watermark to pdf, stamp pdf, confidential watermark, draft watermark pdf",
+    faqs: [
+      { q: "Can I change how the watermark looks?", a: "Yes. Pick the text, size, color, opacity, and angle, and choose one centered stamp or a tiled pattern over the page." },
+      { q: "Is my PDF uploaded?", a: "No. The watermark is drawn into the PDF inside your browser." }
+    ],
+    steps: [
+      "Add a PDF.",
+      "Type your watermark text and set its style.",
+      "Click 'Add watermark' and download."
+    ]
+  },
 
   // DEVELOPER TOOLS
   {
@@ -763,6 +922,121 @@ export const tools = [
       "Copy the parsed HTML code or save the Markdown."
     ]
   },
+  {
+    slug: "hash-generator",
+    category: "developer-tools",
+    name: "Hash Generator",
+    isNew: true,
+    title: "Hash Generator - MD5, SHA-1, SHA-256, SHA-512 for Text & Files",
+    desc: "Make MD5, SHA-1, SHA-256, SHA-384, and SHA-512 hashes of any text or file. Check a file checksum in seconds.",
+    h1: "Hash Generator (MD5, SHA-256, SHA-512)",
+    keywords: "hash generator, md5 generator, sha256 generator, sha512 hash, file checksum, sha1 online",
+    faqs: [
+      { q: "Can I hash a file?", a: "Yes. Drop any file and its checksums are calculated locally. This is handy for checking that a download is not damaged." },
+      { q: "Which one should I use?", a: "SHA-256 is the most common choice today. MD5 and SHA-1 are fine for quick file checks but are not safe for passwords or security." },
+      { q: "Is my text sent anywhere?", a: "No. Hashes are made with the Web Crypto API in your browser." }
+    ],
+    steps: [
+      "Type text, or switch to File and drop a file.",
+      "All hashes appear at once.",
+      "Copy the one you need, or paste a known hash to compare."
+    ]
+  },
+  {
+    slug: "uuid-generator",
+    category: "developer-tools",
+    name: "UUID Generator",
+    isNew: true,
+    title: "UUID Generator - Bulk Random UUID v4 / GUID Online",
+    desc: "Create one or up to 1,000 random UUID v4 values. Upper case, no dashes, or braces. Copy or download as a text file.",
+    h1: "UUID / GUID Generator",
+    keywords: "uuid generator, guid generator, uuid v4, random uuid, bulk uuid, generate guid online",
+    faqs: [
+      { q: "Are these UUIDs random?", a: "Yes. They are version 4 UUIDs made with your browser's secure random generator (crypto.randomUUID)." },
+      { q: "Is a GUID the same as a UUID?", a: "Yes. GUID is the name Microsoft uses. The format is the same." }
+    ],
+    steps: [
+      "Choose how many UUIDs you need.",
+      "Pick the format options.",
+      "Copy them or download a .txt file."
+    ]
+  },
+  {
+    slug: "password-generator",
+    category: "developer-tools",
+    name: "Password Generator",
+    isNew: true,
+    title: "Strong Password Generator - Random Secure Passwords Online",
+    desc: "Make strong random passwords. Set length and characters, skip look-alike letters, and see the strength. Nothing is saved.",
+    h1: "Strong Password Generator",
+    keywords: "password generator, strong password, random password generator, secure password, passphrase generator",
+    faqs: [
+      { q: "Are the passwords saved anywhere?", a: "No. Passwords are made in your browser with a secure random generator and are never sent or stored." },
+      { q: "How long should a password be?", a: "Use at least 14 characters with letters, numbers, and symbols. Longer is always stronger." }
+    ],
+    steps: [
+      "Set the length and the kinds of characters.",
+      "Click 'New password' or make several at once.",
+      "Copy the password and store it in your password manager."
+    ]
+  },
+  {
+    slug: "json-to-csv",
+    category: "developer-tools",
+    name: "JSON to CSV",
+    isNew: true,
+    title: "JSON to CSV Converter Online - Download as Excel-Ready CSV",
+    desc: "Turn a JSON array into a CSV table. Nested fields are flattened into columns. Preview the table and download the CSV.",
+    h1: "JSON to CSV Converter",
+    keywords: "json to csv, convert json to csv, json to excel, json array to table, flatten json csv",
+    faqs: [
+      { q: "What JSON works?", a: "An array of objects works best, like [{\"name\":\"A\"},{\"name\":\"B\"}]. A single object becomes one row." },
+      { q: "What happens to nested objects?", a: "They are flattened into columns with dotted names, like address.city." }
+    ],
+    steps: [
+      "Paste JSON or upload a .json file.",
+      "Pick the separator.",
+      "Check the table preview, then copy or download the CSV."
+    ]
+  },
+  {
+    slug: "csv-to-json",
+    category: "developer-tools",
+    name: "CSV to JSON",
+    isNew: true,
+    title: "CSV to JSON Converter Online - Convert Spreadsheet Rows to JSON",
+    desc: "Convert CSV or TSV data into clean JSON. The separator is found automatically, and numbers and true/false values are kept as types.",
+    h1: "CSV to JSON Converter",
+    keywords: "csv to json, convert csv to json, tsv to json, excel csv to json, spreadsheet to json",
+    faqs: [
+      { q: "Does it handle quotes and commas inside cells?", a: "Yes. Quoted cells with commas, quotes, or line breaks are read correctly." },
+      { q: "Can I get an array of arrays?", a: "Yes. Turn off 'First row is header' to get plain rows." }
+    ],
+    steps: [
+      "Paste CSV or upload a .csv file.",
+      "Check the header and type options.",
+      "Copy or download the JSON."
+    ]
+  },
+  {
+    slug: "timestamp-converter",
+    category: "developer-tools",
+    name: "Timestamp Converter",
+    isNew: true,
+    title: "Unix Timestamp Converter - Epoch to Date and Date to Timestamp",
+    desc: "Convert Unix timestamps (seconds or milliseconds) to readable dates in your time zone and UTC, and turn any date back into a timestamp.",
+    h1: "Unix Timestamp Converter",
+    keywords: "unix timestamp converter, epoch converter, timestamp to date, date to timestamp, epoch time, milliseconds to date",
+    faqs: [
+      { q: "Seconds or milliseconds?", a: "Both work. The tool guesses from the number of digits: 10 digits are seconds and 13 digits are milliseconds." },
+      { q: "Which time zone is used?", a: "You see the time in your own time zone, in UTC, and as an ISO 8601 string." }
+    ],
+    steps: [
+      "Paste a timestamp to see the date, or pick a date and time.",
+      "Read the result in local time, UTC, ISO, and relative time.",
+      "Copy any value with one click."
+    ]
+  },
 
   // TEXT TOOLS
   {
@@ -846,6 +1120,44 @@ export const tools = [
       "Paste the lines of text you want to sort.",
       "Choose your sorting method (Alphabetical, Numerical, Length, Reverse).",
       "Click 'Sort Lines' to view the ordered result."
+    ]
+  },
+  {
+    slug: "text-diff",
+    category: "text-tools",
+    name: "Text Compare",
+    isNew: true,
+    title: "Text Compare - Diff Checker to Find Differences Between Two Texts",
+    desc: "Paste two texts and see what was added, removed, or changed, line by line with word highlights. Works offline in your browser.",
+    h1: "Text Compare (Diff Checker)",
+    keywords: "text compare, diff checker, compare two texts, find differences, text difference, online diff",
+    faqs: [
+      { q: "How are differences shown?", a: "Removed lines are red, added lines are green, and changed words inside a line are highlighted." },
+      { q: "Can I ignore case or spaces?", a: "Yes. Turn on 'Ignore case' or 'Ignore extra spaces' to hide small differences." }
+    ],
+    steps: [
+      "Paste the original text on the left and the new text on the right.",
+      "The differences appear right away below.",
+      "Use the options to ignore case or spaces."
+    ]
+  },
+  {
+    slug: "lorem-ipsum-generator",
+    category: "text-tools",
+    name: "Lorem Ipsum Generator",
+    isNew: true,
+    title: "Lorem Ipsum Generator - Placeholder Paragraphs, Sentences & Words",
+    desc: "Make placeholder text by paragraphs, sentences, or words. Copy plain text or HTML with paragraph tags.",
+    h1: "Lorem Ipsum Generator",
+    keywords: "lorem ipsum generator, placeholder text, dummy text generator, filler text, lorem ipsum html",
+    faqs: [
+      { q: "What is Lorem Ipsum?", a: "It is fake Latin-like text used by designers to fill a layout before the real words are ready." },
+      { q: "Can I get HTML?", a: "Yes. Turn on 'Wrap in <p> tags' to copy ready-to-paste HTML." }
+    ],
+    steps: [
+      "Pick paragraphs, sentences, or words and how many.",
+      "Choose whether to start with 'Lorem ipsum dolor sit amet'.",
+      "Copy the text."
     ]
   },
 
@@ -933,6 +1245,25 @@ export const tools = [
       "Select a base color or click 'Randomize'.",
       "Choose a palette generation mode.",
       "Click to copy individual HEX colors from the output scheme."
+    ]
+  },
+  {
+    slug: "image-color-picker",
+    category: "color-tools",
+    name: "Image Color Picker",
+    isNew: true,
+    title: "Image Color Picker - Get HEX Colors & Palette from Any Image",
+    desc: "Upload a photo to pull out its main color palette, or click any spot to get the exact HEX and RGB color.",
+    h1: "Image Color Picker & Palette Extractor",
+    keywords: "image color picker, color from image, extract palette from image, get hex from image, photo color palette",
+    faqs: [
+      { q: "How is the palette made?", a: "The tool groups similar pixels and shows the colors that cover the most area, from most to least used." },
+      { q: "Can I pick one exact color?", a: "Yes. Move over the image and click. The color under your pointer is shown with its HEX, RGB, and HSL values." }
+    ],
+    steps: [
+      "Upload an image.",
+      "See the main palette, or click the image to pick a color.",
+      "Copy HEX codes or the CSS variables."
     ]
   },
 
