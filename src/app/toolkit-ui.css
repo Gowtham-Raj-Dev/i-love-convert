@@ -2302,3 +2302,246 @@ select.tk-input {
     grid-template-columns: 30px 30px 16px minmax(0, 1fr);
   }
 }
+
+/* ==========================================================================
+   TOOL FEEDBACK (under every tool: works / not working + comments)
+   ========================================================================== */
+.tk-feedback {
+  margin-top: 1.25rem;
+  padding: 1.4rem 1.5rem;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border);
+  background: var(--bg-card);
+}
+.tk-feedback-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+  margin-bottom: 1rem;
+}
+.tk-feedback-head h2 {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 1.12rem;
+  font-weight: 750;
+}
+.tk-feedback-head p {
+  margin-top: 0.25rem;
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+}
+.tk-feedback-tally {
+  display: flex;
+  gap: 0.5rem;
+  font-size: 0.8rem;
+  font-weight: 650;
+}
+.tk-feedback-tally span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.3rem 0.65rem;
+  border-radius: 99px;
+  border: 1px solid var(--border);
+}
+.tk-feedback .is-ok { color: var(--success); }
+.tk-feedback .is-bad { color: var(--error); }
+.tk-feedback-form {
+  display: grid;
+  gap: 0.7rem;
+}
+.tk-feedback-verdict {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.tk-feedback-verdict button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  height: 40px;
+  padding: 0 1rem;
+  border-radius: 99px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-surface);
+  font-weight: 650;
+  font-size: 0.9rem;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+.tk-feedback-verdict button.is-ok.is-on {
+  background: var(--success-light);
+  border-color: var(--success);
+}
+.tk-feedback-verdict button.is-bad.is-on {
+  background: var(--error-light);
+  border-color: var(--error);
+}
+.tk-feedback-form textarea,
+.tk-feedback-row input {
+  width: 100%;
+  padding: 0.7rem 0.85rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-strong);
+  background: var(--bg-surface);
+  font-size: 0.92rem;
+  resize: vertical;
+}
+.tk-feedback-form textarea:focus,
+.tk-feedback-row input:focus {
+  outline: none;
+  border-color: var(--text-secondary);
+}
+.tk-feedback-row {
+  display: flex;
+  gap: 0.6rem;
+}
+.tk-feedback-row input {
+  flex: 1;
+  min-width: 0;
+}
+.tk-feedback-row .btn {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+.tk-feedback-note {
+  font-size: 0.86rem;
+  font-weight: 600;
+}
+.tk-feedback-note.is-ok { color: var(--success); }
+.tk-feedback-note.is-err { color: var(--error); }
+.tk-feedback-list {
+  list-style: none;
+  margin-top: 1.2rem;
+  display: grid;
+  gap: 0.6rem;
+}
+.tk-feedback-list > li {
+  padding: 0.85rem 1rem;
+  border-radius: var(--radius-md);
+  background: var(--bg-subtle);
+}
+.tk-feedback-list > li p {
+  margin-top: 0.3rem;
+  font-size: 0.92rem;
+  color: var(--text-primary);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.tk-feedback-list > li.tk-feedback-empty {
+  background: none;
+  padding: 0.4rem 0;
+  font-size: 0.88rem;
+  color: var(--text-muted);
+}
+.tk-feedback-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+.tk-feedback-meta strong {
+  color: var(--text-primary);
+  font-size: 0.86rem;
+}
+.tk-feedback-badge {
+  padding: 0.12rem 0.5rem;
+  border-radius: 99px;
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+.tk-feedback-badge.is-ok { background: var(--success-light); }
+.tk-feedback-badge.is-bad { background: var(--error-light); }
+.tk-feedback-reply {
+  margin-top: 0.6rem;
+  padding: 0.6rem 0.8rem;
+  border-left: 3px solid var(--text-secondary);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  background: var(--bg-card);
+  font-size: 0.86rem;
+}
+@media (max-width: 560px) {
+  .tk-feedback { padding: 1.1rem 1rem; }
+  .tk-feedback-row { flex-direction: column; }
+  .tk-feedback-row .btn { justify-content: center; }
+}
+
+/* ==========================================================================
+   DARK THEME = PURE BLACK, NEUTRAL (no blue / indigo tint). Category colours stay.
+   ========================================================================== */
+html[data-theme="dark"] {
+  --bg-base: #000000;
+  --bg-surface: #0A0A0A;
+  --bg-card: #101010;
+  --bg-subtle: #181818;
+  --bg-glass: rgba(0, 0, 0, 0.82);
+
+  --text-primary: #F5F5F5;
+  --text-secondary: #A3A3A3;
+  --text-muted: #737373;
+
+  --border: #222222;
+  --border-strong: #333333;
+
+  --accent: #FAFAFA;
+  --accent-hover: #FFFFFF;
+  --accent-light: rgba(255, 255, 255, 0.08);
+  --accent-border: rgba(255, 255, 255, 0.3);
+  --accent-grad: linear-gradient(135deg, #FFFFFF 0%, #D4D4D4 100%);
+}
+html[data-theme="dark"] ::selection { background: rgba(255, 255, 255, 0.22); }
+html[data-theme="dark"] .btn-primary,
+html[data-theme="dark"] .ilc-btn-primary,
+html[data-theme="dark"] .ilc-count-badge,
+html[data-theme="dark"] .ilc-mobile-tab.is-active,
+html[data-theme="dark"] .ilc-mode-pill.is-active,
+html[data-theme="dark"] .tk-hero-pill-tag,
+html[data-theme="dark"] .tk-hero-side .ilc-quickdrop-icon-ring {
+  color: #0A0A0A;
+}
+html[data-theme="dark"] .btn-primary,
+html[data-theme="dark"] .btn-primary:hover,
+html[data-theme="dark"] .ilc-btn-primary,
+html[data-theme="dark"] .ilc-btn-primary:hover:not(:disabled) {
+  box-shadow: none;
+}
+html[data-theme="dark"] .tk-tool-hero {
+  background: linear-gradient(to bottom, #0A0A0A, #000000);
+}
+html[data-theme="dark"] .tk-hero-side .ilc-quickdrop-icon-ring { box-shadow: none; }
+html[data-theme="dark"] .tk-hero-bg {
+  background: radial-gradient(60% 60% at 15% 0%, rgba(255, 255, 255, 0.06), transparent 70%);
+}
+html[data-theme="dark"] .tk-hero-bg::after {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+}
+html[data-theme="dark"] .tk-gradient-text {
+  background: linear-gradient(100deg, #FFFFFF 0%, #A3A3A3 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+html[data-theme="dark"] .tk-hero-side .ilc-workbench::before { display: none; }
+html[data-theme="dark"] .tk-mega-aside {
+  background: var(--bg-base);
+}
+html[data-theme="dark"] .tk-band {
+  color: #E5E5E5;
+  background: #0A0A0A;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+html[data-theme="dark"] .tk-band-head p { color: #A3A3A3; }
+html[data-theme="dark"] .tk-step { color: #D4D4D4; }
+html[data-theme="dark"] .tk-trust-item > span:first-child,
+html[data-theme="dark"] .tk-trust-icon {
+  background: #1F1F1F;
+}
+html[data-theme="dark"] .ilc-wordmark-convert { color: #9D94FF; }
