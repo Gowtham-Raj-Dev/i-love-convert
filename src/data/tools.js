@@ -449,16 +449,19 @@ export const tools = [
     slug: "compress-pdf",
     category: "document-tools",
     name: "Compress PDF",
-    title: "Compress PDF Online - Reduce PDF File Size",
-    desc: "Shrink the size of your PDF files by optimizing fonts, cleaning metadata, and compressing images within the document.",
+    title: "Compress PDF Online Free – No Upload | CodeLove",
+    desc: "Compress a PDF in your browser. Pick Low, Medium or High to shrink the photos and scans inside it, while the text stays sharp. Free, no upload.",
     h1: "Compress PDF Online",
     keywords: "compress pdf, reduce pdf size, shrink pdf file, optimize pdf size, thin pdf document",
     faqs: [
-      { q: "Will the PDF text quality degrade?", a: "No, text remains fully vector and crystal clear. Only embedded raster images are optimized to save space." }
+      { q: "Will the text get blurry?", a: "Normal text and lines are not changed. In a scanned PDF each page is a picture, so its text gets softer at the High level. Use Low or Medium for scans." },
+      { q: "How much smaller will my PDF be?", a: "It depends on the pictures inside. PDFs with phone photos or color scans shrink the most. PDFs with only text are already small and hardly change." },
+      { q: "Why did my PDF not get smaller?", a: "Its pictures may already be small, or they may be in a format this tool leaves alone to keep the colors right, such as CMYK print images and black-and-white fax scans." },
+      { q: "Is my PDF uploaded?", a: "No. The PDF is compressed inside your browser and never leaves your device." }
     ],
     steps: [
-      "Upload your PDF.",
-      "Choose the compression level (Low, Medium, High).",
+      "Add your PDF. It is compressed at the Medium level right away.",
+      "Switch to Low for better pictures, or High for the smallest file, and compare the sizes.",
       "Download the compressed PDF."
     ]
   },

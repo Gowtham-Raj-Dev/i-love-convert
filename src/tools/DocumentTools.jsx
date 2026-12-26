@@ -23,6 +23,8 @@ import UploadDropzone from "../components/UploadDropzone";
 import FilePreview from "../components/FilePreview";
 import { SplitStudio, StudioPane, EmptyPreviewStage } from "../components/SplitStudio";
 import { formatBytes } from "../lib/quickDropDetect";
+import { compressPdf, PDF_LEVELS } from "../lib/compressPdf";
+import { Field, Progress, Segmented } from "./extraShared";
 
 function safeWinAnsi(str) {
   return String(str || "")
@@ -835,17 +837,28 @@ export function CompressPdf() {
   const [compressing, setCompressing] = useState(false);
   const [output, setOutput] = useState(null);
   const [error, setError] = useState("");
+  const [level, setLevel] = useState("medium");
+  const [progress, setProgress] = useState({ done: 0, total: 0 });
+  const [note, setNote] = useState("");
 
-  const compress = async (targetFile = file) => {
+  const compress = async (targetFile = file, targetLevel = level) => {
     if (!targetFile) return;
     setCompressing(true);
     setError("");
+    setNote("");
+    setProgress({ done: 0, total: 0 });
     try {
-      const pdfDoc = await PDFDocument.load(await targetFile.arrayBuffer());
-      const bytes = await pdfDoc.save({ useObjectStreams: true });
-      setOutput(await makePdfDownload(bytes, `compressed_${targetFile.name}`));
+      const res = await compressPdf(await targetFile.arrayBuffer(), targetLevel, (done, total) => setProgress({ done, total }));
+      setOutput((prev) => {
+        if (prev) URL.revokeObjectURL(prev.url);
+        return null;
+      });
+      setOutput(await makePdfDownload(res.bytes, `compressed_${targetFile.name}`));
+      if (!res.smaller) setNote("This PDF is already as small as this tool can make it, so the download is your original file.");
+      else if (!res.images) setNote("This PDF has no pictures inside. PDFs with only text are already small, so there is little to save.");
+      else if (!res.shrunk) setNote("The pictures in this PDF are already small or use a format this tool leaves as it is. Try the High level.");
     } catch {
-      setError("Failed to compact PDF structure. Ensure the file is not encrypted.");
+      setError("This PDF could not be opened. If it has a password, unlock it first with PDF Unlock.");
     } finally {
       setCompressing(false);
     }
@@ -862,6 +875,7 @@ export function CompressPdf() {
             <button
               type="button"
               className="ilc-btn ilc-btn-secondary ilc-btn-sm"
+              disabled={compressing}
               onClick={() => {
                 setFile(null);
                 setOutput(null);
@@ -883,15 +897,28 @@ export function CompressPdf() {
               compress(f);
             }}
             accept=".pdf,application/pdf"
-            title="Drop a PDF file to compress object streams"
-            hint="Compresses structure locally without quality loss"
+            title="Drop a PDF file to make it smaller"
+            hint="Pictures inside are compressed. Text stays sharp."
           />
         ) : (
           <div style={{ display: "flex", flexDirection: "column", gap: "0.85rem" }}>
-            <FilePreview file={file} onRemove={() => { setFile(null); setOutput(null); }} />
-            <button type="button" onClick={() => compress(file)} className="ilc-btn ilc-btn-primary" disabled={compressing}>
-              {compressing ? "Optimizing..." : "Re-run Compression"}
-            </button>
+            <FilePreview file={file} onRemove={() => { if (compressing) return; setFile(null); setOutput(null); setNote(""); }} />
+            <Field label="Compression level" hint={compressing ? "Working..." : PDF_LEVELS[level].hint}>
+              <Segmented
+                ariaLabel="Compression level"
+                value={level}
+                onChange={(v) => {
+                  if (compressing || v === level) return;
+                  setLevel(v);
+                  compress(file, v);
+                }}
+                options={Object.entries(PDF_LEVELS).map(([value, l]) => ({ value, label: l.label }))}
+              />
+            </Field>
+            {compressing && progress.total ? (
+              <Progress value={progress.done} max={progress.total} label={`Picture ${progress.done} of ${progress.total}`} />
+            ) : null}
+            {note && !compressing ? <div className="tk-field-hint">{note}</div> : null}
             {error && (
               <div style={{ padding: "0.65rem", borderRadius: "var(--radius-sm)", backgroundColor: "var(--error-light)", color: "var(--error)", fontSize: "0.84rem" }}>
                 {error}
@@ -905,9 +932,9 @@ export function CompressPdf() {
         title="Compressed PDF Preview"
         output={output}
         loading={compressing}
-        extraInfo={file && output ? `Original ${formatBytes(file.size)} → Compressed ${formatBytes(output.size)}` : ""}
+        extraInfo={file && output ? `Original ${formatBytes(file.size)} → Compressed ${formatBytes(output.size)}${output.size < file.size ? ` (${Math.round((1 - output.size / file.size) * 100)}% smaller)` : ""}` : ""}
         emptyTitle="Compressed PDF appears here"
-        emptyHint="Upload a PDF on the left to optimize object streams and download."
+        emptyHint="Upload a PDF on the left, pick a level, and download the smaller file."
       />
     </SplitStudio>
   );
