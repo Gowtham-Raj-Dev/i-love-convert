@@ -13,6 +13,7 @@ import {
   WifiOff,
 } from "lucide-react";
 import { tools } from "../data/tools";
+import { usePages } from "../data/usePages";
 import { CATEGORY_STYLE, POPULAR_TOOL_SLUGS, QUICK_PICK_SLUGS, SITE, catVars } from "../lib/site";
 import { categoryIcon } from "../lib/toolIcons";
 import QuickDropWorkbench from "../components/QuickDropWorkbench";
@@ -26,7 +27,7 @@ import HomeToolExplorer from "../components/HomeToolExplorer";
 const NEW_COUNT = tools.filter((t) => t.isNew).length;
 
 export const metadata = {
-  title: "CodeLove Toolkit — Free Online PDF, Image & Developer Tools",
+  title: { absolute: "Free Online PDF & Image Tools – No Upload | CodeLove" },
   description: `${tools.length} free tools that run in your browser: merge and convert PDFs, compress and convert images, format JSON, make QR codes, and more. No uploads, no sign-up.`,
   alternates: {
     canonical: `${SITE.url}/`,
@@ -158,6 +159,14 @@ export default function HomePage() {
         <div className="tk-card-grid">
           {popularTools.map((tool) => (
             <ToolCard key={tool.slug} tool={tool} />
+          ))}
+        </div>
+        <div className="tk-quick-picks">
+          <span className="tk-quick-label">Popular searches:</span>
+          {usePages.map((p) => (
+            <Link key={p.slug} href={`/${p.slug}/`} className="tk-quick-chip">
+              {p.name}
+            </Link>
           ))}
         </div>
       </section>

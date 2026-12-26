@@ -21,7 +21,7 @@ const PERKS = [
   { icon: MonitorSmartphone, title: "Any device", text: "Works on phones, tablets, and computers." },
 ];
 
-export default function ToolClientPage({ tool, categoryName, relatedTools = [], moreTools = [] }) {
+export default function ToolClientPage({ tool, categoryName, relatedTools = [], moreTools = [], children }) {
   const { addRecentTool } = useRecentTools();
   const [shareCopied, setShareCopied] = useState(false);
   const Icon = toolIcon(tool.slug, tool.category);
@@ -129,6 +129,8 @@ export default function ToolClientPage({ tool, categoryName, relatedTools = [], 
             </ul>
           </section>
         </div>
+
+        {children}
 
         {tool.faqs?.length > 0 && (
           <section className="tk-section tk-faq-wrap is-left">

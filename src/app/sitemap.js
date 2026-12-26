@@ -1,4 +1,5 @@
 import { categories, tools } from "../data/tools";
+import { usePages } from "../data/usePages";
 import { SITE } from "../lib/site";
 
 export const dynamic = "force-static";
@@ -39,5 +40,12 @@ export default function sitemap() {
     priority: 0.9,
   }));
 
-  return [...staticPages, ...categoryPages, ...toolPages];
+  const keywordPages = usePages.map((p) => ({
+    url: `${baseUrl}/${p.slug}/`,
+    lastModified,
+    changeFrequency: "monthly",
+    priority: 0.9,
+  }));
+
+  return [...staticPages, ...categoryPages, ...toolPages, ...keywordPages];
 }
