@@ -1669,27 +1669,67 @@ html[data-theme="dark"] .logo-mark-bg {
 }
 
 .ilc-footer-codelove {
-  padding: 1.25rem 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 260px;
+  gap: 2.5rem;
+  align-items: start;
+  margin-bottom: 1.5rem;
+  padding: 2rem 0;
   border-top: 1px solid var(--border);
   border-bottom: 1px solid var(--border);
-  margin-bottom: 1.5rem;
-  display: flex;
-  flex-direction: column;
-  gap: 0.65rem;
 }
 
-.ilc-footer-codelove-label {
-  font-size: 0.72rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: var(--text-muted);
+.ilc-footer-network {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.6rem 1.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.875rem;
 }
 
-.ilc-footer-codelove-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.45rem;
+.ilc-footer-network a {
+  color: var(--text-secondary);
+}
+
+.ilc-footer-network a:hover {
+  color: var(--accent);
+}
+
+.ilc-footer-parent a {
+  display: block;
+  width: fit-content;
+}
+
+.ilc-footer-parent img {
+  height: 48px;
+  width: auto;
+}
+
+.ilc-footer-parent .ilc-on-dark,
+html[data-theme="dark"] .ilc-footer-parent .ilc-on-light {
+  display: none;
+}
+
+html[data-theme="dark"] .ilc-footer-parent .ilc-on-dark {
+  display: block;
+}
+
+.ilc-footer-parent p {
+  margin-top: 1rem;
+  font-size: 0.875rem;
+  line-height: 1.6;
+  color: var(--text-secondary);
+}
+
+@media (max-width: 960px) {
+  .ilc-footer-codelove {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ilc-footer-network {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 .ilc-network-pill {

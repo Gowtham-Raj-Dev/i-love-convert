@@ -47,6 +47,11 @@ export default function PrivacyPolicyPage() {
           <p>
             Toolkit uses CodeLove aggregate page-visit telemetry (<code>admin.codelove.in/t.js</code>) to count anonymous page views and monitor uptime without storing your converted files or form inputs.
           </p>
+
+          <h2>4. Contact Messages</h2>
+          <p>
+            If you send a message from the contact page, we store your name, email address and message in Google Firebase so we can read it and reply. We use it only for that. To have a message deleted, email us.
+          </p>
         </div>
       </div>
     </div>

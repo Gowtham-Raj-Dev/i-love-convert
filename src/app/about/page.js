@@ -49,7 +49,7 @@ export default function AboutPage() {
 
         <section style={{ marginTop: "2.5rem" }}>
           <h2 className="ilc-section-title" style={{ marginBottom: "0.75rem" }}>
-            CodeLove Community &amp; Ecosystem
+            CodeLove network
           </h2>
           <p className="ilc-section-subtitle" style={{ marginBottom: "1rem" }}>
             Explore sister apps, games, 3D assets, and creator utilities from CodeLove:

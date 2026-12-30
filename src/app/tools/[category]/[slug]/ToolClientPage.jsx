@@ -12,7 +12,6 @@ import ToolWorkspace from "../../../../components/ToolWorkspace";
 import ToolCard from "../../../../components/ToolCard";
 import FAQAccordion from "../../../../components/FAQAccordion";
 import Breadcrumbs from "../../../../components/Breadcrumbs";
-import ToolFeedback from "../../../../components/ToolFeedback";
 
 const PERKS = [
   { icon: ShieldCheck, title: "Private", text: "Your files are processed in this browser tab and never uploaded." },
@@ -95,8 +94,6 @@ export default function ToolClientPage({ tool, categoryName, relatedTools = [], 
         <ToolWorkspace className="tk-workspace">
           <ToolRenderer slug={tool.slug} />
         </ToolWorkspace>
-
-        <ToolFeedback tool={tool} />
 
         <div className="tk-tool-info">
           <section className="tk-info-card">

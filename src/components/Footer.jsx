@@ -46,9 +46,6 @@ export default function Footer() {
                 <Link href="/about/">About</Link>
               </li>
               <li>
-                <Link href="/community/">Community</Link>
-              </li>
-              <li>
                 <Link href="/contact/">Contact</Link>
               </li>
             </ul>
@@ -101,19 +98,27 @@ export default function Footer() {
         </div>
 
         <div className="ilc-footer-codelove">
-          <span className="ilc-footer-codelove-label">CodeLove Network</span>
-          <div className="ilc-footer-codelove-links">
-            {CODELOVE_NETWORK.map((item) => (
-              <a
-                key={item.url}
-                href={item.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="ilc-network-pill"
-              >
-                {item.name}
-              </a>
-            ))}
+          <nav aria-label="CodeLove network">
+            <h3 className="ilc-footer-heading">CodeLove Network</h3>
+            <ul className="ilc-footer-network">
+              {CODELOVE_NETWORK.map((item) => (
+                <li key={item.url}>
+                  <a href={item.url} target="_blank" rel="noopener noreferrer">
+                    {item.name}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+          <div className="ilc-footer-parent">
+            <a href={SITE.orgUrl} target="_blank" rel="noopener noreferrer" aria-label="CodeLove — codelove.in">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img className="ilc-on-light" src="/codelove/codelove-footer-on-light.png" alt="CodeLove" width={704} height={144} loading="lazy" />
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img className="ilc-on-dark" src="/codelove/codelove-footer-on-dark.png" alt="CodeLove" width={704} height={144} loading="lazy" />
+            </a>
+            {/* What CodeLove is, in one line — same text on every CodeLove site. */}
+            <p>CodeLove makes free web tools, apps and games for creators, students and developers — simple to use, no hidden fees.</p>
           </div>
         </div>
 
